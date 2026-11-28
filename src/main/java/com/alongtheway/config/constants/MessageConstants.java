@@ -40,10 +40,14 @@ public abstract class MessageConstants {
 		  drop <item>                 e.g. drop journal
 		  use <item>                  e.g. use old key
 		  journal                     e.g. journal
+		  inventory                   e.g. inventory, i
 		  help                        shows this list""";
 
 	public static final String EXAMINE_TARGET_NOT_FOUND = "There's no such item here!";
 	public static final String EXAMINE_DESCRIPTION_UNAVAILABLE = "There is nothing more to notice!";
+
+	public static final String INVENTORY_EMPTY = "You are not carrying anything.";
+	public static final String INVENTORY_LIST = "You are carrying: %s.";
 
 	public static final String TAKE_TARGET_REQUIRED = "What would you like to pick up?";
 	public static final String TAKE_ITEM_NOT_FOUND = "There is no such item here.";

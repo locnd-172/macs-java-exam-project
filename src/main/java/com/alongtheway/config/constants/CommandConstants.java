@@ -47,6 +47,10 @@ public abstract class CommandConstants {
 		"journal", "review"
 	);
 
+	public static final Set<String> INVENTORY_TOKENS = Set.of(
+		"inventory", "i"
+	);
+
 	public static final Set<String> QUIT_TOKENS = Set.of(
 		"quit", "exit", "stop"
 	);
