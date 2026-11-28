@@ -4,7 +4,7 @@ public abstract class MessageConstants {
 	protected MessageConstants() {
 	}
 
-	public static final String GENERIC_NARRATION = "TBD";
+	public static final String GENERIC_NARRATION = "A quiet moment passes.";
 
 	public static final String ERROR_RESOURCE_NOT_FOUND = "Could not find %s.";
 
