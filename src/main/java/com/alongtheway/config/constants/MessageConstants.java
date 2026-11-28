@@ -8,7 +8,6 @@ public abstract class MessageConstants {
 
 	public static final String ERROR_RESOURCE_NOT_FOUND = "Could not find %s.";
 
-	public static final String MOVE_ARRIVAL = "You made your way to %s.";
 	public static final String MOVE_UNKNOWN = "You don't see a way to go there.";
 	public static final String MOVE_ALREADY_THERE = "You are already here.";
 	public static final String MOVE_BLOCKED = "You can't reach that place from here.";
@@ -16,8 +15,6 @@ public abstract class MessageConstants {
 	public static final String TALK_TARGET_REQUIRED = "Who would you like to communicate?";
 	public static final String TALK_CHARACTER_NOT_FOUND = "There is no one here by that name.";
 	public static final String TALK_GENERAL_RESPONSE = "You speak into the silence.";
-	public static final String TALK_RESPONSE = "%s share a thing with you.";
-	public static final String TALK_RESPONSE_WITH_TOPIC = "%s share about %s.";
 	public static final String TALK_RESPONSE_WITH_TOPIC_NO_CHARACTER = "You asked about %s.";
 
 	public static final String USE_TARGET_REQUIRED = "What would you like to use?";

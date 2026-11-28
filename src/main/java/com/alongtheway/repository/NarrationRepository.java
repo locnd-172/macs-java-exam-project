@@ -2,7 +2,6 @@ package com.alongtheway.repository;
 
 import com.alongtheway.config.GameConstants;
 import com.alongtheway.domain.narrative.NarrativeContent;
-
 import com.fasterxml.jackson.databind.JsonNode;
 
 import java.io.IOException;

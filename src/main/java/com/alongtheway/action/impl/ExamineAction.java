@@ -7,19 +7,23 @@ import com.alongtheway.domain.player.Inventory;
 import com.alongtheway.domain.world.Character;
 import com.alongtheway.domain.world.Item;
 import com.alongtheway.domain.world.Location;
+import com.alongtheway.domain.narrative.NarrativeContent;
 import com.alongtheway.parser.Command;
 import com.alongtheway.util.TextUtils;
 
 public class ExamineAction implements Action {
 	private final Command command;
+	private final NarrativeContent content;
 
 	/**
 	 * Creates an examine action for a command.
 	 *
 	 * @param command the command containing the target
+	 * @param content the story texts to show
 	 */
-	public ExamineAction(Command command) {
+	public ExamineAction(Command command, NarrativeContent content) {
 		this.command = command;
+		this.content = content;
 	}
 
 	@Override
@@ -31,14 +35,14 @@ public class ExamineAction implements Action {
 			|| target.isBlank()
 			|| GameConstants.Commands.EXAMINE_LOCATION_TARGETS.contains(TextUtils.normalize(target))
 		) {
-			respondDescription(session, location.getDescription());
+			session.respond(content.message(location, null, null, null));
 			return;
 		}
 
 		// examine item in a location
 		Item item = location.findItem(target);
 		if (item != null) {
-			respondDescription(session, item.examine());
+			session.respond(content.message(location, null, item, null));
 			return;
 		}
 
@@ -46,7 +50,7 @@ public class ExamineAction implements Action {
 		Inventory inventory = session.getPlayer().getInventory();
 		item = inventory.findItem(target);
 		if (item != null) {
-			respondDescription(session, item.examine());
+			session.respond(content.message(location, null, item, null));
 			return;
 		}
 
