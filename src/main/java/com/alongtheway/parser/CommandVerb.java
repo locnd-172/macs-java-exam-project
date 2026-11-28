@@ -12,6 +12,7 @@ public enum CommandVerb {
 	ASSIST,
 	HELP,
 	JOURNAL,
+	INVENTORY,
 	UNKNOWN;
 
 	/**
@@ -29,6 +30,7 @@ public enum CommandVerb {
 		if (GameConstants.Commands.TALK_TOKENS.contains(token)) return TALK;
 		if (GameConstants.Commands.USE_TOKENS.contains(token)) return USE;
 		if (GameConstants.Commands.JOURNAL_TOKENS.contains(token)) return JOURNAL;
+		if (GameConstants.Commands.INVENTORY_TOKENS.contains(token)) return INVENTORY;
 		if (GameConstants.Commands.ASSIST_TOKENS.contains(token)) return ASSIST;
 		if (GameConstants.Commands.HELP_TOKENS.contains(token)) return HELP;
 		return UNKNOWN;

@@ -25,13 +25,12 @@ public class ExamineAction implements Action {
 	@Override
 	public void execute(GameSession session) {
 		String target = command.getTarget();
-		if (target == null || target.isBlank()) {
-			session.respond(GameConstants.Messages.EXAMINE_TARGET_REQUIRED);
-			return;
-		}
-
 		Location location = session.getPlayer().getLocation();
-		if (GameConstants.Commands.EXAMINE_LOCATION_TARGETS.contains(TextUtils.normalize(target))) {
+
+		if (target == null
+			|| target.isBlank()
+			|| GameConstants.Commands.EXAMINE_LOCATION_TARGETS.contains(TextUtils.normalize(target))
+		) {
 			respondDescription(session, location.getDescription());
 			return;
 		}

@@ -4,6 +4,7 @@ import com.alongtheway.action.impl.AssistAction;
 import com.alongtheway.action.impl.DropAction;
 import com.alongtheway.action.impl.ExamineAction;
 import com.alongtheway.action.impl.HelpAction;
+import com.alongtheway.action.impl.InventoryAction;
 import com.alongtheway.action.impl.JournalAction;
 import com.alongtheway.action.impl.MoveAction;
 import com.alongtheway.action.impl.TakeAction;
@@ -34,6 +35,7 @@ public class ActionFactory {
 			case ASSIST -> new AssistAction(command);
 			case HELP -> hasTarget(command) ? new AssistAction(command) : new HelpAction();
 			case JOURNAL -> new JournalAction(command);
+			case INVENTORY -> new InventoryAction();
 			default -> null;
 		};
 	}
