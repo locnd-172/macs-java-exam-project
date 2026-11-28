@@ -32,7 +32,7 @@ public abstract class MessageConstants {
 		You can try commands such as:
 		  go to <place>               e.g. go to the cafe
 		  go <direction>              e.g. go north, go south-east
-		  look around                 e.g. look around
+		  look                        e.g. look, look around
 		  examine <thing or person>   e.g. examine notice board
 		  talk to <person>            e.g. talk to Emma about the journal
 		  help <person>               e.g. help the gardener
@@ -42,7 +42,6 @@ public abstract class MessageConstants {
 		  journal                     e.g. journal
 		  help                        shows this list""";
 
-	public static final String EXAMINE_TARGET_REQUIRED = "What do you want to check?";
 	public static final String EXAMINE_TARGET_NOT_FOUND = "There's no such item here!";
 	public static final String EXAMINE_DESCRIPTION_UNAVAILABLE = "There is nothing more to notice!";
 

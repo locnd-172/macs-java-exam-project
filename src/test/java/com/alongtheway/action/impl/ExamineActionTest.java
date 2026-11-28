@@ -85,6 +85,14 @@ public class ExamineActionTest {
 	void testExamineLocation() {
 		factory.create(parser.parse("look around")).execute(session);
 		assertEquals(bookshop.getDescription(), session.takeMessage());
+
+		factory.create(parser.parse("look")).execute(session);
+		assertEquals(bookshop.getDescription(), session.takeMessage());
+
+		// a location without a description
+		player.setLocation(new Location("field", "field", null, List.of()));
+		factory.create(parser.parse("look")).execute(session);
+		assertEquals(GameConstants.Messages.EXAMINE_DESCRIPTION_UNAVAILABLE, session.takeMessage());
 	}
 
 	@Test
@@ -96,9 +104,6 @@ public class ExamineActionTest {
 
 	@Test
 	void testTargetNotFound() {
-		factory.create(parser.parse("inspect")).execute(session);
-		assertEquals(GameConstants.Messages.EXAMINE_TARGET_REQUIRED, session.takeMessage());
-
 		factory.create(parser.parse("view the bag")).execute(session);
 		assertEquals(GameConstants.Messages.EXAMINE_TARGET_NOT_FOUND, session.takeMessage());
 	}
