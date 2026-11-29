@@ -57,19 +57,10 @@ public class ExamineAction implements Action {
 		// examine a character
 		Character character = location.findCharacter(target);
 		if (character != null) {
-			respondDescription(session, character.getDescription());
+			session.respond(content.message(location, character, null, null));
 			return;
 		}
 
 		session.respond(GameConstants.Messages.EXAMINE_TARGET_NOT_FOUND);
-	}
-
-	private void respondDescription(GameSession session, String description) {
-		if (description == null || description.isBlank()) {
-			session.respond(GameConstants.Messages.EXAMINE_DESCRIPTION_UNAVAILABLE);
-			return;
-		}
-
-		session.respond(description);
 	}
 }

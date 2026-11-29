@@ -10,9 +10,11 @@ import com.alongtheway.domain.world.Item;
 import com.alongtheway.domain.world.Location;
 import com.alongtheway.domain.world.World;
 import com.alongtheway.parser.CommandParser;
+import com.alongtheway.repository.NarrationRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.io.IOException;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -25,81 +27,70 @@ public class ExamineActionTest {
 	private Item book;
 	private Item photo;
 	private Item journal;
-	private Character ada;
+	private Character alex;
 
 	private ActionFactory factory;
 	private CommandParser parser;
 	private GameSession session;
 
 	@BeforeEach
-	void setUp() {
+	void setUp() throws IOException {
 		world = new World();
 
-		bookshop = new Location("bookshop", "bookshop", "A cozy bookshop filled with old books.", List.of());
+		bookshop = new Location("old-bookshop", "bookshop", null, List.of());
 		world.addLocations(List.of(bookshop));
 
-		book = new Item("old book", List.of("book"));
+		book = new Item("old-journal", "old book", List.of("book"));
 		photo = new Item("photo", List.of("picture"));
-		journal = new Item("journal", List.of("notebook"));
+		journal = new Item("notice-board", "journal", List.of("notebook"));
 
-		ada = new Character("Ada", "The bookseller is arranging the shelves.", List.of("bookseller"));
-
-		book.setDescription("Its pages are marked with notes.");
-		photo.setDescription("A picture shows the old village bridge.");
-		journal.setDescription("Precious memories.");
+		alex = new Character("alex", "Alex", null, List.of("bookseller"));
 
 		bookshop.addItem(book);
 		bookshop.addItem(photo);
-		bookshop.addCharacter(ada);
+		bookshop.addCharacter(alex);
 
 		player = new Player("player01", "Test Player", bookshop, new Journal());
 		player.takeItem(journal);
 
 		session = new GameSession(world, player);
-		factory = new ActionFactory();
+		factory = new ActionFactory(new NarrationRepository().load());
 		parser = new CommandParser();
 	}
 
 	@Test
 	void testExamineLocationItem() {
-		factory.create(parser.parse("look at the photo")).execute(session);
-		assertEquals(photo.examine(), session.takeMessage());
-
 		factory.create(parser.parse("read the book")).execute(session);
-		assertEquals(book.examine(), session.takeMessage());
+		assertEquals("The Mysterious Journal - examine.", session.takeMessage());
+
+		factory.create(parser.parse("look at the photo")).execute(session);
+		assertEquals(GameConstants.Messages.GENERIC_NARRATION, session.takeMessage());
 	}
 
 	@Test
 	void testExamineInventoryItem() {
 		factory.create(parser.parse("inspect notebook")).execute(session);
-		assertEquals(journal.examine(), session.takeMessage());
+		assertEquals("Notice Board - examine.", session.takeMessage());
 	}
 
 	@Test
 	void testExamineCharacter() {
 		factory.create(parser.parse("look at the bookseller")).execute(session);
-		assertEquals(ada.getDescription(), session.takeMessage());
+		assertEquals("Alex - encounter.", session.takeMessage());
 	}
 
 	@Test
 	void testExamineLocation() {
 		factory.create(parser.parse("look around")).execute(session);
-		assertEquals(bookshop.getDescription(), session.takeMessage());
+		assertEquals("The Bookshop - arrival.", session.takeMessage());
 
 		factory.create(parser.parse("look")).execute(session);
-		assertEquals(bookshop.getDescription(), session.takeMessage());
+		assertEquals("The Bookshop - arrival.", session.takeMessage());
 
-		// a location without a description
+		// a location without text
 		player.setLocation(new Location("field", "field", null, List.of()));
 		factory.create(parser.parse("look")).execute(session);
-		assertEquals(GameConstants.Messages.EXAMINE_DESCRIPTION_UNAVAILABLE, session.takeMessage());
-	}
-
-	@Test
-	void testMissingDescription() {
-		bookshop.addItem(new Item("note", List.of()));
-		factory.create(parser.parse("inspect note")).execute(session);
-		assertEquals(GameConstants.Messages.EXAMINE_DESCRIPTION_UNAVAILABLE, session.takeMessage());
+		assertEquals(GameConstants.Messages.GENERIC_NARRATION, session.takeMessage());
 	}
 
 	@Test
