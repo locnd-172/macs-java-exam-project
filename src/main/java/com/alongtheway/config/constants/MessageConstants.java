@@ -7,6 +7,12 @@ public abstract class MessageConstants {
 	public static final String GENERIC_NARRATION = "A quiet moment passes.";
 
 	public static final String ERROR_RESOURCE_NOT_FOUND = "Could not find %s.";
+	public static final String STARTUP_FAILED = "The game could not start: %s";
+
+	public static final String ASK_NAME = "What is your name? ";
+	public static final String PROMPT = "> ";
+	public static final String UNKNOWN_INPUT = "I don't understand that. Type 'help' to see what you can do.";
+	public static final String GOODBYE = "Goodbye.";
 
 	public static final String MOVE_UNKNOWN = "You don't see a way to go there.";
 	public static final String MOVE_ALREADY_THERE = "You are already here.";
@@ -36,6 +42,7 @@ public abstract class MessageConstants {
 		  use <item>                  e.g. use old key
 		  journal                     e.g. journal
 		  inventory                   e.g. inventory, i
+		  quit                        e.g. quit, exit
 		  help                        shows this list""";
 
 	public static final String EXAMINE_TARGET_NOT_FOUND = "There's no such item here!";

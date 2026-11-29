@@ -16,7 +16,8 @@ public final class GameConstants {
 
 		public static final String GAME_TITLE = "Somewhere Along the Way";
 		public static final String STARTING_LOCATION_ID = "village-square";
-		public static final String SAVE_DIRECTORY = "src/main/resources/saves";
+		public static final String SAVE_DIRECTORY = "saves";
+		public static final String PLAYER_NAME = "Traveler";
 	}
 
 	public static final class Text extends TextConstants {
