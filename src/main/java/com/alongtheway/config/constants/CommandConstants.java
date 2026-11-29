@@ -55,6 +55,14 @@ public abstract class CommandConstants {
 		"quit", "exit", "stop"
 	);
 
-    public static final String DIRECTION_FILLER_REGEX = "\\b(to|the|toward|towards)\\b";
+	public static final Set<String> NEW_TOKENS = Set.of(
+		"new", "start"
+	);
+
+	public static final Set<String> LOAD_TOKENS = Set.of(
+		"load", "resume"
+	);
+
+	public static final String DIRECTION_FILLER_REGEX = "\\b(to|the|toward|towards)\\b";
 
 }
