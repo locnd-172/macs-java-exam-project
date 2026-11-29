@@ -3,6 +3,7 @@ package com.alongtheway;
 import java.io.IOException;
 
 import com.alongtheway.config.GameConstants;
+import com.alongtheway.service.GameMenu;
 import com.alongtheway.service.GameService;
 
 public class Main {
@@ -10,7 +11,8 @@ public class Main {
 	public static void main(String[] args) {
 		try {
 			GameService gameService = new GameService();
-			GameConsole console = new GameConsole(System.in, System.out, gameService);
+			GameMenu gameMenu = new GameMenu(gameService);
+			GameConsole console = new GameConsole(System.in, System.out, gameMenu);
 
 			console.start();
 

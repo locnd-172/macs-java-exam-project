@@ -26,6 +26,12 @@ import com.alongtheway.repository.WorldRepository;
 
 public class GameService {
 
+	private enum State {
+		NO_GAME,
+		AWAITING_NAME,
+		IN_PROGRESS
+	}
+
 	private final CommandParser parser = new CommandParser();
 	private final ActionFactory actionFactory;
 	private final WorldRepository worldRepository;
@@ -33,6 +39,8 @@ public class GameService {
 	private final NarrativeContent content;
 	private final SessionRepository sessionRepository;
 
+	private State state = State.NO_GAME;
+	private String playerName;
 	private GameSession session;
 
 	/**
@@ -59,40 +67,71 @@ public class GameService {
 	}
 
 	/**
-	 * Starts a new game.
+	 * Checks whether the player is in a game, including while awaiting the name.
 	 *
-	 * @param playerName the player's name
-	 * @return the intro of the game
+	 * @return true until the player quits
 	 */
-	public String init(String playerName) {
-		World world = this.worldRepository.load();
-
-		Player player = new Player(
-			UUID.randomUUID().toString(),
-			playerName,
-			world.getStartingLocation(),
-			new Journal()
-		);
-
-		AssessmentEngine assessment = new AssessmentEngine(this.archetypes);
-
-		this.session = new GameSession(world, player, assessment);
-
-		return this.content.getIntro();
+	public boolean isInGame() {
+		return this.state != State.NO_GAME;
 	}
 
 	/**
-	 * Handles input typed by the player.
+	 * Begins a game, awaiting the player's name.
 	 *
-	 * @param input the player's input
+	 * @return the question to ask
+	 */
+	public String newGame() {
+		return enterNextState(State.AWAITING_NAME);
+	}
+
+	/**
+	 * Begins a game from a saved game.
+	 *
 	 * @return the text to show
 	 */
-	public String handle(String input) {
+	public String loadGame() {
+		// TODO: load actual saved game
+		return "";
+	}
+
+	/**
+	 * General handler for input command when in game.
+	 *
+	 * @param input the player's line
+	 * @return the text to show
+	 */
+	public String handleInGame(String input) {
+		return switch (this.state) {
+			case AWAITING_NAME -> handleStart(input);
+			case IN_PROGRESS -> handleCommand(input);
+			case NO_GAME -> GameConstants.Messages.UNKNOWN_INPUT;
+		};
+	}
+
+	/**
+	 * Handles player's name input, starting game.
+	 *
+	 * @param input the typed name (could be blank)
+	 * @return the intro of the game
+	 */
+	private String handleStart(String input) {
+		String name = input == null ? GameConstants.Text.EMPTY : input.trim();
+
+		this.playerName = name.isEmpty() ? GameConstants.Defaults.PLAYER_NAME : name;
+		return enterNextState(State.IN_PROGRESS);
+	}
+
+	/**
+	 * Handles player's command when in game.
+	 *
+	 * @param input the typed command
+	 * @return the text to show
+	 */
+	private String handleCommand(String input) {
 		Command command = this.parser.parse(input);
 
 		if (command != null && command.getVerb() == CommandVerb.QUIT) {
-			this.session = null;
-			return GameConstants.Messages.GOODBYE;
+			return enterNextState(State.NO_GAME);
 		}
 
 		Action action = this.actionFactory.create(command);
@@ -105,11 +144,43 @@ public class GameService {
 	}
 
 	/**
-	 * Checks whether the game is in progress.
+	 * Moves to a state and does what entering it means.
 	 *
-	 * @return true until the game ends or the player quits
+	 * @param next the state to move to
+	 * @return the text to show on entering it
 	 */
-	public boolean isRunning() {
-		return this.session != null && this.session.isActive();
+	private String enterNextState(State next) {
+		this.state = next;
+
+		return switch (next) {
+			case AWAITING_NAME -> GameConstants.Messages.ASK_NAME;
+			case IN_PROGRESS -> startGame();
+			case NO_GAME -> {
+				this.session = null;
+				yield GameConstants.Messages.LEFT_GAME;
+			}
+		};
+	}
+
+	/**
+	 * Starts the game by creating its session.
+	 *
+	 * @return the intro of the game
+	 */
+	private String startGame() {
+		World world = this.worldRepository.load();
+
+		Player player = new Player(
+			UUID.randomUUID().toString(),
+			this.playerName,
+			world.getStartingLocation(),
+			new Journal()
+		);
+
+		AssessmentEngine assessment = new AssessmentEngine(this.archetypes);
+
+		this.session = new GameSession(world, player, assessment);
+
+		return this.content.getIntro();
 	}
 }

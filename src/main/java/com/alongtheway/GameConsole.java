@@ -5,58 +5,42 @@ import java.io.PrintStream;
 import java.util.Scanner;
 
 import com.alongtheway.config.GameConstants;
-import com.alongtheway.service.GameService;
+import com.alongtheway.service.GameMenu;
 
 public class GameConsole {
 
 	private final Scanner input;
 	private final PrintStream output;
-	private final GameService gameService;
+	private final GameMenu gameMenu;
 
 	/**
 	 * Creates the console.
 	 *
-	 * @param input       where the player types
-	 * @param output      where the game prints
-	 * @param gameService understands the player's input
+	 * @param input    where the player types
+	 * @param output   where the game prints
+	 * @param gameMenu understands the player's input
 	 */
-	public GameConsole(InputStream input, PrintStream output, GameService gameService) {
+	public GameConsole(InputStream input, PrintStream output, GameMenu gameMenu) {
 		this.input = new Scanner(input);
 		this.output = output;
-		this.gameService = gameService;
+		this.gameMenu = gameMenu;
 	}
 
 	public void start() {
 		this.output.println(GameConstants.Defaults.GAME_TITLE);
 
-		String name = askName();
+		while (this.gameMenu.isRunning()) {
+			if (this.gameMenu.isInMenu()) {
+				this.output.println();
+				this.output.println(GameConstants.Messages.MENU);
+			}
 
-		this.output.println(this.gameService.init(name));
-
-		while (this.gameService.isRunning()) {
 			this.output.print(GameConstants.Messages.PROMPT);
 			if (!this.input.hasNextLine())
 				break;
 
 			String line = this.input.nextLine();
-			this.output.println(this.gameService.handle(line));
+			this.output.println(this.gameMenu.handle(line));
 		}
-	}
-
-	/**
-	 * Asks for the player's name.
-	 *
-	 * @return the typed name, or default name
-	 */
-	private String askName() {
-		this.output.print(GameConstants.Messages.ASK_NAME);
-
-		if (this.input.hasNextLine()) {
-			String name = this.input.nextLine().trim();
-			if (!name.isEmpty()) {
-				return name;
-			}
-		}
-		return GameConstants.Defaults.PLAYER_NAME;
 	}
 }
