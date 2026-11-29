@@ -19,11 +19,9 @@ public abstract class MessageConstants {
 
 	public static final String USE_TARGET_REQUIRED = "What would you like to use?";
 	public static final String USE_ITEM_NOT_FOUND = "You are not carrying anything by that name.";
-	public static final String USE_RESPONSE = "You use the %s.";
 
 	public static final String ASSIST_TARGET_REQUIRED = "Who would you like to help?";
 	public static final String ASSIST_CHARACTER_NOT_FOUND = "No one here goes by that name.";
-	public static final String ASSIST_RESPONSE = "You offer to help %s.";
 
 	public static final String HELP_COMMANDS = """
 		You can try commands such as:
@@ -41,7 +39,6 @@ public abstract class MessageConstants {
 		  help                        shows this list""";
 
 	public static final String EXAMINE_TARGET_NOT_FOUND = "There's no such item here!";
-	public static final String EXAMINE_DESCRIPTION_UNAVAILABLE = "There is nothing more to notice!";
 
 	public static final String INVENTORY_EMPTY = "You are not carrying anything.";
 	public static final String INVENTORY_LIST = "You are carrying: %s.";

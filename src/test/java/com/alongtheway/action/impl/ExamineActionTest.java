@@ -1,5 +1,12 @@
 package com.alongtheway.action.impl;
 
+import java.io.IOException;
+import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
 import com.alongtheway.action.ActionFactory;
 import com.alongtheway.config.GameConstants;
 import com.alongtheway.domain.GameSession;
@@ -11,22 +18,15 @@ import com.alongtheway.domain.world.Location;
 import com.alongtheway.domain.world.World;
 import com.alongtheway.parser.CommandParser;
 import com.alongtheway.repository.NarrationRepository;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-
-import java.io.IOException;
-import java.util.List;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class ExamineActionTest {
 	private World world;
 	private Location bookshop;
 	private Player player;
 
-	private Item book;
-	private Item photo;
 	private Item journal;
+	private Item photo;
+	private Item board;
 	private Character alex;
 
 	private ActionFactory factory;
@@ -37,21 +37,21 @@ public class ExamineActionTest {
 	void setUp() throws IOException {
 		world = new World();
 
-		bookshop = new Location("old-bookshop", "bookshop", null, List.of());
+		bookshop = new Location("old-bookshop", "The Bookshop", null, List.of());
 		world.addLocations(List.of(bookshop));
 
-		book = new Item("old-journal", "old book", List.of("book"));
+		journal = new Item("old-journal", "The Mysterious Journal", List.of("journal", "old journal"));
 		photo = new Item("photo", List.of("picture"));
-		journal = new Item("notice-board", "journal", List.of("notebook"));
+		board = new Item("notice-board", "Notice Board", List.of("board"));
 
 		alex = new Character("alex", "Alex", null, List.of("bookseller"));
 
-		bookshop.addItem(book);
+		bookshop.addItem(journal);
 		bookshop.addItem(photo);
 		bookshop.addCharacter(alex);
 
 		player = new Player("player01", "Test Player", bookshop, new Journal());
-		player.takeItem(journal);
+		player.takeItem(board);
 
 		session = new GameSession(world, player);
 		factory = new ActionFactory(new NarrationRepository().load());
@@ -60,7 +60,7 @@ public class ExamineActionTest {
 
 	@Test
 	void testExamineLocationItem() {
-		factory.create(parser.parse("read the book")).execute(session);
+		factory.create(parser.parse("read the journal")).execute(session);
 		assertEquals("The Mysterious Journal - examine.", session.takeMessage());
 
 		factory.create(parser.parse("look at the photo")).execute(session);
@@ -69,7 +69,7 @@ public class ExamineActionTest {
 
 	@Test
 	void testExamineInventoryItem() {
-		factory.create(parser.parse("inspect notebook")).execute(session);
+		factory.create(parser.parse("inspect board")).execute(session);
 		assertEquals("Notice Board - examine.", session.takeMessage());
 	}
 

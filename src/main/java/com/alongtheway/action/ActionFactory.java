@@ -43,9 +43,9 @@ public class ActionFactory {
 			case TAKE -> new TakeAction(command);
 			case DROP -> new DropAction(command);
 			case TALK -> new TalkAction(command, content);
-			case USE -> new UseAction(command);
-			case ASSIST -> new AssistAction(command);
-			case HELP -> hasTarget(command) ? new AssistAction(command) : new HelpAction();
+			case USE -> new UseAction(command, content);
+			case ASSIST -> new AssistAction(command, content);
+			case HELP -> hasTarget(command) ? new AssistAction(command, content) : new HelpAction();
 			case JOURNAL -> new JournalAction(command);
 			case INVENTORY -> new InventoryAction();
 			default -> null;
