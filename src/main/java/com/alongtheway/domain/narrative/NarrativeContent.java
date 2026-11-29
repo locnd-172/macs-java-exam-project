@@ -51,7 +51,7 @@ public class NarrativeContent {
 	 * @param location  the location, or null
 	 * @param character the character, or null
 	 * @param item      the item, or null
-	 * @param topic     what is asked, or null
+	 * @param topic     what is asked, or done with the item, or null
 	 * @return the message to show, never null
 	 */
 	public String message(Location location, Character character, Item item, String topic) {
@@ -60,7 +60,8 @@ public class NarrativeContent {
 		if (character != null) {
 			text = characterMessage(character.getCharacterId(), topic);
 		} else if (item != null) {
-			text = find(this.itemResponses, item.getItemId(), EXAMINE);
+			String key = topic == null || topic.isBlank() ? EXAMINE : topic;
+			text = find(this.itemResponses, item.getItemId(), key);
 		} else if (location != null) {
 			text = find(this.locationResponses, location.getLocationId(), ARRIVAL);
 		}

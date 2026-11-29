@@ -40,7 +40,8 @@
           "name": "Notice Board",
           "aliases": ["board", "notice", "announcement"],
           "responses": {
-            "examine": "Notice Board - examine."
+            "examine": "Notice Board - examine.",
+            "use": "Notice Board - use."
           }
         }
       ]
@@ -92,7 +93,8 @@
           "name": "The Mysterious Journal",
           "aliases": ["journal", "old journal", "book"],
           "responses": {
-            "examine": "The Mysterious Journal - examine."
+            "examine": "The Mysterious Journal - examine.",
+            "use": "The Mysterious Journal - use."
           }
         }
       ]

@@ -1,12 +1,13 @@
 package com.alongtheway.action.impl;
 
+import java.io.IOException;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-
 import com.alongtheway.action.ActionFactory;
 import com.alongtheway.config.GameConstants;
 import com.alongtheway.domain.GameSession;
@@ -16,53 +17,48 @@ import com.alongtheway.domain.world.Item;
 import com.alongtheway.domain.world.Location;
 import com.alongtheway.domain.world.World;
 import com.alongtheway.parser.CommandParser;
+import com.alongtheway.repository.NarrationRepository;
 
 class UseActionTest {
 	private GameSession session;
 	private ActionFactory factory;
 	private CommandParser parser;
-	private Item photograph;
-	private Item camera;
+	private Item board;
+	private Item journal;
 
 	@BeforeEach
-	void setUp() {
+	void setUp() throws IOException {
 		World world = new World();
 		Location bridge = new Location("bridge", "bridge", "old bridge", List.of());
 		world.addLocations(List.of(bridge));
 
 		Player player = new Player("player01", "Test Player", bridge, new Journal());
-		photograph = new Item("old photograph", List.of("picture", "photo"));
-		camera = new Item("camera", List.of("camera"));
+		board = new Item("notice-board", "notice board", List.of("board"));
+		journal = new Item("old-journal", "old journal", List.of("journal"));
 
-		player.takeItem(photograph);
-		player.takeItem(camera);
+		player.takeItem(board);
+		player.takeItem(journal);
 
 		session = new GameSession(world, player);
-		factory = new ActionFactory();
+		factory = new ActionFactory(new NarrationRepository().load());
 		parser = new CommandParser();
 	}
 
 	@Test
 	void testUseItem() {
-		factory.create(parser.parse("use camera")).execute(session);
-		assertEquals(
-			String.format(GameConstants.Messages.USE_RESPONSE, camera.getName()),
-			session.takeMessage()
-		);
+		factory.create(parser.parse("use board")).execute(session);
+		assertEquals("Notice Board - use.", session.takeMessage());
 
-		factory.create(parser.parse("try photo")).execute(session);
-		assertEquals(
-			String.format(GameConstants.Messages.USE_RESPONSE, photograph.getName()),
-			session.takeMessage()
-		);
+		factory.create(parser.parse("try journal")).execute(session);
+		assertEquals("The Mysterious Journal - use.", session.takeMessage());
 
-		assertTrue(session.getPlayer().getInventory().contains(camera));
-		assertTrue(session.getPlayer().getInventory().contains(photograph));
+		assertTrue(session.getPlayer().getInventory().contains(board));
+		assertTrue(session.getPlayer().getInventory().contains(journal));
 	}
 
 	@Test
 	void testMissingItem() {
-		factory.create(parser.parse("use journal")).execute(session);
+		factory.create(parser.parse("use camera")).execute(session);
 		assertEquals(GameConstants.Messages.USE_ITEM_NOT_FOUND, session.takeMessage());
 	}
 
