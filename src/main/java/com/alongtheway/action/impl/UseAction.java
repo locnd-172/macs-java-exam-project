@@ -3,20 +3,27 @@ package com.alongtheway.action.impl;
 import com.alongtheway.action.Action;
 import com.alongtheway.config.GameConstants;
 import com.alongtheway.domain.GameSession;
+import com.alongtheway.domain.narrative.NarrativeContent;
 import com.alongtheway.domain.player.Inventory;
 import com.alongtheway.domain.world.Item;
+import com.alongtheway.domain.world.Location;
 import com.alongtheway.parser.Command;
 
 public class UseAction implements Action {
+	private static final String USE_TOPIC = "use";
+
 	private final Command command;
+	private final NarrativeContent content;
 
 	/**
 	 * Creates a use action for a command.
 	 *
 	 * @param command the command containing item
+	 * @param content the story texts to show
 	 */
-	public UseAction(Command command) {
+	public UseAction(Command command, NarrativeContent content) {
 		this.command = command;
+		this.content = content;
 	}
 
 	@Override
@@ -34,7 +41,7 @@ public class UseAction implements Action {
 			return;
 		}
 
-		// TODO: Use Narrator to resolve the item's effect.
-		session.respond(String.format(GameConstants.Messages.USE_RESPONSE, item.getName()));
+		Location location = session.getPlayer().getLocation();
+		session.respond(content.message(location, null, item, USE_TOPIC));
 	}
 }

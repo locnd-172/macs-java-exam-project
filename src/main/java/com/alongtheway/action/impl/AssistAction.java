@@ -3,20 +3,26 @@ package com.alongtheway.action.impl;
 import com.alongtheway.action.Action;
 import com.alongtheway.config.GameConstants;
 import com.alongtheway.domain.GameSession;
+import com.alongtheway.domain.narrative.NarrativeContent;
 import com.alongtheway.domain.world.Character;
 import com.alongtheway.domain.world.Location;
 import com.alongtheway.parser.Command;
 
 public class AssistAction implements Action {
+	private static final String HELP_TOPIC = "help";
+
 	private final Command command;
+	private final NarrativeContent content;
 
 	/**
 	 * Creates an assist action for a command.
 	 *
 	 * @param command the command containing the character
+	 * @param content the story texts to show
 	 */
-	public AssistAction(Command command) {
+	public AssistAction(Command command, NarrativeContent content) {
 		this.command = command;
+		this.content = content;
 	}
 
 	@Override
@@ -34,7 +40,6 @@ public class AssistAction implements Action {
 			return;
 		}
 
-		// TODO: Use Narrator to resolve the help.
-		session.respond(String.format(GameConstants.Messages.ASSIST_RESPONSE, character.getName()));
+		session.respond(content.message(location, character, null, HELP_TOPIC));
 	}
 }

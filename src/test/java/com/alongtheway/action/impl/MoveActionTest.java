@@ -11,9 +11,11 @@ import com.alongtheway.domain.world.Location;
 import com.alongtheway.domain.world.World;
 import com.alongtheway.parser.Command;
 import com.alongtheway.parser.CommandParser;
+import com.alongtheway.repository.NarrationRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.io.IOException;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -35,10 +37,10 @@ public class MoveActionTest {
 	private GameSession session;
 
 	@BeforeEach
-	void setUp() {
+	void setUp() throws IOException {
 		world = new World();
 
-		entrance = new Location("entrance", "village entrance", "village entrance description", List.of());
+		entrance = new Location("village-entrance", "village entrance", "village entrance description", List.of());
 		square = new Location("village-square", "village square", "village square description", List.of("square"));
 		cafe = new Location("cafe", "café", "café description", List.of());
 		bookshop = new Location("old-bookshop", "old bookshop", "old bookshop description", List.of());
@@ -54,7 +56,7 @@ public class MoveActionTest {
 		journal = new Journal();
 		player = new Player("player01", "Test Player", entrance, journal);
 
-		actionFactory = new ActionFactory();
+		actionFactory = new ActionFactory(new NarrationRepository().load());
 		parser = new CommandParser();
 		session = new GameSession(world, player);
 	}
@@ -70,10 +72,7 @@ public class MoveActionTest {
 		action.execute(session);
 
 		assertSame(square, player.getLocation());
-		assertEquals(
-			String.format(GameConstants.Messages.MOVE_ARRIVAL, square.getName()),
-			session.takeMessage()
-		);
+		assertEquals("Village Square - arrival.", session.takeMessage());
 	}
 
 	@Test
@@ -99,14 +98,12 @@ public class MoveActionTest {
 		// direction with an exit
 		go("go north");
 		assertSame(square, player.getLocation());
-		assertEquals(
-			String.format(GameConstants.Messages.MOVE_ARRIVAL, square.getName()),
-			session.takeMessage()
-		);
+		assertEquals("Village Square - arrival.", session.takeMessage());
 
 		// filler words are ignored
 		go("walk to the east");
 		assertSame(cafe, player.getLocation());
+		assertEquals("Every Half Café - arrival.", session.takeMessage());
 
 		// direction without an exit
 		go("go south");

@@ -7,6 +7,7 @@ import com.alongtheway.config.GameConstants;
 import com.alongtheway.domain.GameSession;
 import com.alongtheway.domain.narrative.Journal;
 import com.alongtheway.domain.narrative.JournalEntry;
+import com.alongtheway.domain.narrative.NarrativeContent;
 import com.alongtheway.domain.player.Player;
 import com.alongtheway.domain.world.Location;
 import com.alongtheway.domain.world.World;
@@ -40,7 +41,7 @@ public class JournalActionTest {
 		journal = new Journal();
 		player = new Player("player01", "Test Player", location, journal);
 
-		actionFactory = new ActionFactory();
+		actionFactory = new ActionFactory(new NarrativeContent());
 		parser = new CommandParser();
 
 		session = new GameSession(world, player);

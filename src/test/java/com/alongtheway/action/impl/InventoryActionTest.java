@@ -4,6 +4,7 @@ import com.alongtheway.action.ActionFactory;
 import com.alongtheway.config.GameConstants;
 import com.alongtheway.domain.GameSession;
 import com.alongtheway.domain.narrative.Journal;
+import com.alongtheway.domain.narrative.NarrativeContent;
 import com.alongtheway.domain.player.Player;
 import com.alongtheway.domain.world.Item;
 import com.alongtheway.domain.world.Location;
@@ -39,7 +40,7 @@ public class InventoryActionTest {
 		player = new Player("player01", "Test Player", square, new Journal());
 
 		session = new GameSession(world, player);
-		factory = new ActionFactory();
+		factory = new ActionFactory(new NarrativeContent());
 		parser = new CommandParser();
 	}
 

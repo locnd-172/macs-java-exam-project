@@ -2,11 +2,11 @@ package com.alongtheway.action.impl;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+import java.io.IOException;
 import java.util.List;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-
 import com.alongtheway.action.ActionFactory;
 import com.alongtheway.config.GameConstants;
 import com.alongtheway.domain.GameSession;
@@ -16,6 +16,7 @@ import com.alongtheway.domain.world.Character;
 import com.alongtheway.domain.world.Location;
 import com.alongtheway.domain.world.World;
 import com.alongtheway.parser.CommandParser;
+import com.alongtheway.repository.NarrationRepository;
 
 class AssistActionTest {
 	private World world;
@@ -27,20 +28,19 @@ class AssistActionTest {
 
 	private Character thomas;
 
-
 	private ActionFactory factory;
 	private CommandParser parser;
 	private GameSession session;
 
 
 	@BeforeEach
-	void setUp() {
+	void setUp() throws IOException {
 		world = new World();
 
 		garden = new Location("garden", "garden", "garden", List.of());
 		cafe = new Location("cafe", "cafe", "cafe", List.of());
 
-		thomas = new Character("Thomas", "gardener", List.of("gardener"));
+		thomas = new Character("liam", "Liam", "gardener", List.of("gardener"));
 
 		garden.addCharacter(thomas);
 		cafe.addCharacter(new Character("Mara", "cafe owner", List.of("barista")));
@@ -48,7 +48,7 @@ class AssistActionTest {
 		world.addLocations(List.of(garden, cafe));
 		player = new Player("player01", "Test Player", garden, new Journal());
 
-		factory = new ActionFactory();
+		factory = new ActionFactory(new NarrationRepository().load());
 		parser = new CommandParser();
 
 		session = new GameSession(world, player);
@@ -57,10 +57,7 @@ class AssistActionTest {
 	@Test
 	void testAssistCharacter() {
 		factory.create(parser.parse("help to the gardener")).execute(session);
-		assertEquals(
-			String.format(GameConstants.Messages.ASSIST_RESPONSE, thomas.getName()),
-			session.takeMessage()
-		);
+		assertEquals("Liam - help.", session.takeMessage());
 	}
 
 	@Test

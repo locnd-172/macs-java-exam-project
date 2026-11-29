@@ -1,5 +1,12 @@
 package com.alongtheway.action.impl;
 
+import java.io.IOException;
+import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
 import com.alongtheway.action.ActionFactory;
 import com.alongtheway.config.GameConstants;
 import com.alongtheway.domain.GameSession;
@@ -10,96 +17,80 @@ import com.alongtheway.domain.world.Item;
 import com.alongtheway.domain.world.Location;
 import com.alongtheway.domain.world.World;
 import com.alongtheway.parser.CommandParser;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-
-import java.util.List;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import com.alongtheway.repository.NarrationRepository;
 
 public class ExamineActionTest {
 	private World world;
 	private Location bookshop;
 	private Player player;
 
-	private Item book;
-	private Item photo;
 	private Item journal;
-	private Character ada;
+	private Item photo;
+	private Item board;
+	private Character alex;
 
 	private ActionFactory factory;
 	private CommandParser parser;
 	private GameSession session;
 
 	@BeforeEach
-	void setUp() {
+	void setUp() throws IOException {
 		world = new World();
 
-		bookshop = new Location("bookshop", "bookshop", "A cozy bookshop filled with old books.", List.of());
+		bookshop = new Location("old-bookshop", "The Bookshop", null, List.of());
 		world.addLocations(List.of(bookshop));
 
-		book = new Item("old book", List.of("book"));
+		journal = new Item("old-journal", "The Mysterious Journal", List.of("journal", "old journal"));
 		photo = new Item("photo", List.of("picture"));
-		journal = new Item("journal", List.of("notebook"));
+		board = new Item("notice-board", "Notice Board", List.of("board"));
 
-		ada = new Character("Ada", "The bookseller is arranging the shelves.", List.of("bookseller"));
+		alex = new Character("alex", "Alex", null, List.of("bookseller"));
 
-		book.setDescription("Its pages are marked with notes.");
-		photo.setDescription("A picture shows the old village bridge.");
-		journal.setDescription("Precious memories.");
-
-		bookshop.addItem(book);
+		bookshop.addItem(journal);
 		bookshop.addItem(photo);
-		bookshop.addCharacter(ada);
+		bookshop.addCharacter(alex);
 
 		player = new Player("player01", "Test Player", bookshop, new Journal());
-		player.takeItem(journal);
+		player.takeItem(board);
 
 		session = new GameSession(world, player);
-		factory = new ActionFactory();
+		factory = new ActionFactory(new NarrationRepository().load());
 		parser = new CommandParser();
 	}
 
 	@Test
 	void testExamineLocationItem() {
-		factory.create(parser.parse("look at the photo")).execute(session);
-		assertEquals(photo.examine(), session.takeMessage());
+		factory.create(parser.parse("read the journal")).execute(session);
+		assertEquals("The Mysterious Journal - examine.", session.takeMessage());
 
-		factory.create(parser.parse("read the book")).execute(session);
-		assertEquals(book.examine(), session.takeMessage());
+		factory.create(parser.parse("look at the photo")).execute(session);
+		assertEquals(GameConstants.Messages.GENERIC_NARRATION, session.takeMessage());
 	}
 
 	@Test
 	void testExamineInventoryItem() {
-		factory.create(parser.parse("inspect notebook")).execute(session);
-		assertEquals(journal.examine(), session.takeMessage());
+		factory.create(parser.parse("inspect board")).execute(session);
+		assertEquals("Notice Board - examine.", session.takeMessage());
 	}
 
 	@Test
 	void testExamineCharacter() {
 		factory.create(parser.parse("look at the bookseller")).execute(session);
-		assertEquals(ada.getDescription(), session.takeMessage());
+		assertEquals("Alex - encounter.", session.takeMessage());
 	}
 
 	@Test
 	void testExamineLocation() {
 		factory.create(parser.parse("look around")).execute(session);
-		assertEquals(bookshop.getDescription(), session.takeMessage());
+		assertEquals("The Bookshop - arrival.", session.takeMessage());
 
 		factory.create(parser.parse("look")).execute(session);
-		assertEquals(bookshop.getDescription(), session.takeMessage());
+		assertEquals("The Bookshop - arrival.", session.takeMessage());
 
-		// a location without a description
+		// a location without text
 		player.setLocation(new Location("field", "field", null, List.of()));
 		factory.create(parser.parse("look")).execute(session);
-		assertEquals(GameConstants.Messages.EXAMINE_DESCRIPTION_UNAVAILABLE, session.takeMessage());
-	}
-
-	@Test
-	void testMissingDescription() {
-		bookshop.addItem(new Item("note", List.of()));
-		factory.create(parser.parse("inspect note")).execute(session);
-		assertEquals(GameConstants.Messages.EXAMINE_DESCRIPTION_UNAVAILABLE, session.takeMessage());
+		assertEquals(GameConstants.Messages.GENERIC_NARRATION, session.takeMessage());
 	}
 
 	@Test

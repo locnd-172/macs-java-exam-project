@@ -10,6 +10,7 @@ import com.alongtheway.action.ActionFactory;
 import com.alongtheway.config.GameConstants;
 import com.alongtheway.domain.GameSession;
 import com.alongtheway.domain.narrative.Journal;
+import com.alongtheway.domain.narrative.NarrativeContent;
 import com.alongtheway.domain.player.Player;
 import com.alongtheway.domain.world.Location;
 import com.alongtheway.domain.world.World;
@@ -24,7 +25,7 @@ class HelpActionTest {
 		world.addLocation(square);
 		GameSession session = new GameSession(world, new Player("player01", "Test Player", square, new Journal()));
 
-		new ActionFactory().create(new CommandParser().parse("help")).execute(session);
+		new ActionFactory(new NarrativeContent()).create(new CommandParser().parse("help")).execute(session);
 
 		assertEquals(GameConstants.Messages.HELP_COMMANDS, session.takeMessage());
 	}

@@ -29,6 +29,7 @@
           "responses": {
             "encounter": "Daniel - encounter.",
             "default": "Daniel - default.",
+            "help": "Daniel - help.",
             "future": "Daniel - future."
           }
         }
@@ -39,7 +40,8 @@
           "name": "Notice Board",
           "aliases": ["board", "notice", "announcement"],
           "responses": {
-            "examine": "Notice Board - examine."
+            "examine": "Notice Board - examine.",
+            "use": "Notice Board - use."
           }
         }
       ]
@@ -59,6 +61,7 @@
           "responses": {
             "encounter": "Emma - encounter.",
             "default": "Emma - default.",
+            "help": "Emma - help.",
             "journal": "Emma - journal."
           }
         }
@@ -79,6 +82,7 @@
           "responses": {
             "encounter": "Alex - encounter.",
             "default": "Alex - default.",
+            "help": "Alex - help.",
             "journal": "Alex - journal."
           }
         }
@@ -89,7 +93,8 @@
           "name": "The Mysterious Journal",
           "aliases": ["journal", "old journal", "book"],
           "responses": {
-            "examine": "The Mysterious Journal - examine."
+            "examine": "The Mysterious Journal - examine.",
+            "use": "The Mysterious Journal - use."
           }
         }
       ]
@@ -112,6 +117,7 @@
           "responses": {
             "encounter": "Liam - encounter.",
             "default": "Liam - default.",
+            "help": "Liam - help.",
             "garden": "Liam - garden."
           }
         }

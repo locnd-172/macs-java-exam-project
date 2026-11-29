@@ -6,18 +6,22 @@ import com.alongtheway.domain.GameSession;
 import com.alongtheway.domain.player.Player;
 import com.alongtheway.domain.world.Direction;
 import com.alongtheway.domain.world.Location;
+import com.alongtheway.domain.narrative.NarrativeContent;
 import com.alongtheway.parser.Command;
 
 public class MoveAction implements Action {
 	private final Command command;
+	private final NarrativeContent content;
 
 	/**
 	 * Creates a move action for a command.
 	 *
 	 * @param command the command containing the destination
+	 * @param content the story texts to show
 	 */
-	public MoveAction(Command command) {
+	public MoveAction(Command command, NarrativeContent content) {
 		this.command = command;
+		this.content = content;
 	}
 
 	@Override
@@ -48,6 +52,6 @@ public class MoveAction implements Action {
 		}
 
 		player.setLocation(destination);
-		session.respond(String.format(GameConstants.Messages.MOVE_ARRIVAL, destination.getName()));
+		session.respond(content.message(destination, null, null, null));
 	}
 }
