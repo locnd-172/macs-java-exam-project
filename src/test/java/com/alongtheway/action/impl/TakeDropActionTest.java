@@ -6,7 +6,9 @@ import com.alongtheway.action.ActionFactory;
 import com.alongtheway.config.GameConstants;
 import com.alongtheway.domain.GameSession;
 import com.alongtheway.domain.narrative.Journal;
+import com.alongtheway.domain.narrative.NarrativeContent;
 import com.alongtheway.domain.player.Player;
+import com.alongtheway.domain.world.Direction;
 import com.alongtheway.domain.world.Item;
 import com.alongtheway.domain.world.Location;
 import com.alongtheway.domain.world.World;
@@ -53,7 +55,7 @@ public class TakeDropActionTest {
 			List.of()
 		);
 
-		square.addLink(cafe);
+		square.addLink(Direction.EAST, cafe);
 
 		world.addLocations(List.of(square, cafe));
 
@@ -77,7 +79,7 @@ public class TakeDropActionTest {
 			journal
 		);
 
-		actionFactory = new ActionFactory();
+		actionFactory = new ActionFactory(new NarrativeContent());
 		parser = new CommandParser();
 
 		session = new GameSession(world, player);
