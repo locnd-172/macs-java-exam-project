@@ -29,6 +29,7 @@
           "responses": {
             "encounter": "Daniel - encounter.",
             "default": "Daniel - default.",
+            "help": "Daniel - help.",
             "future": "Daniel - future."
           }
         }
@@ -59,6 +60,7 @@
           "responses": {
             "encounter": "Emma - encounter.",
             "default": "Emma - default.",
+            "help": "Emma - help.",
             "journal": "Emma - journal."
           }
         }
@@ -79,6 +81,7 @@
           "responses": {
             "encounter": "Alex - encounter.",
             "default": "Alex - default.",
+            "help": "Alex - help.",
             "journal": "Alex - journal."
           }
         }
@@ -112,6 +115,7 @@
           "responses": {
             "encounter": "Liam - encounter.",
             "default": "Liam - default.",
+            "help": "Liam - help.",
             "garden": "Liam - garden."
           }
         }
