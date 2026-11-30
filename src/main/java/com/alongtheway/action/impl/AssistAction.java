@@ -10,6 +10,7 @@ import com.alongtheway.parser.Command;
 
 public class AssistAction implements Action {
 	private static final String HELP_TOPIC = "help";
+	private static final String OBSERVED_ACTION = "assist";
 
 	private final Command command;
 	private final NarrativeContent content;
@@ -41,5 +42,6 @@ public class AssistAction implements Action {
 		}
 
 		session.respond(content.message(location, character, null, HELP_TOPIC));
+		session.observe(OBSERVED_ACTION);
 	}
 }

@@ -4,12 +4,16 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import java.io.IOException;
 import java.util.List;
+import java.util.Map;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import com.alongtheway.action.ActionFactory;
 import com.alongtheway.config.GameConstants;
+import com.alongtheway.config.enums.AssessmentDimension;
+import com.alongtheway.domain.AssessmentEngine;
 import com.alongtheway.domain.GameSession;
+import com.alongtheway.domain.assessment.ObservationDefinition;
 import com.alongtheway.domain.narrative.Journal;
 import com.alongtheway.domain.player.Player;
 import com.alongtheway.domain.world.Character;
@@ -70,5 +74,23 @@ class AssistActionTest {
 	void testMissingTarget() {
 		factory.create(parser.parse("offer")).execute(session);
 		assertEquals(GameConstants.Messages.ASSIST_TARGET_REQUIRED, session.takeMessage());
+	}
+
+	@Test
+	void testObserve() {
+		ObservationDefinition definition = new ObservationDefinition(AssessmentDimension.EMPATHY, 1, 1.0);
+
+		AssessmentEngine engine = new AssessmentEngine(
+			List.of(),
+			Map.of("garden", Map.of("assist", List.of(definition)))
+		);
+		GameSession observed = new GameSession(world, player, engine);
+
+		// unknown character
+		factory.create(parser.parse("help Mara")).execute(observed);
+		assertEquals(0, engine.getRecords().size());
+
+		factory.create(parser.parse("help to the gardener")).execute(observed);
+		assertEquals(1, engine.getRecords().size());
 	}
 }
