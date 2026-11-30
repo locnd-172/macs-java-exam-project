@@ -11,6 +11,7 @@ import com.alongtheway.parser.Command;
 
 public class UseAction implements Action {
 	private static final String USE_TOPIC = "use";
+	private static final String OBSERVED_ACTION = "use";
 
 	private final Command command;
 	private final NarrativeContent content;
@@ -43,5 +44,6 @@ public class UseAction implements Action {
 
 		Location location = session.getPlayer().getLocation();
 		session.respond(content.message(location, null, item, USE_TOPIC));
+		session.observe(OBSERVED_ACTION);
 	}
 }

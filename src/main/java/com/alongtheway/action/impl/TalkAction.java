@@ -9,47 +9,50 @@ import com.alongtheway.domain.narrative.NarrativeContent;
 import com.alongtheway.parser.Command;
 
 public class TalkAction implements Action {
-	private final Command command;
-	private final NarrativeContent content;
+    private static final String OBSERVED_ACTION = "talk";
 
-	/**
-	 * Creates a talk action for a command.
-	 *
-	 * @param command the command
-	 * @param content the story texts to show
-	 */
-	public TalkAction(Command command, NarrativeContent content) {
-		this.command = command;
-		this.content = content;
-	}
+    private final Command command;
+    private final NarrativeContent content;
 
-	@Override
-	public void execute(GameSession session) {
-		String target = command.getTarget();
-		if (target == null || target.isBlank()) {
-			session.respond(GameConstants.Messages.TALK_TARGET_REQUIRED);
-			return;
-		}
+    /**
+     * Creates a talk action for a command.
+     *
+     * @param command the command
+     * @param content the story texts to show
+     */
+    public TalkAction(Command command, NarrativeContent content) {
+        this.command = command;
+        this.content = content;
+    }
 
-		String[] parts = target.trim().split(GameConstants.Commands.TALK_TOPIC_SEPARATOR, 2);
+    @Override
+    public void execute(GameSession session) {
+        String target = command.getTarget();
+        if (target == null || target.isBlank()) {
+            session.respond(GameConstants.Messages.TALK_TARGET_REQUIRED);
+            return;
+        }
 
-		String characterQuery = parts[0].trim();
-		String topic = parts.length > 1 ? parts[1].trim() : GameConstants.Text.EMPTY;
+        String[] parts = target.trim().split(GameConstants.Commands.TALK_TOPIC_SEPARATOR, 2);
 
-		if (characterQuery.isBlank()) {
-			session.respond(topic.isBlank()
-							? GameConstants.Messages.TALK_GENERAL_RESPONSE
-							: String.format(GameConstants.Messages.TALK_RESPONSE_WITH_TOPIC_NO_CHARACTER, topic));
-			return;
-		}
+        String characterQuery = parts[0].trim();
+        String topic = parts.length > 1 ? parts[1].trim() : GameConstants.Text.EMPTY;
 
-		Location location = session.getPlayer().getLocation();
-		Character character = location.findCharacter(characterQuery);
-		if (character == null) {
-			session.respond(GameConstants.Messages.TALK_CHARACTER_NOT_FOUND);
-			return;
-		}
+        if (characterQuery.isBlank()) {
+            session.respond(topic.isBlank()
+                            ? GameConstants.Messages.TALK_GENERAL_RESPONSE
+                            : String.format(GameConstants.Messages.TALK_RESPONSE_WITH_TOPIC_NO_CHARACTER, topic));
+            return;
+        }
 
-		session.respond(content.message(location, character, null, topic));
-	}
+        Location location = session.getPlayer().getLocation();
+        Character character = location.findCharacter(characterQuery);
+        if (character == null) {
+            session.respond(GameConstants.Messages.TALK_CHARACTER_NOT_FOUND);
+            return;
+        }
+
+        session.respond(content.message(location, character, null, topic));
+        session.observe(OBSERVED_ACTION);
+    }
 }

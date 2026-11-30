@@ -2,6 +2,7 @@ package com.alongtheway.action.impl;
 
 import java.io.IOException;
 import java.util.List;
+import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import org.junit.jupiter.api.BeforeEach;
@@ -9,7 +10,10 @@ import org.junit.jupiter.api.Test;
 
 import com.alongtheway.action.ActionFactory;
 import com.alongtheway.config.GameConstants;
+import com.alongtheway.config.enums.AssessmentDimension;
+import com.alongtheway.domain.AssessmentEngine;
 import com.alongtheway.domain.GameSession;
+import com.alongtheway.domain.assessment.ObservationDefinition;
 import com.alongtheway.domain.narrative.Journal;
 import com.alongtheway.domain.player.Player;
 import com.alongtheway.domain.world.Character;
@@ -87,6 +91,24 @@ class TalkActionTest {
 	void testUnknownCharacter() {
 		factory.create(parser.parse("talk to Bob")).execute(session);
 		assertEquals(GameConstants.Messages.TALK_CHARACTER_NOT_FOUND, session.takeMessage());
+	}
+
+	@Test
+	void testObserve() {
+		ObservationDefinition definition = new ObservationDefinition(AssessmentDimension.SOCIABILITY, 1, 1.0);
+		AssessmentEngine engine = new AssessmentEngine(
+			List.of(),
+			Map.of("old-bookshop", Map.of("talk", List.of(definition)))
+		);
+		GameSession observed = new GameSession(session.getWorld(), session.getPlayer(), engine);
+
+		// unknown or no character
+		factory.create(parser.parse("talk to Bob")).execute(observed);
+		factory.create(parser.parse("ask about the journal")).execute(observed);
+		assertEquals(0, engine.getRecords().size());
+
+		factory.create(parser.parse("talk to Alex")).execute(observed);
+		assertEquals(1, engine.getRecords().size());
 	}
 
 }
