@@ -12,6 +12,8 @@ import com.alongtheway.parser.Command;
 import com.alongtheway.util.TextUtils;
 
 public class ExamineAction implements Action {
+	private static final String OBSERVED_ACTION = "examine";
+
 	private final Command command;
 	private final NarrativeContent content;
 
@@ -43,6 +45,7 @@ public class ExamineAction implements Action {
 		Item item = location.findItem(target);
 		if (item != null) {
 			session.respond(content.message(location, null, item, null));
+			session.observe(OBSERVED_ACTION);
 			return;
 		}
 
@@ -51,6 +54,7 @@ public class ExamineAction implements Action {
 		item = inventory.findItem(target);
 		if (item != null) {
 			session.respond(content.message(location, null, item, null));
+			session.observe(OBSERVED_ACTION);
 			return;
 		}
 
@@ -58,6 +62,7 @@ public class ExamineAction implements Action {
 		Character character = location.findCharacter(target);
 		if (character != null) {
 			session.respond(content.message(location, character, null, null));
+			session.observe(OBSERVED_ACTION);
 			return;
 		}
 
