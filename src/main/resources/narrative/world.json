@@ -4,7 +4,9 @@
     {
       "id": "village-entrance",
       "name": "Village Entrance",
-      "aliases": ["entrance"],
+      "aliases": [
+        "entrance"
+      ],
       "responses": {
         "arrival": "Village Entrance - arrival."
       }
@@ -12,7 +14,9 @@
     {
       "id": "village-square",
       "name": "Village Square",
-      "aliases": ["square"],
+      "aliases": [
+        "square"
+      ],
       "links": {
         "south": "village-entrance",
         "east": "cafe",
@@ -26,7 +30,10 @@
         {
           "id": "daniel",
           "name": "Daniel",
-          "aliases": ["young local", "local"],
+          "aliases": [
+            "young local",
+            "local"
+          ],
           "responses": {
             "encounter": "Daniel - encounter.",
             "default": "Daniel - default.",
@@ -39,7 +46,11 @@
         {
           "id": "notice-board",
           "name": "Notice Board",
-          "aliases": ["board", "notice", "announcement"],
+          "aliases": [
+            "board",
+            "notice",
+            "announcement"
+          ],
           "responses": {
             "examine": "Notice Board - examine.",
             "use": "Notice Board - use."
@@ -50,15 +61,32 @@
     {
       "id": "cafe",
       "name": "Every Half Café",
-      "aliases": ["cafe", "coffee shop", "every half cafe"],
+      "aliases": [
+        "cafe",
+        "coffee shop",
+        "every half cafe"
+      ],
       "responses": {
         "arrival": "Every Half Café - arrival."
+      },
+      "observations": {
+        "talk": [
+          {
+            "dimension": "SOCIABILITY",
+            "value": 1,
+            "weight": 1.0
+          }
+        ]
       },
       "characters": [
         {
           "id": "emma",
           "name": "Emma",
-          "aliases": ["cafe owner", "coffee shop owner", "owner"],
+          "aliases": [
+            "cafe owner",
+            "coffee shop owner",
+            "owner"
+          ],
           "responses": {
             "encounter": "Emma - encounter.",
             "default": "Emma - default.",
@@ -71,15 +99,31 @@
     {
       "id": "old-bookshop",
       "name": "The Bookshop",
-      "aliases": ["bookshop", "old bookshop", "bookstore"],
+      "aliases": [
+        "bookshop",
+        "old bookshop",
+        "bookstore"
+      ],
       "responses": {
         "arrival": "The Bookshop - arrival."
+      },
+      "observations": {
+        "examine": [
+          {
+            "dimension": "CURIOSITY",
+            "value": 1,
+            "weight": 1.0
+          }
+        ]
       },
       "characters": [
         {
           "id": "alex",
           "name": "Alex",
-          "aliases": ["bookseller", "bookshop owner"],
+          "aliases": [
+            "bookseller",
+            "bookshop owner"
+          ],
           "responses": {
             "encounter": "Alex - encounter.",
             "default": "Alex - default.",
@@ -92,7 +136,11 @@
         {
           "id": "old-journal",
           "name": "The Mysterious Journal",
-          "aliases": ["journal", "old journal", "book"],
+          "aliases": [
+            "journal",
+            "old journal",
+            "book"
+          ],
           "responses": {
             "examine": "The Mysterious Journal - examine.",
             "use": "The Mysterious Journal - use."
@@ -103,18 +151,32 @@
     {
       "id": "garden",
       "name": "Green Garden",
-      "aliases": ["garden"],
+      "aliases": [
+        "garden"
+      ],
       "links": {
         "southwest": "old-bookshop"
       },
       "responses": {
         "arrival": "Green Garden - arrival."
       },
+      "observations": {
+        "assist": [
+          {
+            "dimension": "EMPATHY",
+            "value": 1,
+            "weight": 1.0
+          }
+        ]
+      },
       "characters": [
         {
           "id": "liam",
           "name": "Liam",
-          "aliases": ["gardener", "garden owner"],
+          "aliases": [
+            "gardener",
+            "garden owner"
+          ],
           "responses": {
             "encounter": "Liam - encounter.",
             "default": "Liam - default.",
