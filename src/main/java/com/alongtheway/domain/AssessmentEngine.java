@@ -96,14 +96,7 @@ public class AssessmentEngine {
      * @return true if a record exists for the pair
      */
     private boolean isRecorded(String locationId, String action) {
-        for (ObservationRecord record : this.records) {
-            if (record.getLocationId().equals(locationId)
-                && record.getAction().equals(action)
-            ) {
-                return true;
-            }
-        }
-
-        return false;
+        return this.records.stream()
+                           .anyMatch(rec -> rec.getLocationId().equals(locationId) && rec.getAction().equals(action));
     }
 }

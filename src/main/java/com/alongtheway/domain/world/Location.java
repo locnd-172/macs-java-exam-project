@@ -16,7 +16,7 @@ public class Location {
     private Map<Direction, Location> links = new EnumMap<>(Direction.class);
     private List<Character> characters = new ArrayList<>();
     private List<Item> items = new ArrayList<>();
-    private boolean isStarting;
+    private boolean isStart;
     private boolean isExit;
 
     /**
@@ -62,12 +62,12 @@ public class Location {
         return description;
     }
 
-    public boolean isStarting() {
-        return isStarting;
+    public boolean isStart() {
+        return isStart;
     }
 
-    public void setStarting(boolean starting) {
-        this.isStarting = starting;
+    public void setStart(boolean start) {
+        this.isStart = start;
     }
 
     public boolean isExit() {

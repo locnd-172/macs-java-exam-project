@@ -13,7 +13,6 @@ import java.util.Set;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import com.alongtheway.config.GameConstants;
 import com.alongtheway.domain.world.Character;
 import com.alongtheway.domain.world.Direction;
 import com.alongtheway.domain.world.Item;
@@ -44,11 +43,19 @@ class WorldRepositoryTest {
         assertSame(bookshop, world.findLocation("bookstore"));
         assertEquals("old-bookshop", bookshop.getLocationId());
         assertEquals("The Bookshop", bookshop.getName());
+    }
 
-        assertSame(
-            world.getLocationById(GameConstants.Defaults.STARTING_LOCATION_ID),
-            world.getStartingLocation()
-        );
+    @Test
+    void loadsStartAndExit() {
+        Location square = world.getLocationById("village-square");
+        assertSame(square, world.getStartingLocation());
+        assertTrue(square.isStart());
+        assertFalse(square.isExit());
+
+        Location garden = world.getLocationById("garden");
+        assertFalse(garden.isStart());
+        assertTrue(garden.isExit());
+        assertFalse(world.getLocationById("cafe").isExit());
     }
 
     @Test

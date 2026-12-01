@@ -62,7 +62,7 @@ public class WorldRepository {
      */
     private Location findStartingLocation(World world) {
         return world.getLocations().values().stream()
-                    .filter(loc -> loc.isStarting())
+                    .filter(loc -> loc.isStart())
                     .findFirst()
                     .orElse(null);
     }
@@ -80,7 +80,7 @@ public class WorldRepository {
                 null,
                 texts(node.path(ALIASES))
             );
-            location.setStarting(bool(node, IS_START));
+            location.setStart(bool(node, IS_START));
             location.setExit(bool(node, IS_EXIT));
             world.addLocation(location);
 
