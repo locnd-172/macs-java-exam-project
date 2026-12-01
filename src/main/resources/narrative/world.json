@@ -73,9 +73,8 @@
       "observations": {
         "talk": [
           {
-            "dimension": "SOCIABILITY",
-            "value": 1,
-            "weight": 1.0
+            "dimension": "OPENNESS",
+            "value": 3
           }
         ]
       },
@@ -111,9 +110,8 @@
       "observations": {
         "examine": [
           {
-            "dimension": "CURIOSITY",
-            "value": 1,
-            "weight": 1.0
+            "dimension": "INDEPENDENCE",
+            "value": 3
           }
         ]
       },
@@ -166,8 +164,7 @@
         "assist": [
           {
             "dimension": "EMPATHY",
-            "value": 1,
-            "weight": 1.0
+            "value": 3
           }
         ]
       },
