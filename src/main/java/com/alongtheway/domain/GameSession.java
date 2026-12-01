@@ -5,9 +5,9 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
-import com.alongtheway.config.enums.StoryStage;
 import com.alongtheway.domain.assessment.AssessmentReport;
 import com.alongtheway.domain.player.Player;
+import com.alongtheway.domain.world.Location;
 import com.alongtheway.domain.world.World;
 
 public class GameSession {
@@ -16,7 +16,6 @@ public class GameSession {
     private World world;
     private Player player;
     private AssessmentEngine assessmentEngine;
-    private StoryStage storyStage = StoryStage.LOST;
     private AssessmentReport assessmentReport;
     private LocalDateTime startedAt;
     private LocalDateTime endedAt;
@@ -71,10 +70,6 @@ public class GameSession {
         return assessmentEngine;
     }
 
-    public StoryStage getStoryStage() {
-        return storyStage;
-    }
-
     public AssessmentReport getAssessmentReport() {
         return assessmentReport;
     }
@@ -94,8 +89,18 @@ public class GameSession {
      * @param action the action that succeeded
      */
     public void observe(String action) {
-        String locationId = this.player.getLocation().getLocationId();
-        this.assessmentEngine.observe(locationId, action);
+        this.assessmentEngine.observe(this.player.getLocation().getLocationId(), action);
+    }
+
+    /**
+     * Checks whether the game can end: the player has acted in an exit location.
+     *
+     * @return true if the current location is an exit with a record
+     */
+    public boolean canFinish() {
+        Location location = this.player.getLocation();
+
+        return location.isExit() && this.assessmentEngine.hasRecord(location.getLocationId());
     }
 
     public void respond(String message) {

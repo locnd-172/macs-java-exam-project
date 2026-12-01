@@ -10,6 +10,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 
 import java.io.IOException;
 
+import static com.alongtheway.repository.JsonUtils.bool;
 import static com.alongtheway.repository.JsonUtils.text;
 import static com.alongtheway.repository.JsonUtils.textMap;
 import static com.alongtheway.repository.JsonUtils.texts;
@@ -25,6 +26,8 @@ public class WorldRepository {
     private static final String NAME = "name";
     private static final String LINKS = "links";
     private static final String ALIASES = "aliases";
+    private static final String IS_START = "is_start";
+    private static final String IS_EXIT = "is_exit";
 
     /**
      * Reads the world file.
@@ -46,9 +49,22 @@ public class WorldRepository {
         readLocations(world);
         linkLocations(world);
 
-        world.setStartingLocation(world.getLocationById(GameConstants.Defaults.STARTING_LOCATION_ID));
+        world.setStartingLocation(findStartingLocation(world));
 
         return world;
+    }
+
+    /**
+     * Finds location with starting flag as true.
+     *
+     * @param world the world containing locations
+     * @return the starting location, or null
+     */
+    private Location findStartingLocation(World world) {
+        return world.getLocations().values().stream()
+                    .filter(loc -> loc.isStarting())
+                    .findFirst()
+                    .orElse(null);
     }
 
     /**
@@ -64,6 +80,8 @@ public class WorldRepository {
                 null,
                 texts(node.path(ALIASES))
             );
+            location.setStarting(bool(node, IS_START));
+            location.setExit(bool(node, IS_EXIT));
             world.addLocation(location);
 
             for (JsonNode characterNode : node.path(CHARACTERS)) {

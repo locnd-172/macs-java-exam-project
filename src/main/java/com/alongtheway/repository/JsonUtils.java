@@ -1,7 +1,6 @@
 package com.alongtheway.repository;
 
 import com.alongtheway.config.GameConstants;
-
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
@@ -45,6 +44,17 @@ final class JsonUtils {
      */
     static String text(JsonNode node, String field) {
         return node.path(field).asText();
+    }
+
+    /**
+     * Reads a boolean field.
+     *
+     * @param node  the JSON object
+     * @param field the name of the field
+     * @return the boolean value, or false by default
+     */
+    static boolean bool(JsonNode node, String field) {
+        return node.path(field).asBoolean();
     }
 
     /**
