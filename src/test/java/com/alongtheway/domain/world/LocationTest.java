@@ -24,6 +24,19 @@ class LocationTest {
 	}
 
 	@Test
+	void testStartAndExit() {
+		assertFalse(square.isStart());
+		assertFalse(square.isExit());
+
+		square.setStart(true);
+		cafe.setExit(true);
+
+		assertTrue(square.isStart());
+		assertTrue(cafe.isExit());
+		assertFalse(cafe.isStart());
+	}
+
+	@Test
 	void testLinks() {
 		square.addLink(null, cafe);
 		square.addLink(Direction.EAST, null);

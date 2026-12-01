@@ -47,6 +47,17 @@ public class AssessmentEngine {
     }
 
     /**
+     * Checks if a location has any recorded action.
+     *
+     * @param locationId the location to check
+     * @return true if the location has a record
+     */
+    public boolean hasRecord(String locationId) {
+        return this.records.stream()
+                           .anyMatch(rec -> rec.getLocationId().equals(locationId));
+    }
+
+    /**
      * Records an action in a location, once per pair and only if it has definitions.
      *
      * @param locationId the location where the action is done
@@ -85,14 +96,7 @@ public class AssessmentEngine {
      * @return true if a record exists for the pair
      */
     private boolean isRecorded(String locationId, String action) {
-        for (ObservationRecord record : this.records) {
-            if (record.getLocationId().equals(locationId)
-                && record.getAction().equals(action)
-            ) {
-                return true;
-            }
-        }
-
-        return false;
+        return this.records.stream()
+                           .anyMatch(rec -> rec.getLocationId().equals(locationId) && rec.getAction().equals(action));
     }
 }

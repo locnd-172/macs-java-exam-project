@@ -13,6 +13,7 @@
     },
     {
       "id": "village-square",
+      "is_start": true,
       "name": "Village Square",
       "aliases": [
         "square"
@@ -150,6 +151,7 @@
     },
     {
       "id": "garden",
+      "is_exit": true,
       "name": "Green Garden",
       "aliases": [
         "garden"
