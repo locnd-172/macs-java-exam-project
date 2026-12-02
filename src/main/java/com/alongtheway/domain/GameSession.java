@@ -5,7 +5,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
-import com.alongtheway.domain.assessment.AssessmentReport;
 import com.alongtheway.domain.player.Player;
 import com.alongtheway.domain.world.Location;
 import com.alongtheway.domain.world.World;
@@ -16,9 +15,7 @@ public class GameSession {
     private World world;
     private Player player;
     private AssessmentEngine assessmentEngine;
-    private AssessmentReport assessmentReport;
     private LocalDateTime startedAt;
-    private LocalDateTime endedAt;
     private LocalDateTime savedAt;
 
     private String message;
@@ -68,19 +65,6 @@ public class GameSession {
 
     public AssessmentEngine getAssessmentEngine() {
         return assessmentEngine;
-    }
-
-    public AssessmentReport getAssessmentReport() {
-        return assessmentReport;
-    }
-
-    public boolean isActive() {
-        return endedAt == null;
-    }
-
-    public void endGame(AssessmentReport report) {
-        // TODO.
-        this.endedAt = LocalDateTime.now();
     }
 
     /**
