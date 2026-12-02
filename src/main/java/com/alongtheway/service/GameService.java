@@ -30,7 +30,8 @@ public class GameService {
     private enum State {
         NO_GAME,
         AWAITING_NAME,
-        IN_PROGRESS
+        IN_PROGRESS,
+        FINISHED
     }
 
     private final CommandParser parser = new CommandParser();
@@ -107,6 +108,7 @@ public class GameService {
         return switch (this.state) {
             case AWAITING_NAME -> handleStart(input);
             case IN_PROGRESS -> handleCommand(input);
+            case FINISHED -> enterNextState(State.NO_GAME);
             case NO_GAME -> GameConstants.Messages.UNKNOWN_INPUT;
         };
     }
@@ -143,7 +145,16 @@ public class GameService {
         }
 
         action.execute(this.session);
-        return this.session.takeMessage();
+        String message = this.session.takeMessage();
+
+        if (this.session.canFinish()) {
+            return message
+                + GameConstants.Text.NEW_LINE
+                + GameConstants.Text.NEW_LINE
+                + enterNextState(State.FINISHED);
+        }
+
+        return message;
     }
 
     /**
@@ -158,6 +169,7 @@ public class GameService {
         return switch (next) {
             case AWAITING_NAME -> GameConstants.Messages.ASK_NAME;
             case IN_PROGRESS -> startGame();
+            case FINISHED -> endGame();
             case NO_GAME -> {
                 this.session = null;
                 yield GameConstants.Messages.LEFT_GAME;
@@ -188,5 +200,11 @@ public class GameService {
         this.session = new GameSession(world, player, assessment);
 
         return this.content.getIntro();
+    }
+
+    private String endGame() {
+        return this.session.getAssessmentEngine().report().toDisplayString()
+            + GameConstants.Text.NEW_LINE
+            + GameConstants.Messages.FINISH_PROMPT;
     }
 }

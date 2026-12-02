@@ -1,7 +1,9 @@
 package com.alongtheway.config;
 
+import com.alongtheway.config.constants.AssessmentConstants;
 import com.alongtheway.config.constants.CommandConstants;
 import com.alongtheway.config.constants.MessageConstants;
+import com.alongtheway.config.constants.ReportConstants;
 import com.alongtheway.config.constants.ResourceConstants;
 import com.alongtheway.config.constants.TextConstants;
 
@@ -21,6 +23,16 @@ public final class GameConstants {
 
 	public static final class Text extends TextConstants {
 		private Text() {
+		}
+	}
+
+	public static final class Assessment extends AssessmentConstants {
+		private Assessment() {
+		}
+	}
+
+	public static final class Report extends ReportConstants {
+		private Report() {
 		}
 	}
 

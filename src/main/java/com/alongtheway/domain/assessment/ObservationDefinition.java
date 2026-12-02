@@ -6,19 +6,16 @@ public class ObservationDefinition {
 
     private final AssessmentDimension dimension;
     private final int value;
-    private final double weight;
 
     /**
      * Creates the definition of an observation.
      *
      * @param dimension the assessment dimension
-     * @param value     the observed value
-     * @param weight    the weight of the observation
+     * @param value     the observed value, from MIN_VALUE to MAX_VALUE
      */
-    public ObservationDefinition(AssessmentDimension dimension, int value, double weight) {
+    public ObservationDefinition(AssessmentDimension dimension, int value) {
         this.dimension = dimension;
         this.value = value;
-        this.weight = weight;
     }
 
     public AssessmentDimension getDimension() {
@@ -27,9 +24,5 @@ public class ObservationDefinition {
 
     public int getValue() {
         return this.value;
-    }
-
-    public double getWeight() {
-        return this.weight;
     }
 }

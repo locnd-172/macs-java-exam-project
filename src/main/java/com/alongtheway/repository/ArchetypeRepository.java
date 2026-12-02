@@ -3,7 +3,6 @@ package com.alongtheway.repository;
 import com.alongtheway.config.GameConstants;
 import com.alongtheway.config.enums.AssessmentDimension;
 import com.alongtheway.domain.assessment.Archetype;
-
 import com.fasterxml.jackson.databind.JsonNode;
 
 import java.io.IOException;
@@ -16,9 +15,9 @@ import static com.alongtheway.repository.JsonUtils.text;
 
 public class ArchetypeRepository {
 
-    private static final String NAME        = "name";
+    private static final String NAME = "name";
     private static final String DESCRIPTION = "description";
-    private static final String WEIGHTS     = "weights";
+    private static final String WEIGHTS = "weights";
 
     private final JsonNode root;
 

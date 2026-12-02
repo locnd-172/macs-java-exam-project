@@ -20,7 +20,6 @@ public class ObservationRepository {
     private static final String OBSERVATIONS = "observations";
     private static final String DIMENSION = "dimension";
     private static final String VALUE = "value";
-    private static final String WEIGHT = "weight";
 
     private final JsonNode root;
 
@@ -68,8 +67,7 @@ public class ObservationRepository {
             for (JsonNode node : entry.getValue()) {
                 definitions.add(new ObservationDefinition(
                     AssessmentDimension.valueOf(text(node, DIMENSION)),
-                    node.path(VALUE).asInt(),
-                    node.path(WEIGHT).asDouble()
+                    node.path(VALUE).asInt()
                 ));
             }
 
