@@ -23,4 +23,9 @@ public class AssessmentReport {
 		this.scores = scores;
 		this.insights = insights;
 	}
+
+	public Map<AssessmentDimension, Double> getScores() {
+		return scores;
+	}
+
 }

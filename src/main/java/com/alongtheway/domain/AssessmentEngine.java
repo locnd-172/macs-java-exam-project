@@ -1,10 +1,14 @@
 package com.alongtheway.domain;
 
 import java.util.ArrayList;
+import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 
+import com.alongtheway.config.GameConstants;
+import com.alongtheway.config.enums.AssessmentDimension;
 import com.alongtheway.domain.assessment.Archetype;
+import com.alongtheway.domain.assessment.AssessmentReport;
 import com.alongtheway.domain.assessment.ObservationDefinition;
 import com.alongtheway.domain.assessment.ObservationRecord;
 
@@ -73,6 +77,47 @@ public class AssessmentEngine {
 
         this.records.add(new ObservationRecord(locationId, action, applicable));
         return true;
+    }
+
+    public AssessmentReport report() {
+        Map<AssessmentDimension, List<Integer>> values = new EnumMap<>(AssessmentDimension.class);
+
+        for (ObservationRecord record : this.records) {
+            for (ObservationDefinition definition : record.getDefinitions()) {
+                AssessmentDimension dimension = definition.getDimension();
+                values.computeIfAbsent(dimension, k -> new ArrayList<>())
+                      .add(definition.getValue());
+            }
+        }
+
+        Map<AssessmentDimension, Double> scores = new EnumMap<>(AssessmentDimension.class);
+        for (Map.Entry<AssessmentDimension, List<Integer>> entry : values.entrySet()) {
+            scores.put(
+                entry.getKey(),
+                calculateDimensionScore(entry.getValue())
+            );
+        }
+
+        // TODO: match archetype
+        return new AssessmentReport(null, scores, List.of());
+    }
+
+    /**
+     * Converts the values to scale 0 - MAX_SCORE.
+     *
+     * @param values the dimension values
+     * @return the scaled score
+     */
+    private double calculateDimensionScore(List<Integer> values) {
+        double mean = values.stream()
+                            .mapToInt(Integer::intValue)
+                            .average()
+                            .orElseThrow();
+
+        int min = GameConstants.Assessment.MIN_VALUE;
+        int max = GameConstants.Assessment.MAX_VALUE;
+
+        return (mean - min) / (max - min) * GameConstants.Assessment.MAX_SCORE;
     }
 
     /**
