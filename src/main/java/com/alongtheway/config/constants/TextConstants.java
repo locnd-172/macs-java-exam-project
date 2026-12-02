@@ -6,6 +6,7 @@ public abstract class TextConstants {
 
 	public static final String EMPTY = "";
 	public static final String SPACE = " ";
+	public static final String NEW_LINE = "\n";
 	public static final String LIST_SEPARATOR = ", ";
 	public static final String NORMALIZE_FILTER_REGEX = "[^a-z0-9 ]";
 	public static final String WHITESPACE_REGEX = "\\s+";
