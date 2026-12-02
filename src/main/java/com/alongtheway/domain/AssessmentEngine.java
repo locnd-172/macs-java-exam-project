@@ -98,8 +98,7 @@ public class AssessmentEngine {
             );
         }
 
-        // TODO: match archetype
-        return new AssessmentReport(null, scores, List.of());
+        return new AssessmentReport(matchArchetype(scores), scores);
     }
 
     /**
@@ -118,6 +117,27 @@ public class AssessmentEngine {
         int max = GameConstants.Assessment.MAX_VALUE;
 
         return (mean - min) / (max - min) * GameConstants.Assessment.MAX_SCORE;
+    }
+
+    /**
+     * Finds the archetype with best match from dimensions' scores.
+     *
+     * @param scores the score of each dimension
+     * @return the archetype, or null if no matches
+     */
+    private Archetype matchArchetype(Map<AssessmentDimension, Double> scores) {
+        Archetype best = null;
+        double bestMatch = GameConstants.Assessment.MID_SCORE;
+
+        for (Archetype archetype : this.archetypes) {
+            double match = archetype.match(scores);
+            if (match > bestMatch) {
+                best = archetype;
+                bestMatch = match;
+            }
+        }
+
+        return best;
     }
 
     /**
