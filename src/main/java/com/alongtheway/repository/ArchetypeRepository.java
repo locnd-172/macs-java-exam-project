@@ -34,7 +34,6 @@ public class ArchetypeRepository {
      * Builds the archetypes.
      *
      * @return the archetypes in file order
-     * @throws IllegalArgumentException if a weight names a dimension that does not exist
      */
     public List<Archetype> load() {
         List<Archetype> archetypes = new ArrayList<>();

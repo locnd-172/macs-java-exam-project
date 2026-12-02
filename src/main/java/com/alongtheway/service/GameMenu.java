@@ -5,64 +5,64 @@ import com.alongtheway.parser.MenuOption;
 
 public class GameMenu {
 
-	private final GameService gameService;
+    private final GameService gameService;
 
-	private boolean running = true;
+    private boolean running = true;
 
-	/**
-	 * Creates the menu.
-	 *
-	 * @param gameService runs the games
-	 */
-	public GameMenu(GameService gameService) {
-		this.gameService = gameService;
-	}
+    /**
+     * Creates the menu.
+     *
+     * @param gameService runs the games
+     */
+    public GameMenu(GameService gameService) {
+        this.gameService = gameService;
+    }
 
-	/**
-	 * Handles player's input during the menu loop
-	 * or game loop if currently in game.
-	 *
-	 * @param input the player's line
-	 * @return the text to show
-	 */
-	public String handle(String input) {
-		if (this.gameService.isInGame()) {
-			return this.gameService.handleInGame(input);
-		}
+    /**
+     * Handles player's input during the menu loop
+     * or game loop if currently in game.
+     *
+     * @param input the player's line
+     * @return the text to show
+     */
+    public String handle(String input) {
+        if (this.gameService.isInGame()) {
+            return this.gameService.handleInGame(input);
+        }
 
-		MenuOption option = MenuOption.fromInput(input);
+        MenuOption option = MenuOption.fromInput(input);
 
-		if (option == MenuOption.NEW_GAME) {
-			return this.gameService.newGame();
-		}
+        if (option == MenuOption.NEW_GAME) {
+            return this.gameService.newGame();
+        }
 
-		if (option == MenuOption.LOAD_GAME) {
-			return this.gameService.loadGame();
-		}
+        if (option == MenuOption.LOAD_GAME) {
+            return this.gameService.loadGame();
+        }
 
-		if (option == MenuOption.QUIT) {
-			this.running = false;
-			return GameConstants.Messages.GOODBYE;
-		}
+        if (option == MenuOption.QUIT) {
+            this.running = false;
+            return GameConstants.Messages.GOODBYE;
+        }
 
-		return GameConstants.Messages.MENU_UNKNOWN;
-	}
+        return GameConstants.Messages.MENU_UNKNOWN;
+    }
 
-	/**
-	 * Checks whether the program is still running.
-	 *
-	 * @return false after quit in the menu
-	 */
-	public boolean isRunning() {
-		return this.running;
-	}
+    /**
+     * Checks whether the program is still running.
+     *
+     * @return false after quit in the menu
+     */
+    public boolean isRunning() {
+        return this.running;
+    }
 
-	/**
-	 * Checks whether the player is in the menu loop.
-	 *
-	 * @return false while the player is in a game
-	 */
-	public boolean isInMenu() {
-		return !this.gameService.isInGame();
-	}
+    /**
+     * Checks whether the player is in the menu loop.
+     *
+     * @return false while the player is in a game
+     */
+    public boolean isInMenu() {
+        return !this.gameService.isInGame();
+    }
 }
