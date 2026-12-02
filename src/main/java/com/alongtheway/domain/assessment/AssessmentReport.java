@@ -2,6 +2,7 @@ package com.alongtheway.domain.assessment;
 
 import java.util.Map;
 
+import com.alongtheway.config.GameConstants;
 import com.alongtheway.config.enums.AssessmentDimension;
 
 public class AssessmentReport {
@@ -26,6 +27,36 @@ public class AssessmentReport {
 
     public Map<AssessmentDimension, Double> getScores() {
         return scores;
+    }
+
+    /**
+     * Prints the archetype and the score of each dimension.
+     *
+     * @return the report text
+     */
+    public String toDisplayString() {
+        StringBuilder result = new StringBuilder(GameConstants.Report.HEADER);
+
+        if (archetype == null) {
+            result.append(GameConstants.Report.NO_ARCHETYPE);
+        } else {
+            result.append(String.format(
+                GameConstants.Report.ARCHETYPE,
+                archetype.getName(),
+                archetype.getDescription()
+            ));
+        }
+
+        result.append(GameConstants.Report.SCORES_HEADER);
+        for (Map.Entry<AssessmentDimension, Double> score : scores.entrySet()) {
+            result.append(String.format(
+                GameConstants.Report.SCORE_LINE,
+                score.getKey(),
+                score.getValue()
+            ));
+        }
+
+        return result.toString();
     }
 
 }
