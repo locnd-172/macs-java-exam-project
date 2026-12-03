@@ -68,15 +68,18 @@
         "every half cafe"
       ],
       "responses": {
-        "arrival": "Every Half Café - arrival."
+        "arrival": "Every Half Café - arrival.",
+        "after": "Every Half Café - after."
       },
       "observations": {
-        "talk": [
-          {
-            "dimension": "OPENNESS",
-            "value": 3
-          }
-        ]
+        "talk": {
+          "emma": [
+            {
+              "dimension": "OPENNESS",
+              "value": 3
+            }
+          ]
+        }
       },
       "characters": [
         {
@@ -105,15 +108,18 @@
         "bookstore"
       ],
       "responses": {
-        "arrival": "The Bookshop - arrival."
+        "arrival": "The Bookshop - arrival.",
+        "after": "The Bookshop - after."
       },
       "observations": {
-        "examine": [
-          {
-            "dimension": "INDEPENDENCE",
-            "value": 3
-          }
-        ]
+        "examine": {
+          "old-journal": [
+            {
+              "dimension": "INDEPENDENCE",
+              "value": 3
+            }
+          ]
+        }
       },
       "characters": [
         {
@@ -158,15 +164,18 @@
         "southwest": "old-bookshop"
       },
       "responses": {
-        "arrival": "Green Garden - arrival."
+        "arrival": "Green Garden - arrival.",
+        "after": "Green Garden - after."
       },
       "observations": {
-        "assist": [
-          {
-            "dimension": "EMPATHY",
-            "value": 3
-          }
-        ]
+        "assist": {
+          "liam": [
+            {
+              "dimension": "EMPATHY",
+              "value": 3
+            }
+          ]
+        }
       },
       "characters": [
         {

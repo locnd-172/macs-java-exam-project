@@ -44,6 +44,6 @@ public class UseAction implements Action {
 
         Location location = session.getPlayer().getLocation();
         session.respond(content.message(location, null, item, USE_TOPIC));
-        session.observe(OBSERVED_ACTION);
+        session.observe(OBSERVED_ACTION, item.getItemId(), content);
     }
 }

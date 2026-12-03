@@ -12,6 +12,7 @@ import java.util.Map;
 
 public class NarrativeContent {
 
+    public static final String AFTER = "after";
     private static final String ARRIVAL = "arrival";
     private static final String EXAMINE = "examine";
     private static final String ENCOUNTER = "encounter";
@@ -64,7 +65,7 @@ public class NarrativeContent {
      * @param location  the location, or null
      * @param character the character, or null
      * @param item      the item, or null
-     * @param topic     what is asked, or done with the item, or null
+     * @param topic     what is asked, or done with the item, or the response key of a location, or null
      * @return the message to show, never null
      */
     public String message(Location location, Character character, Item item, String topic) {
@@ -76,7 +77,8 @@ public class NarrativeContent {
             String key = topic == null || topic.isBlank() ? EXAMINE : topic;
             text = find(this.itemResponses, item.getItemId(), key);
         } else if (location != null) {
-            text = find(this.locationResponses, location.getLocationId(), ARRIVAL);
+            String key = topic == null || topic.isBlank() ? ARRIVAL : topic;
+            text = find(this.locationResponses, location.getLocationId(), key);
         }
 
         return text != null ? text : GameConstants.Messages.GENERIC_NARRATION;

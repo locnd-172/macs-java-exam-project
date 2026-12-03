@@ -9,24 +9,24 @@ import com.alongtheway.config.GameConstants;
 import com.alongtheway.config.enums.AssessmentDimension;
 import com.alongtheway.domain.assessment.Archetype;
 import com.alongtheway.domain.assessment.AssessmentReport;
-import com.alongtheway.domain.assessment.ObservationDefinition;
+import com.alongtheway.domain.assessment.Dimension;
 import com.alongtheway.domain.assessment.ObservationRecord;
 
 public class AssessmentEngine {
 
     private final List<Archetype> archetypes;
-    private final Map<String, Map<String, List<ObservationDefinition>>> observations;
+    private final Map<String, Map<String, Map<String, List<Dimension>>>> observations;
     private final List<ObservationRecord> records = new ArrayList<>();
 
     /**
      * Creates the assessment engine.
      *
      * @param archetypes   the archetypes a player can match
-     * @param observations the observation definitions of each location, by action
+     * @param observations the observation definitions of each location, by action and target
      */
     public AssessmentEngine(
         List<Archetype> archetypes,
-        Map<String, Map<String, List<ObservationDefinition>>> observations
+        Map<String, Map<String, Map<String, List<Dimension>>>> observations
     ) {
         this.archetypes = List.copyOf(archetypes);
         this.observations = observations;
@@ -62,20 +62,33 @@ public class AssessmentEngine {
     }
 
     /**
-     * Records an action in a location.
+     * Checks if an action on a target has observations in a location.
+     *
+     * @param locationId the location where the action is done
+     * @param action     the action
+     * @param targetId   the ID of the character or item the action is done on
+     * @return true if there are observations for it
+     */
+    public boolean hasObservations(String locationId, String action, String targetId) {
+        return !observationFor(locationId, action, targetId).isEmpty();
+    }
+
+    /**
+     * Records an action on a target in a location.
      *
      * @param locationId the location where the action is done
      * @param action     the player action
+     * @param targetId   the ID of the character or item the action is done on
      * @return true if a new record was made
      */
-    public boolean observe(String locationId, String action) {
-        List<ObservationDefinition> applicable = observationFor(locationId, action);
+    public boolean observe(String locationId, String action, String targetId) {
+        List<Dimension> applicable = observationFor(locationId, action, targetId);
 
         if (applicable.isEmpty() || hasRecord(locationId)) {
             return false;
         }
 
-        this.records.add(new ObservationRecord(locationId, action, applicable));
+        this.records.add(new ObservationRecord(locationId, action, targetId, applicable));
         return true;
     }
 
@@ -83,7 +96,7 @@ public class AssessmentEngine {
         Map<AssessmentDimension, List<Integer>> values = new EnumMap<>(AssessmentDimension.class);
 
         for (ObservationRecord record : this.records) {
-            for (ObservationDefinition definition : record.getDefinitions()) {
+            for (Dimension definition : record.getDimensions()) {
                 AssessmentDimension dimension = definition.getDimension();
                 values.computeIfAbsent(dimension, k -> new ArrayList<>())
                       .add(definition.getValue());
@@ -141,15 +154,21 @@ public class AssessmentEngine {
     }
 
     /**
-     * Finds the observations of an action in a location.
+     * Finds the observations of an action on a target in a location.
      *
      * @param locationId the location where the action is done
      * @param action     the player action
+     * @param targetId   the ID of the character or item the action is done on
      * @return the observations, or empty list
      */
-    private List<ObservationDefinition> observationFor(String locationId, String action) {
+    private List<Dimension> observationFor(
+        String locationId,
+        String action,
+        String targetId
+    ) {
         return this.observations
             .getOrDefault(locationId, Map.of())
-            .getOrDefault(action, List.of());
+            .getOrDefault(action, Map.of())
+            .getOrDefault(targetId, List.of());
     }
 }

@@ -6,6 +6,7 @@ import java.util.Map;
 import java.util.UUID;
 
 import com.alongtheway.config.GameConstants;
+import com.alongtheway.domain.narrative.NarrativeContent;
 import com.alongtheway.domain.player.Player;
 import com.alongtheway.domain.world.Location;
 import com.alongtheway.domain.world.World;
@@ -90,12 +91,26 @@ public class GameSession {
     }
 
     /**
-     * Records an action the player did in the current location.
+     * Records an action the player did on a target in the current location.
+     * A location has one answer.
+     * After it, a later action that could have been an answer only shows a neutral line.
      *
-     * @param action the action that succeeded
+     * @param action   the action
+     * @param targetId the ID of the target (a character or an item)
+     * @param content  the story texts
      */
-    public void observe(String action) {
-        this.assessmentEngine.observe(this.player.getLocation().getLocationId(), action);
+    public void observe(String action, String targetId, NarrativeContent content) {
+        Location location = this.player.getLocation();
+        String locationId = location.getLocationId();
+
+        if (this.assessmentEngine.observe(locationId, action, targetId)) {
+            return;
+        }
+
+        if (this.assessmentEngine.hasRecord(locationId)
+            && this.assessmentEngine.hasObservations(locationId, action, targetId)) {
+            respond(content.message(location, null, null, NarrativeContent.AFTER));
+        }
     }
 
     /**
