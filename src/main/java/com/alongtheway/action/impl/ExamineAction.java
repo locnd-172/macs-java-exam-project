@@ -45,7 +45,7 @@ public class ExamineAction implements Action {
         Item item = location.findItem(target);
         if (item != null) {
             session.respond(content.message(location, null, item, null));
-            session.observe(OBSERVED_ACTION);
+            session.observe(OBSERVED_ACTION, item.getItemId(), content);
             return;
         }
 
@@ -54,7 +54,7 @@ public class ExamineAction implements Action {
         item = inventory.findItem(target);
         if (item != null) {
             session.respond(content.message(location, null, item, null));
-            session.observe(OBSERVED_ACTION);
+            session.observe(OBSERVED_ACTION, item.getItemId(), content);
             return;
         }
 
@@ -62,7 +62,7 @@ public class ExamineAction implements Action {
         Character character = location.findCharacter(target);
         if (character != null) {
             session.respond(content.message(location, character, null, null));
-            session.observe(OBSERVED_ACTION);
+            session.observe(OBSERVED_ACTION, character.getCharacterId(), content);
             return;
         }
 

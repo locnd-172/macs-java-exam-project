@@ -35,10 +35,10 @@ public class ObservationRepository {
     /**
      * Builds the observation definitions of the locations.
      *
-     * @return the definitions by location and action
+     * @return the definitions by location, action and target
      */
-    public Map<String, Map<String, List<ObservationDefinition>>> load() {
-        Map<String, Map<String, List<ObservationDefinition>>> definitions = new LinkedHashMap<>();
+    public Map<String, Map<String, Map<String, List<ObservationDefinition>>>> load() {
+        Map<String, Map<String, Map<String, List<ObservationDefinition>>>> definitions = new LinkedHashMap<>();
 
         for (JsonNode locationNode : this.root.path(LOCATIONS)) {
             JsonNode actionsNode = locationNode.path(OBSERVATIONS);
@@ -53,25 +53,31 @@ public class ObservationRepository {
     }
 
     /**
-     * Reads the definitions of a location, by action.
+     * Reads the definitions of a location, by action and target.
      *
      * @param actionsNode the observations object of a location
-     * @return the definitions of each action
+     * @return the definitions of each action, by target ID
      */
-    private Map<String, List<ObservationDefinition>> readActions(JsonNode actionsNode) {
-        Map<String, List<ObservationDefinition>> actions = new LinkedHashMap<>();
+    private Map<String, Map<String, List<ObservationDefinition>>> readActions(JsonNode actionsNode) {
+        Map<String, Map<String, List<ObservationDefinition>>> actions = new LinkedHashMap<>();
 
-        for (Map.Entry<String, JsonNode> entry : actionsNode.properties()) {
-            List<ObservationDefinition> definitions = new ArrayList<>();
+        for (Map.Entry<String, JsonNode> action : actionsNode.properties()) {
+            Map<String, List<ObservationDefinition>> targets = new LinkedHashMap<>();
 
-            for (JsonNode node : entry.getValue()) {
-                definitions.add(new ObservationDefinition(
-                    AssessmentDimension.valueOf(text(node, DIMENSION)),
-                    node.path(VALUE).asInt()
-                ));
+            for (Map.Entry<String, JsonNode> target : action.getValue().properties()) {
+                List<ObservationDefinition> definitions = new ArrayList<>();
+
+                for (JsonNode node : target.getValue()) {
+                    definitions.add(new ObservationDefinition(
+                        AssessmentDimension.valueOf(text(node, DIMENSION)),
+                        node.path(VALUE).asInt()
+                    ));
+                }
+
+                targets.put(target.getKey(), definitions);
             }
 
-            actions.put(entry.getKey(), definitions);
+            actions.put(action.getKey(), targets);
         }
 
         return actions;
