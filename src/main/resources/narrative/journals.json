@@ -1,17 +1,42 @@
 [
   {
-    "itemId": "old-journal",
-    "author": "Liam",
-    "content": "journal content"
+    "action": "talk",
+    "target": "daniel",
+    "content": "The clouds clear by three. The station sits above them."
   },
   {
-    "itemId": "old-photograph",
-    "author": "Emma",
-    "content": "photo content"
+    "action": "examine",
+    "target": "whatsapp-group",
+    "content": "Sam posts the readings from the station every dawn."
   },
   {
-    "itemId": "old-book",
-    "author": "Anh",
-    "content": "book content"
+    "action": "assist",
+    "target": "daniel",
+    "content": "Past the cafe, the path climbs to the ridge."
+  },
+  {
+    "action": "assist",
+    "target": "emma",
+    "content": "Past the stone steps, the path forks toward the ridge."
+  },
+  {
+    "action": "talk",
+    "target": "emma",
+    "content": "Emma pointed up past the steps. The ridge is that way."
+  },
+  {
+    "action": "examine",
+    "target": "order-book",
+    "content": "The order book says: leave it there, someone will carry it up."
+  },
+  {
+    "action": "assist",
+    "target": "guest",
+    "content": "The stream path is faster, but the rope must hold."
+  },
+  {
+    "action": "drop",
+    "target": "rain-jacket",
+    "content": "The guest pointed to the saddle path. The station is above."
   }
 ]

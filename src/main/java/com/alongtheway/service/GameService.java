@@ -3,6 +3,7 @@ package com.alongtheway.service;
 import java.io.IOException;
 import java.nio.file.Path;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 
 import com.alongtheway.action.Action;
@@ -12,6 +13,7 @@ import com.alongtheway.domain.AssessmentEngine;
 import com.alongtheway.domain.GameSession;
 import com.alongtheway.domain.assessment.Archetype;
 import com.alongtheway.domain.narrative.Journal;
+import com.alongtheway.domain.narrative.JournalEntry;
 import com.alongtheway.domain.narrative.NarrativeContent;
 import com.alongtheway.domain.player.Player;
 import com.alongtheway.domain.world.World;
@@ -20,6 +22,7 @@ import com.alongtheway.parser.CommandParser;
 import com.alongtheway.parser.CommandVerb;
 import com.alongtheway.repository.ArchetypeRepository;
 import com.alongtheway.repository.FileSessionRepository;
+import com.alongtheway.repository.JournalRepository;
 import com.alongtheway.repository.NarrationRepository;
 import com.alongtheway.repository.ObservationRepository;
 import com.alongtheway.repository.SessionRepository;
@@ -39,6 +42,7 @@ public class GameService {
     private final WorldRepository worldRepository;
     private final List<Archetype> archetypes;
     private final ObservationRepository observationRepository;
+    private final Map<String, Map<String, JournalEntry>> journalEntries;
     private final NarrativeContent content;
     private final SessionRepository sessionRepository;
 
@@ -66,6 +70,7 @@ public class GameService {
         this.archetypes = new ArchetypeRepository().load();
         this.content = new NarrationRepository().load();
         this.observationRepository = new ObservationRepository();
+        this.journalEntries = new JournalRepository().load();
         this.actionFactory = new ActionFactory(this.content);
         this.sessionRepository = sessionRepository;
     }
@@ -197,7 +202,7 @@ public class GameService {
             this.observationRepository.load()
         );
 
-        this.session = new GameSession(world, player, assessment);
+        this.session = new GameSession(world, player, assessment, this.journalEntries);
 
         return this.content.getIntro();
     }

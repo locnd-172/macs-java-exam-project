@@ -5,14 +5,15 @@ import com.alongtheway.domain.narrative.JournalEntry;
 import com.fasterxml.jackson.databind.JsonNode;
 
 import java.io.IOException;
-import java.util.ArrayList;
-import java.util.List;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 import static com.alongtheway.repository.JsonUtils.text;
 
 public class JournalRepository {
 
-    private static final String AUTHOR = "author";
+    private static final String ACTION = "action";
+    private static final String TARGET = "target";
     private static final String CONTENT = "content";
 
     private final JsonNode root;
@@ -29,12 +30,16 @@ public class JournalRepository {
     /**
      * Builds the journal entries.
      *
-     * @return the entries in file order
+     * @return the entries by action and target ID
      */
-    public List<JournalEntry> load() {
-        List<JournalEntry> entries = new ArrayList<>();
+    public Map<String, Map<String, JournalEntry>> load() {
+        Map<String, Map<String, JournalEntry>> entries = new LinkedHashMap<>();
         for (JsonNode node : root) {
-            entries.add(new JournalEntry(text(node, AUTHOR), text(node, CONTENT)));
+            entries.computeIfAbsent(
+                       text(node, ACTION),
+                       k -> new LinkedHashMap<>()
+                   )
+                   .put(text(node, TARGET), new JournalEntry(text(node, CONTENT)));
         }
         return entries;
     }

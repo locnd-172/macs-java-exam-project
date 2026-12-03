@@ -72,10 +72,8 @@ public class Journal {
 
         result.append(GameConstants.Journal.HEADER);
 
-        for (int i = 0; i < entries.size(); i++) {
-            result.append(GameConstants.Journal.ENTRY_HEADER).append(i + 1).append("\n");
-            result.append(entries.get(i).toString());
-            result.append("\n");
+        for (JournalEntry entry : entries) {
+            result.append("\n").append(entry.toString());
         }
 
         return result.toString();
