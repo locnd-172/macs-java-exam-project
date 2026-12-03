@@ -5,24 +5,31 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
-import com.alongtheway.domain.assessment.AssessmentReport;
+import com.alongtheway.config.GameConstants;
 import com.alongtheway.domain.player.Player;
 import com.alongtheway.domain.world.Location;
 import com.alongtheway.domain.world.World;
 
+/**
+ * One play session of the game: the world, the player, the assessment engine, and the response message
+ */
 public class GameSession {
 
     private UUID sessionId;
     private World world;
     private Player player;
     private AssessmentEngine assessmentEngine;
-    private AssessmentReport assessmentReport;
     private LocalDateTime startedAt;
-    private LocalDateTime endedAt;
     private LocalDateTime savedAt;
 
-    private String message;
+    private String message = GameConstants.Text.EMPTY;
 
+    /**
+     * Creates a game session.
+     *
+     * @param world  the world
+     * @param player the player
+     */
     public GameSession(World world, Player player) {
         this(world, player, new AssessmentEngine(List.of(), Map.of()));
     }
@@ -30,9 +37,9 @@ public class GameSession {
     /**
      * Creates a session.
      *
-     * @param world            the world being played
+     * @param world            the world
      * @param player           the player
-     * @param assessmentEngine collects the observations and builds the report
+     * @param assessmentEngine records the observations and builds the report
      */
     public GameSession(
         World world,
@@ -46,41 +53,40 @@ public class GameSession {
         this.startedAt = LocalDateTime.now();
     }
 
+    /**
+     * Returns the id of the session.
+     *
+     * @return the session id
+     */
     public UUID getSessionId() {
         return sessionId;
     }
 
+    /**
+     * Returns the world.
+     *
+     * @return the world
+     */
     public World getWorld() {
         return world;
     }
 
-    public void setWorld(World world) {
-        this.world = world;
-    }
-
+    /**
+     * Returns the player.
+     *
+     * @return the player
+     */
     public Player getPlayer() {
         return player;
     }
 
-    public void setPlayer(Player player) {
-        this.player = player;
-    }
-
+    /**
+     * Returns the assessment engine.
+     *
+     * @return the assessment engine
+     */
     public AssessmentEngine getAssessmentEngine() {
         return assessmentEngine;
-    }
-
-    public AssessmentReport getAssessmentReport() {
-        return assessmentReport;
-    }
-
-    public boolean isActive() {
-        return endedAt == null;
-    }
-
-    public void endGame(AssessmentReport report) {
-        // TODO.
-        this.endedAt = LocalDateTime.now();
     }
 
     /**
@@ -103,15 +109,25 @@ public class GameSession {
         return location.isExit() && this.assessmentEngine.hasRecord(location.getLocationId());
     }
 
+    /**
+     * Sets the message the player will see.
+     *
+     * @param message the response message
+     */
     public void respond(String message) {
         if (message != null && !message.isBlank()) {
             this.message = message;
         }
     }
 
+    /**
+     * Gives the message set by the action and clears it.
+     *
+     * @return the message, or an empty string
+     */
     public String takeMessage() {
         String result = message;
-        message = null;
+        message = GameConstants.Text.EMPTY;
         return result;
     }
 }

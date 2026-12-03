@@ -7,9 +7,9 @@ import com.alongtheway.domain.GameSession;
 
 public interface SessionRepository {
 
-	void save(GameSession session) throws IOException;
+    void save(GameSession session) throws IOException;
 
-	GameSession load(String sessionId) throws IOException;
+    GameSession load(String sessionId) throws IOException;
 
-	List<GameSession> listByPlayer(String playerName) throws IOException;
+    List<GameSession> listByPlayer(String playerName) throws IOException;
 }

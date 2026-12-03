@@ -2,7 +2,6 @@ package com.alongtheway.repository;
 
 import com.alongtheway.config.GameConstants;
 import com.alongtheway.domain.narrative.JournalEntry;
-
 import com.fasterxml.jackson.databind.JsonNode;
 
 import java.io.IOException;
@@ -13,7 +12,7 @@ import static com.alongtheway.repository.JsonUtils.text;
 
 public class JournalRepository {
 
-    private static final String AUTHOR  = "author";
+    private static final String AUTHOR = "author";
     private static final String CONTENT = "content";
 
     private final JsonNode root;

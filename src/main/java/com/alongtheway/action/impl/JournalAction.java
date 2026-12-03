@@ -10,28 +10,28 @@ import com.alongtheway.parser.Command;
  */
 public class JournalAction implements Action {
 
-	private final Command command;
+    private final Command command;
 
-	/**
-	 * Creates a journal action.
-	 *
-	 * @param command the command entered by the player
-	 */
-	public JournalAction(Command command) {
-		this.command = command;
-	}
+    /**
+     * Creates a journal action.
+     *
+     * @param command the command entered by the player
+     */
+    public JournalAction(Command command) {
+        this.command = command;
+    }
 
-	/**
-	 * Displays the player's journal entries.
-	 *
-	 * @param session the current game session
-	 */
-	@Override
-	public void execute(GameSession session) {
-		String journalContent = session.getPlayer()
-		                               .getJournal()
-		                               .toDisplayString();
+    /**
+     * Displays the player's journal entries.
+     *
+     * @param session the current game session
+     */
+    @Override
+    public void execute(GameSession session) {
+        String journalContent = session.getPlayer()
+                                       .getJournal()
+                                       .toDisplayString();
 
-		session.respond(journalContent);
-	}
+        session.respond(journalContent);
+    }
 }

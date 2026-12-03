@@ -9,8 +9,8 @@ import com.alongtheway.domain.GameSession;
  */
 public class HelpAction implements Action {
 
-	@Override
-	public void execute(GameSession session) {
-		session.respond(GameConstants.Messages.HELP_COMMANDS);
-	}
+    @Override
+    public void execute(GameSession session) {
+        session.respond(GameConstants.Messages.HELP_COMMANDS);
+    }
 }

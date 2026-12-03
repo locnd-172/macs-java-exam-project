@@ -10,40 +10,40 @@ import com.alongtheway.domain.world.Location;
 import com.alongtheway.parser.Command;
 
 public class UseAction implements Action {
-	private static final String USE_TOPIC = "use";
-	private static final String OBSERVED_ACTION = "use";
+    private static final String USE_TOPIC = "use";
+    private static final String OBSERVED_ACTION = "use";
 
-	private final Command command;
-	private final NarrativeContent content;
+    private final Command command;
+    private final NarrativeContent content;
 
-	/**
-	 * Creates a use action for a command.
-	 *
-	 * @param command the command containing item
-	 * @param content the story texts to show
-	 */
-	public UseAction(Command command, NarrativeContent content) {
-		this.command = command;
-		this.content = content;
-	}
+    /**
+     * Creates a use action for a command.
+     *
+     * @param command the command containing item
+     * @param content the story texts to show
+     */
+    public UseAction(Command command, NarrativeContent content) {
+        this.command = command;
+        this.content = content;
+    }
 
-	@Override
-	public void execute(GameSession session) {
-		String target = command.getTarget();
-		if (target == null || target.isBlank()) {
-			session.respond(GameConstants.Messages.USE_TARGET_REQUIRED);
-			return;
-		}
+    @Override
+    public void execute(GameSession session) {
+        String target = command.getTarget();
+        if (target == null || target.isBlank()) {
+            session.respond(GameConstants.Messages.USE_TARGET_REQUIRED);
+            return;
+        }
 
-		Inventory inventory = session.getPlayer().getInventory();
-		Item item = inventory.findItem(target);
-		if (item == null) {
-			session.respond(GameConstants.Messages.USE_ITEM_NOT_FOUND);
-			return;
-		}
+        Inventory inventory = session.getPlayer().getInventory();
+        Item item = inventory.findItem(target);
+        if (item == null) {
+            session.respond(GameConstants.Messages.USE_ITEM_NOT_FOUND);
+            return;
+        }
 
-		Location location = session.getPlayer().getLocation();
-		session.respond(content.message(location, null, item, USE_TOPIC));
-		session.observe(OBSERVED_ACTION);
-	}
+        Location location = session.getPlayer().getLocation();
+        session.respond(content.message(location, null, item, USE_TOPIC));
+        session.observe(OBSERVED_ACTION);
+    }
 }
