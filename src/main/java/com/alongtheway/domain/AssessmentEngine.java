@@ -15,21 +15,21 @@ import com.alongtheway.domain.assessment.ObservationRecord;
 public class AssessmentEngine {
 
     private final List<Archetype> archetypes;
-    private final Map<String, Map<String, List<ObservationDefinition>>> definitions;
+    private final Map<String, Map<String, List<ObservationDefinition>>> observations;
     private final List<ObservationRecord> records = new ArrayList<>();
 
     /**
      * Creates the assessment engine.
      *
-     * @param archetypes  the archetypes a player can match
-     * @param definitions the observation definitions of each location, by action
+     * @param archetypes   the archetypes a player can match
+     * @param observations the observation definitions of each location, by action
      */
     public AssessmentEngine(
         List<Archetype> archetypes,
-        Map<String, Map<String, List<ObservationDefinition>>> definitions
+        Map<String, Map<String, List<ObservationDefinition>>> observations
     ) {
         this.archetypes = List.copyOf(archetypes);
-        this.definitions = definitions;
+        this.observations = observations;
     }
 
     /**
@@ -62,16 +62,16 @@ public class AssessmentEngine {
     }
 
     /**
-     * Records an action in a location, once per pair and only if it has definitions.
+     * Records an action in a location.
      *
      * @param locationId the location where the action is done
      * @param action     the player action
      * @return true if a new record was made
      */
     public boolean observe(String locationId, String action) {
-        List<ObservationDefinition> applicable = definitionsFor(locationId, action);
+        List<ObservationDefinition> applicable = observationFor(locationId, action);
 
-        if (applicable.isEmpty() || isRecorded(locationId, action)) {
+        if (applicable.isEmpty() || hasRecord(locationId)) {
             return false;
         }
 
@@ -141,27 +141,15 @@ public class AssessmentEngine {
     }
 
     /**
-     * Finds the definitions of an action in a location.
+     * Finds the observations of an action in a location.
      *
      * @param locationId the location where the action is done
      * @param action     the player action
-     * @return the definitions, or empty list
+     * @return the observations, or empty list
      */
-    private List<ObservationDefinition> definitionsFor(String locationId, String action) {
-        return this.definitions
+    private List<ObservationDefinition> observationFor(String locationId, String action) {
+        return this.observations
             .getOrDefault(locationId, Map.of())
             .getOrDefault(action, List.of());
-    }
-
-    /**
-     * Checks whether a pair of location and action has been recorded.
-     *
-     * @param locationId the location where the action was done
-     * @param action     the player action
-     * @return true if a record exists for the pair
-     */
-    private boolean isRecorded(String locationId, String action) {
-        return this.records.stream()
-                           .anyMatch(rec -> rec.getLocationId().equals(locationId) && rec.getAction().equals(action));
     }
 }
