@@ -1,5 +1,6 @@
 package com.alongtheway.domain.player;
 
+import com.alongtheway.config.GameConstants;
 import com.alongtheway.domain.world.Item;
 
 import java.util.ArrayList;
@@ -26,12 +27,21 @@ public class Inventory {
      * @return true if the item was added, otherwise false
      */
     public boolean addItem(Item item) {
-        if (item == null || contains(item.getItemId())) {
+        if (item == null || isFull() || contains(item.getItemId())) {
             return false;
         }
 
         items.add(item);
         return true;
+    }
+
+    /**
+     * Checks if the inventory is full.
+     *
+     * @return true if the inventory reached its capacity
+     */
+    public boolean isFull() {
+        return items.size() >= GameConstants.Defaults.INVENTORY_CAPACITY;
     }
 
     /**

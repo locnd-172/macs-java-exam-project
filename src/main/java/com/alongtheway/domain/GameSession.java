@@ -107,6 +107,11 @@ public class GameSession {
             return;
         }
 
+        // no content: the action keeps its own message (like take)
+        if (content == null) {
+            return;
+        }
+
         if (this.assessmentEngine.hasRecord(locationId)
             && this.assessmentEngine.hasObservations(locationId, action, targetId)) {
             respond(content.message(location, null, null, NarrativeContent.AFTER));

@@ -10,6 +10,7 @@ import com.alongtheway.domain.world.Location;
 import com.alongtheway.parser.Command;
 
 public class TakeAction implements Action {
+    private static final String OBSERVED_ACTION = "take";
 
     private final Command command;
 
@@ -43,6 +44,11 @@ public class TakeAction implements Action {
             return;
         }
 
+        if (player.getInventory().isFull()) {
+            session.respond(GameConstants.Messages.TAKE_BAG_FULL);
+            return;
+        }
+
         // Add the item to the player's inventory.
         if (!player.takeItem(item)) {
             session.respond(GameConstants.Messages.TAKE_ITEM_NOT_FOUND);
@@ -58,5 +64,6 @@ public class TakeAction implements Action {
         );
 
         session.respond(response);
+        session.observe(OBSERVED_ACTION, item.getItemId(), null);
     }
 }
