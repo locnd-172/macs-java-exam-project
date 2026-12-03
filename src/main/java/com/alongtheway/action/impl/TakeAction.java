@@ -43,6 +43,11 @@ public class TakeAction implements Action {
             return;
         }
 
+        if (player.getInventory().isFull()) {
+            session.respond(GameConstants.Messages.TAKE_BAG_FULL);
+            return;
+        }
+
         // Add the item to the player's inventory.
         if (!player.takeItem(item)) {
             session.respond(GameConstants.Messages.TAKE_ITEM_NOT_FOUND);
