@@ -1,5 +1,6 @@
 {
-  "intro": "Somewhere Along the Way - intro.",
+  "intro": "You booked a tour that promised to help you escape reality.\nAll you got was a postcard:\n\nwhere the wind blows.\nwhere we talk about what is coming.\nwhere you meet yourself.\n\nSo here you are, in a highland village, following a few directions.",
+  "ending": "Sam stays up here so anyone who needs to get away has somewhere to go.\nThat is the whole tour. People come to leave their lives behind.\nBut up here, away from everything, you still acted like yourself.\nYou can't leave that behind. You can only meet it.\nHere is what the road showed.",
   "locations": [
     {
       "id": "village-entrance",

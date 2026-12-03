@@ -14,6 +14,7 @@ import static com.alongtheway.repository.JsonUtils.textMap;
 public class NarrationRepository {
 
     private static final String INTRO = "intro";
+    private static final String ENDING = "ending";
     private static final String LOCATIONS = "locations";
     private static final String CHARACTERS = "characters";
     private static final String ITEMS = "items";
@@ -32,7 +33,7 @@ public class NarrationRepository {
     }
 
     /**
-     * Builds the narration (the intro, and responses based on location, character and item).
+     * Builds the narration (the intro, the ending, and responses based on location, character and item).
      *
      * @return the narration
      */
@@ -54,7 +55,8 @@ public class NarrationRepository {
         }
 
         String intro = text(root, INTRO);
-        return new NarrativeContent(intro, locations, characters, items);
+        String ending = text(root, ENDING);
+        return new NarrativeContent(intro, ending, locations, characters, items);
     }
 
     /**

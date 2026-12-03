@@ -19,6 +19,7 @@ public class NarrativeContent {
     private static final String DEFAULT = "default";
 
     private final String intro;
+    private final String ending;
     private final Map<String, Map<String, String>> locationResponses;
     private final Map<String, Map<String, String>> characterResponses;
     private final Map<String, Map<String, String>> itemResponses;
@@ -27,24 +28,27 @@ public class NarrativeContent {
      * Creates a narration without any text.
      */
     public NarrativeContent() {
-        this("", Map.of(), Map.of(), Map.of());
+        this("", "", Map.of(), Map.of(), Map.of());
     }
 
     /**
      * Creates a narration.
      *
      * @param intro              the text shown when a game starts
+     * @param ending             the text shown when the game ends, before the report
      * @param locationResponses  the responses of each location
      * @param characterResponses the responses of each character
      * @param itemResponses      the responses of each item
      */
     public NarrativeContent(
         String intro,
+        String ending,
         Map<String, Map<String, String>> locationResponses,
         Map<String, Map<String, String>> characterResponses,
         Map<String, Map<String, String>> itemResponses
     ) {
         this.intro = intro;
+        this.ending = ending;
         this.locationResponses = locationResponses;
         this.characterResponses = characterResponses;
         this.itemResponses = itemResponses;
@@ -57,6 +61,15 @@ public class NarrativeContent {
      */
     public String getIntro() {
         return this.intro;
+    }
+
+    /**
+     * Returns the text shown when the game ends, before the report.
+     *
+     * @return the ending, never null
+     */
+    public String getEnding() {
+        return this.ending;
     }
 
     /**
