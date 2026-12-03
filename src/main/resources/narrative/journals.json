@@ -1,17 +1,17 @@
 [
   {
-    "itemId": "old-journal",
-    "author": "Liam",
-    "content": "journal content"
+    "action": "talk",
+    "targetId": "emma",
+    "content": "Emma - journal entry."
   },
   {
-    "itemId": "old-photograph",
-    "author": "Emma",
-    "content": "photo content"
+    "action": "examine",
+    "targetId": "old-journal",
+    "content": "Old Journal - journal entry."
   },
   {
-    "itemId": "old-book",
-    "author": "Anh",
-    "content": "book content"
+    "action": "assist",
+    "targetId": "liam",
+    "content": "Liam - journal entry."
   }
 ]

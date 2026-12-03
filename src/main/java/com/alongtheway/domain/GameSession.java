@@ -1,11 +1,11 @@
 package com.alongtheway.domain;
 
 import java.time.LocalDateTime;
-import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
 import com.alongtheway.config.GameConstants;
+import com.alongtheway.domain.narrative.JournalEntry;
 import com.alongtheway.domain.narrative.NarrativeContent;
 import com.alongtheway.domain.player.Player;
 import com.alongtheway.domain.world.Location;
@@ -20,6 +20,7 @@ public class GameSession {
     private World world;
     private Player player;
     private AssessmentEngine assessmentEngine;
+    private Map<String, Map<String, JournalEntry>> journalEntries;
     private LocalDateTime startedAt;
     private LocalDateTime savedAt;
 
@@ -28,29 +29,22 @@ public class GameSession {
     /**
      * Creates a game session.
      *
-     * @param world  the world
-     * @param player the player
-     */
-    public GameSession(World world, Player player) {
-        this(world, player, new AssessmentEngine(List.of(), Map.of()));
-    }
-
-    /**
-     * Creates a session.
-     *
      * @param world            the world
      * @param player           the player
      * @param assessmentEngine records the observations and builds the report
+     * @param journalEntries   the entry of each answer, by action and target ID
      */
     public GameSession(
         World world,
         Player player,
-        AssessmentEngine assessmentEngine
+        AssessmentEngine assessmentEngine,
+        Map<String, Map<String, JournalEntry>> journalEntries
     ) {
         this.sessionId = UUID.randomUUID();
         this.world = world;
         this.player = player;
         this.assessmentEngine = assessmentEngine;
+        this.journalEntries = journalEntries;
         this.startedAt = LocalDateTime.now();
     }
 
@@ -104,6 +98,7 @@ public class GameSession {
         String locationId = location.getLocationId();
 
         if (this.assessmentEngine.observe(locationId, action, targetId)) {
+            addJournalEntry(action, targetId);
             return;
         }
 
@@ -115,6 +110,22 @@ public class GameSession {
         if (this.assessmentEngine.hasRecord(locationId)
             && this.assessmentEngine.hasObservations(locationId, action, targetId)) {
             respond(content.message(location, null, null, NarrativeContent.AFTER));
+        }
+    }
+
+    /**
+     * Adds the journal entry of an answer, if it has one.
+     *
+     * @param action   the action
+     * @param targetId the ID of the target (a character or an item)
+     */
+    private void addJournalEntry(String action, String targetId) {
+        JournalEntry entry = this.journalEntries
+            .getOrDefault(action, Map.of())
+            .get(targetId);
+
+        if (entry != null) {
+            this.player.getJournal().addEntry(entry);
         }
     }
 
