@@ -9,13 +9,13 @@ import com.alongtheway.config.GameConstants;
 import com.alongtheway.config.enums.AssessmentDimension;
 import com.alongtheway.domain.assessment.Archetype;
 import com.alongtheway.domain.assessment.AssessmentReport;
-import com.alongtheway.domain.assessment.ObservationDefinition;
+import com.alongtheway.domain.assessment.Dimension;
 import com.alongtheway.domain.assessment.ObservationRecord;
 
 public class AssessmentEngine {
 
     private final List<Archetype> archetypes;
-    private final Map<String, Map<String, Map<String, List<ObservationDefinition>>>> observations;
+    private final Map<String, Map<String, Map<String, List<Dimension>>>> observations;
     private final List<ObservationRecord> records = new ArrayList<>();
 
     /**
@@ -26,7 +26,7 @@ public class AssessmentEngine {
      */
     public AssessmentEngine(
         List<Archetype> archetypes,
-        Map<String, Map<String, Map<String, List<ObservationDefinition>>>> observations
+        Map<String, Map<String, Map<String, List<Dimension>>>> observations
     ) {
         this.archetypes = List.copyOf(archetypes);
         this.observations = observations;
@@ -74,8 +74,7 @@ public class AssessmentEngine {
     }
 
     /**
-     * Records an action on a target in a location. A location has one answer: the first action
-     * that has observations is recorded, and the later ones are ignored.
+     * Records an action on a target in a location.
      *
      * @param locationId the location where the action is done
      * @param action     the player action
@@ -83,7 +82,7 @@ public class AssessmentEngine {
      * @return true if a new record was made
      */
     public boolean observe(String locationId, String action, String targetId) {
-        List<ObservationDefinition> applicable = observationFor(locationId, action, targetId);
+        List<Dimension> applicable = observationFor(locationId, action, targetId);
 
         if (applicable.isEmpty() || hasRecord(locationId)) {
             return false;
@@ -97,7 +96,7 @@ public class AssessmentEngine {
         Map<AssessmentDimension, List<Integer>> values = new EnumMap<>(AssessmentDimension.class);
 
         for (ObservationRecord record : this.records) {
-            for (ObservationDefinition definition : record.getDefinitions()) {
+            for (Dimension definition : record.getDimensions()) {
                 AssessmentDimension dimension = definition.getDimension();
                 values.computeIfAbsent(dimension, k -> new ArrayList<>())
                       .add(definition.getValue());
@@ -162,7 +161,11 @@ public class AssessmentEngine {
      * @param targetId   the ID of the character or item the action is done on
      * @return the observations, or empty list
      */
-    private List<ObservationDefinition> observationFor(String locationId, String action, String targetId) {
+    private List<Dimension> observationFor(
+        String locationId,
+        String action,
+        String targetId
+    ) {
         return this.observations
             .getOrDefault(locationId, Map.of())
             .getOrDefault(action, Map.of())
