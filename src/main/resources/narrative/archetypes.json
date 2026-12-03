@@ -1,29 +1,56 @@
 [
   {
-    "name": "The Thoughtful Explorer",
-    "description": "Curious, open-minded, and reflective. You seem to enjoy discovering new experiences and considering different perspectives.",
+    "name": "The Barometer",
+    "description": "You sense the pressure change before the storm arrives. You check, read and compare until you understand, so you are rarely surprised. But you can watch the weather so long that you never leave the house.",
     "weights": {
       "CURIOSITY": 5.0,
-      "OPENNESS": 4.0,
+      "CAUTION": 3.0,
+      "INDEPENDENCE": 2.0
+    }
+  },
+  {
+    "name": "The Kite",
+    "description": "You go where your own wind takes you, and you are curious about every direction. Nobody holds you down. Yet a kite with no string has no one to come home to.",
+    "weights": {
+      "INDEPENDENCE": 5.0,
+      "OPENNESS": 3.0,
+      "ASSERTIVENESS": 2.0
+    }
+  },
+  {
+    "name": "The Hearth",
+    "description": "People drift toward you and stay longer than they planned. You make room for strangers without thinking about it. But a fire that warms everyone can leave no heat for itself.",
+    "weights": {
+      "SOCIABILITY": 5.0,
+      "OPENNESS": 3.0,
       "EMPATHY": 2.0
     }
   },
   {
-    "name": "The Independent Wanderer",
-    "description": "Autonomous and self-directed. You seem to value personal freedom and making your own decisions.",
+    "name": "The Compass",
+    "description": "When the group is lost, you point, and others follow. You would rather be wrong and moving than right and still. But a needle that never wavers does not hear when the group says it is tired.",
     "weights": {
-      "INDEPENDENCE": 5.0,
-      "ASSERTIVENESS": 3.0,
-      "OPENNESS": 2.0
+      "ASSERTIVENESS": 5.0,
+      "RESPONSIBILITY": 3.0,
+      "SOCIABILITY": 2.0
     }
   },
   {
-    "name": "The Balanced Seeker",
-    "description": "You seem to value balance between personal needs, relationships, and individual responsibilities.",
+    "name": "The Lightning Rod",
+    "description": "You ask the question nobody wants to ask, because someone is hurt by the silence. You take the strike so others don't have to. It is a brave way to live, and a tiring one.",
     "weights": {
-      "EMPATHY": 4.0,
-      "SOCIABILITY": 3.0,
-      "INDEPENDENCE": 3.0
+      "EMPATHY": 5.0,
+      "ASSERTIVENESS": 3.0,
+      "CURIOSITY": 2.0
+    }
+  },
+  {
+    "name": "The Lighthouse",
+    "description": "You stay at your post so that others can find their way in the dark. You plan, you prepare, you check the lamp again. But a lighthouse stands alone on its rock, and no one asks if it is cold.",
+    "weights": {
+      "RESPONSIBILITY": 5.0,
+      "CAUTION": 4.0,
+      "EMPATHY": 2.0
     }
   }
 ]

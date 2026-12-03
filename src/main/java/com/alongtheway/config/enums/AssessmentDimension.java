@@ -6,5 +6,7 @@ public enum AssessmentDimension {
     INDEPENDENCE,
     EMPATHY,
     SOCIABILITY,
-    ASSERTIVENESS
+    ASSERTIVENESS,
+    CAUTION,
+    RESPONSIBILITY
 }
