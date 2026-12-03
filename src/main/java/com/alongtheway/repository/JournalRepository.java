@@ -13,7 +13,7 @@ import static com.alongtheway.repository.JsonUtils.text;
 public class JournalRepository {
 
     private static final String ACTION = "action";
-    private static final String TARGET_ID = "targetId";
+    private static final String TARGET = "target";
     private static final String CONTENT = "content";
 
     private final JsonNode root;
@@ -39,7 +39,7 @@ public class JournalRepository {
                        text(node, ACTION),
                        k -> new LinkedHashMap<>()
                    )
-                   .put(text(node, TARGET_ID), new JournalEntry(text(node, CONTENT)));
+                   .put(text(node, TARGET), new JournalEntry(text(node, CONTENT)));
         }
         return entries;
     }
