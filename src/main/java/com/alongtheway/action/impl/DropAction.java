@@ -9,6 +9,8 @@ import com.alongtheway.domain.world.Location;
 import com.alongtheway.parser.Command;
 
 public class DropAction implements Action {
+    private static final String OBSERVED_ACTION = "drop";
+
     private final Command command;
 
     /**
@@ -58,5 +60,6 @@ public class DropAction implements Action {
         );
 
         session.respond(response);
+        session.observe(OBSERVED_ACTION, droppedItem.getItemId(), null);
     }
 }
