@@ -1,61 +1,146 @@
 {
   "intro": "You booked a tour that promised to help you escape reality.\nAll you got was a postcard:\n\nwhere the wind blows.\nwhere we talk about what is coming.\nwhere you meet yourself.\n\nSo here you are, in a highland village, following a few directions.",
-  "ending": "Sam stays up here so anyone who needs to get away has somewhere to go.\nThat is the whole tour. People come to leave their lives behind.\nBut up here, away from everything, you still acted like yourself.\nYou can't leave that behind. You can only meet it.\nHere is what the road showed.",
+  "ending": "Andy stays up here so anyone who needs to get away has somewhere to go.\nThat is the whole tour. People come to leave their lives behind.\nBut up here, away from everything, you still acted like yourself.\nYou can't leave that behind. You can only meet it.\nHere is what the road showed.",
   "locations": [
     {
-      "id": "village-entrance",
-      "name": "Village Entrance",
+      "id": "pickup-point",
+      "name": "Pickup Point",
       "aliases": [
-        "entrance"
+        "pickup",
+        "last stop",
+        "van"
       ],
-      "responses": {
-        "arrival": "Village Entrance - arrival."
-      }
-    },
-    {
-      "id": "village-square",
       "is_start": true,
-      "name": "Village Square",
-      "aliases": [
-        "square"
-      ],
       "links": {
-        "south": "village-entrance",
-        "east": "cafe",
-        "west": "old-bookshop",
-        "north": "garden"
+        "east": "cafe"
       },
       "responses": {
-        "arrival": "Village Square - arrival."
+        "arrival": "The last stop. A gravel lot, one van, engine running.\nDaniel keeps looking at the sky. Your phone says clear.\nA wind meter hangs on the dash. A rain jacket lies on the seat.\nCrates wait to be tied down. The village street runs east.",
+        "after": "Daniel is already checking the van again. Nothing comes of it."
+      },
+      "observations": {
+        "talk": {
+          "daniel": [
+            {
+              "dimension": "SOCIABILITY",
+              "value": 3
+            },
+            {
+              "dimension": "OPENNESS",
+              "value": 3
+            }
+          ]
+        },
+        "examine": {
+          "whatsapp-group": [
+            {
+              "dimension": "CURIOSITY",
+              "value": 4
+            },
+            {
+              "dimension": "CAUTION",
+              "value": 3
+            },
+            {
+              "dimension": "OPENNESS",
+              "value": 1
+            }
+          ]
+        },
+        "assist": {
+          "daniel": [
+            {
+              "dimension": "RESPONSIBILITY",
+              "value": 4
+            },
+            {
+              "dimension": "EMPATHY",
+              "value": 3
+            },
+            {
+              "dimension": "CAUTION",
+              "value": 2
+            }
+          ]
+        },
+        "take": {
+          "rain-jacket": [
+            {
+              "dimension": "CAUTION",
+              "value": 4
+            },
+            {
+              "dimension": "INDEPENDENCE",
+              "value": 1
+            }
+          ]
+        }
       },
       "characters": [
         {
           "id": "daniel",
           "name": "Daniel",
           "aliases": [
-            "young local",
-            "local"
+            "driver",
+            "van driver"
           ],
           "responses": {
-            "encounter": "Daniel - encounter.",
-            "default": "Daniel - default.",
-            "help": "Daniel - help.",
-            "future": "Daniel - future."
+            "encounter": "Daniel talks about the storm like someone who has seen many.\nAndy posts the readings every dawn, he says. The cloud clears after three.\nYou take the last van, late and cold.",
+            "default": "Daniel shrugs and glances at the sky.",
+            "help": "You strap down the last crates together.\nPast the cafe, Daniel says, the path climbs to the ridge.\nThe van leaves late, with you in it.",
+            "andy": "The kindest person he knows, Daniel says. Andy posts the readings in the group every dawn."
           }
         }
       ],
       "items": [
         {
-          "id": "notice-board",
-          "name": "Notice Board",
+          "id": "wind-meter",
+          "name": "Wind Meter",
           "aliases": [
-            "board",
-            "notice",
-            "announcement"
+            "meter",
+            "wind"
           ],
           "responses": {
-            "examine": "Notice Board - examine.",
-            "use": "Notice Board - use."
+            "examine": "A hand-held wind meter. The needle trembles.",
+            "use": "The needle sits well past the safe line.\nThe wind is stronger than it feels."
+          }
+        },
+        {
+          "id": "rain-jacket",
+          "name": "Rain Jacket",
+          "aliases": [
+            "jacket",
+            "rain"
+          ],
+          "responses": {
+            "examine": "A spare rain jacket. Still dry.",
+            "use": "You pull the jacket on. It is warm, and a little big."
+          }
+        },
+        {
+          "id": "phone",
+          "name": "Phone",
+          "aliases": [
+            "phone",
+            "your phone",
+            "mobile"
+          ],
+          "responses": {
+            "examine": "No bars on the road. The app still says sunny.",
+            "use": "You send a message and wait for a reply."
+          }
+        },
+        {
+          "id": "whatsapp-group",
+          "name": "Group Chat",
+          "aliases": [
+            "whatsapp",
+            "group",
+            "chat",
+            "readings"
+          ],
+          "responses": {
+            "examine": "Every dawn, a short message from the station: pressure, wind, cloud.\nThe last one is hours old and exact.\nWhen you look up, the van is gone. You walk."
           }
         }
       ]
@@ -68,15 +153,74 @@
         "coffee shop",
         "every half cafe"
       ],
+      "links": {
+        "north": "ridge"
+      },
       "responses": {
-        "arrival": "Every Half Café - arrival.",
-        "after": "Every Half Café - after."
+        "arrival": "The only place in the village with a signal.\nEmma holds two identical paper bags. One was meant for Andy, up at the station.\nIt went to a guest who has already left for a party.\nAn order book lies by the till. A stone path leads north.",
+        "after": "Emma has turned back to her counter. Nothing comes of it."
       },
       "observations": {
+        "assist": {
+          "emma": [
+            {
+              "dimension": "EMPATHY",
+              "value": 4
+            },
+            {
+              "dimension": "RESPONSIBILITY",
+              "value": 3
+            },
+            {
+              "dimension": "SOCIABILITY",
+              "value": 3
+            }
+          ]
+        },
+        "examine": {
+          "order-book": [
+            {
+              "dimension": "CURIOSITY",
+              "value": 4
+            },
+            {
+              "dimension": "CAUTION",
+              "value": 3
+            },
+            {
+              "dimension": "OPENNESS",
+              "value": 3
+            }
+          ]
+        },
         "talk": {
           "emma": [
             {
+              "dimension": "ASSERTIVENESS",
+              "value": 3
+            },
+            {
+              "dimension": "SOCIABILITY",
+              "value": 3
+            },
+            {
+              "dimension": "CAUTION",
+              "value": 3
+            }
+          ]
+        },
+        "use": {
+          "phone": [
+            {
+              "dimension": "CAUTION",
+              "value": 4
+            },
+            {
               "dimension": "OPENNESS",
+              "value": 3
+            },
+            {
+              "dimension": "INDEPENDENCE",
               "value": 3
             }
           ]
@@ -92,88 +236,96 @@
             "owner"
           ],
           "responses": {
-            "encounter": "Emma - encounter.",
-            "default": "Emma - default.",
-            "help": "Emma - help.",
-            "journal": "Emma - journal."
-          }
-        }
-      ]
-    },
-    {
-      "id": "old-bookshop",
-      "name": "The Bookshop",
-      "aliases": [
-        "bookshop",
-        "old bookshop",
-        "bookstore"
-      ],
-      "responses": {
-        "arrival": "The Bookshop - arrival.",
-        "after": "The Bookshop - after."
-      },
-      "observations": {
-        "examine": {
-          "old-journal": [
-            {
-              "dimension": "INDEPENDENCE",
-              "value": 3
-            }
-          ]
-        }
-      },
-      "characters": [
-        {
-          "id": "alex",
-          "name": "Alex",
-          "aliases": [
-            "bookseller",
-            "bookshop owner"
-          ],
-          "responses": {
-            "encounter": "Alex - encounter.",
-            "default": "Alex - default.",
-            "help": "Alex - help.",
-            "journal": "Alex - journal."
+            "encounter": "You suggest the guest keeps the bag until afternoon. Daniel can swap it later.\nEmma relaxes. She points up beyond the steps.\nYou leave with empty hands.",
+            "default": "Emma wipes the counter and sighs.",
+            "help": "You swap the bags across the village. The party is only a little late.\nEmma sighs with relief. Andy is stubborn, she says, never comes down for an order.\nPast the stone steps, the path forks to the ridge.",
+            "andy": "Stubborn, Emma says. Andy orders things and never comes down to pick them up."
           }
         }
       ],
       "items": [
         {
-          "id": "old-journal",
-          "name": "The Mysterious Journal",
+          "id": "order-book",
+          "name": "Order Book",
           "aliases": [
-            "journal",
-            "old journal",
-            "book"
+            "book",
+            "orders",
+            "order"
           ],
           "responses": {
-            "examine": "The Mysterious Journal - examine.",
-            "use": "The Mysterious Journal - use."
+            "examine": "Andy's lines are short: leave it there, someone will carry it up, thank you for waking early.\nEvery month, a payment for the road crew's breakfast. No name.\nThe bags stay mixed up."
           }
         }
       ]
     },
     {
-      "id": "garden",
-      "is_exit": true,
-      "name": "Green Garden",
+      "id": "ridge",
+      "name": "Cloud Ridge",
       "aliases": [
-        "garden"
+        "ridge",
+        "cloud ridge"
       ],
       "links": {
-        "southwest": "old-bookshop"
+        "north": "station"
       },
       "responses": {
-        "arrival": "Green Garden - arrival.",
-        "after": "Green Garden - after."
+        "arrival": "Hundreds of visitors, phones raised at a sea of cloud. The wind is rising.\nLiam keeps the festival going. He says Andy is proud.\nAlex checks a worn rope. He says Andy is cold.\nA young guest hides a bad ankle and keeps looking north.\nA letter is pinned to the stall.",
+        "after": "The wind tugs at your sleeve. Nothing comes of it."
       },
       "observations": {
+        "use": {
+          "wind-meter": [
+            {
+              "dimension": "CAUTION",
+              "value": 4
+            },
+            {
+              "dimension": "ASSERTIVENESS",
+              "value": 3
+            },
+            {
+              "dimension": "INDEPENDENCE",
+              "value": 3
+            }
+          ]
+        },
         "assist": {
-          "liam": [
+          "guest": [
+            {
+              "dimension": "EMPATHY",
+              "value": 4
+            },
+            {
+              "dimension": "RESPONSIBILITY",
+              "value": 4
+            }
+          ]
+        },
+        "examine": {
+          "andy-letter": [
+            {
+              "dimension": "CURIOSITY",
+              "value": 4
+            },
+            {
+              "dimension": "OPENNESS",
+              "value": 4
+            },
             {
               "dimension": "EMPATHY",
               "value": 3
+            }
+          ]
+        },
+        "drop": {
+          "rain-jacket": [
+            {
+              "dimension": "EMPATHY",
+              "value": 4
+            },
+            {
+              "dimension": "INDEPENDENCE",
+              "value": 1
             }
           ]
         }
@@ -183,14 +335,163 @@
           "id": "liam",
           "name": "Liam",
           "aliases": [
-            "gardener",
-            "garden owner"
+            "tour leader",
+            "cooperative leader"
           ],
           "responses": {
-            "encounter": "Liam - encounter.",
-            "default": "Liam - default.",
-            "help": "Liam - help.",
-            "garden": "Liam - garden."
+            "encounter": "Liam keeps the festival going.\nHe wants the day to continue, and the station as a check-in spot.",
+            "default": "Liam checks his watch and waves at the crowd.",
+            "andy": "Proud, Liam says. Andy refuses even a talk with the students."
+          }
+        },
+        {
+          "id": "alex",
+          "name": "Alex",
+          "aliases": [
+            "bookseller",
+            "stall owner",
+            "gear owner"
+          ],
+          "responses": {
+            "encounter": "Alex checks a worn rope.\nLast season's torn rope still weighs on him.",
+            "default": "Alex tugs the rope and says nothing.",
+            "andy": "Cold, Alex says. Only numbers, never a word to anyone."
+          }
+        },
+        {
+          "id": "guest",
+          "name": "Young Guest",
+          "aliases": [
+            "guest",
+            "young guest",
+            "hiker"
+          ],
+          "responses": {
+            "encounter": "The guest waves your concern away. The ankle says otherwise.\nThey keep looking north.",
+            "default": "The guest only looks north.",
+            "help": "You take the guest to the clinic. The ankle is taped.\nAlex says the stream path is faster, but the rope must hold."
+          }
+        }
+      ],
+      "items": [
+        {
+          "id": "andy-letter",
+          "name": "Andy's Letter",
+          "aliases": [
+            "letter",
+            "andy letter",
+            "note"
+          ],
+          "responses": {
+            "examine": "Andy's letter: do not name me, but any student may come up.\nBelow it: no one to blame, the rope was worn before.\nThe crowd stays. The guest leaves alone."
+          }
+        }
+      ]
+    },
+    {
+      "id": "station",
+      "name": "Weather Station",
+      "aliases": [
+        "station",
+        "weather station",
+        "hut"
+      ],
+      "is_exit": true,
+      "responses": {
+        "arrival": "A squat hut among instruments. The mast bends in the wind.\nThe logger's screen is dark. A guy-line has snapped.\nAndy bends over a gauge, ready to read it by hand.\nA guest book lies open on the table."
+      },
+      "observations": {
+        "assist": {
+          "andy": [
+            {
+              "dimension": "RESPONSIBILITY",
+              "value": 4
+            },
+            {
+              "dimension": "OPENNESS",
+              "value": 3
+            },
+            {
+              "dimension": "SOCIABILITY",
+              "value": 3
+            }
+          ]
+        },
+        "examine": {
+          "guest-book": [
+            {
+              "dimension": "CURIOSITY",
+              "value": 4
+            },
+            {
+              "dimension": "OPENNESS",
+              "value": 4
+            },
+            {
+              "dimension": "EMPATHY",
+              "value": 3
+            }
+          ]
+        },
+        "talk": {
+          "andy": [
+            {
+              "dimension": "SOCIABILITY",
+              "value": 4
+            },
+            {
+              "dimension": "EMPATHY",
+              "value": 3
+            },
+            {
+              "dimension": "CAUTION",
+              "value": 3
+            },
+            {
+              "dimension": "ASSERTIVENESS",
+              "value": 2
+            }
+          ]
+        },
+        "drop": {
+          "rain-jacket": [
+            {
+              "dimension": "EMPATHY",
+              "value": 4
+            },
+            {
+              "dimension": "INDEPENDENCE",
+              "value": 1
+            }
+          ]
+        }
+      },
+      "characters": [
+        {
+          "id": "andy",
+          "name": "Andy",
+          "aliases": [
+            "weather observer",
+            "observer"
+          ],
+          "responses": {
+            "encounter": "You ask why Andy stays.\nSomeone has to read the sky, Andy says. That is all.",
+            "default": "Andy keeps working.",
+            "help": "You hold the lamp. Andy reads the gauge aloud, low and even.\nYou write the numbers down."
+          }
+        }
+      ],
+      "items": [
+        {
+          "id": "guest-book",
+          "name": "Guest Book",
+          "aliases": [
+            "book",
+            "guestbook",
+            "names"
+          ],
+          "responses": {
+            "examine": "Name after name: thank you for the tea, the wind, the quiet.\nSome came to get away from something. None say they left with it.\nAndy keeps working."
           }
         }
       ]
