@@ -75,12 +75,29 @@ public class GameService {
         this.sessionRepository = sessionRepository;
     }
 
+    /**
+     * Checks whether the player is in a game, including while awaiting the name.
+     *
+     * @return true until the player quits
+     */
     public boolean isInGame() {
         return this.state != State.NO_GAME;
     }
+
+    /**
+     * Begins a game, awaiting the player's name.
+     *
+     * @return the question to ask
+     */
     public String newGame() {
         return enterNextState(State.AWAITING_NAME);
     }
+
+    /**
+     * Begins a game from a saved game.
+     *
+     * @return the text to show
+     */
     public String loadGame() {
         // TODO: load actual saved game
         return "";
@@ -196,10 +213,7 @@ public class GameService {
      * @return the final report and finish prompt
      */
     private String endGame() {
-        return this.content.getEnding()
-            + GameConstants.Text.NEW_LINE
-            + GameConstants.Text.NEW_LINE
-            + this.session.getAssessmentEngine().report().toDisplayString()
+        return this.session.getAssessmentEngine().report().toDisplayString()
             + GameConstants.Text.NEW_LINE
             + GameConstants.Messages.FINISH_PROMPT;
     }
