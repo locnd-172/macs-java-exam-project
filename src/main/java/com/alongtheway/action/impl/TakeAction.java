@@ -54,6 +54,11 @@ public class TakeAction implements Action {
             return;
         }
 
+        if (item.isFixed()) {
+            session.respond(GameConstants.Messages.TAKE_FIXED);
+            return;
+        }
+
         if (player.getInventory().isFull()) {
             session.respond(GameConstants.Messages.TAKE_BAG_FULL);
             return;
