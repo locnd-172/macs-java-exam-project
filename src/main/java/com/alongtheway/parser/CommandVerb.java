@@ -6,53 +6,17 @@ import com.alongtheway.config.GameConstants;
  * Defines the commands that the player can use in the game.
  */
 public enum CommandVerb {
-    /**
-     * Moves the player to another location.
-     */
     MOVE,
-    /**
-     * Examines a location, character, or item.
-     */
     EXAMINE,
-    /**
-     * Picks up an item.
-     */
     TAKE,
-    /**
-     * Drops an item from the inventory.
-     */
     DROP,
-    /**
-     * Talks to a character.
-     */
     TALK,
-    /**
-     * Uses an item from the inventory.
-     */
     USE,
-    /**
-     * Asks a character for assistance.
-     */
     ASSIST,
-    /**
-     * Displays help information.
-     */
     HELP,
-    /**
-     * Displays the player's journal.
-     */
     JOURNAL,
-    /**
-     * Displays the player's inventory.
-     */
     INVENTORY,
-    /**
-     * Quits the game.
-     */
     QUIT,
-    /**
-     * Represents an unrecognised command.
-     */
     UNKNOWN;
 
     /**

@@ -9,37 +9,21 @@ import java.util.Set;
  * Defines the directions in which the player can move.
  */
 public enum Direction {
-    /**
-     * North direction.
-     */
+
     NORTH("north", "n"),
-    /**
-     * South direction.
-     */
+
     SOUTH("south", "s"),
-    /**
-     * East direction.
-     */
+
     EAST("east", "e"),
-    /**
-     * West direction.
-     */
+
     WEST("west", "w"),
-    /**
-     * Northeast direction.
-     */
+
     NORTHEAST("northeast", "north east", "ne"),
-    /**
-     * Northwest direction.
-     */
+
     NORTHWEST("northwest", "north west", "nw"),
-    /**
-     * Southeast direction.
-     */
+
     SOUTHEAST("southeast", "south east", "se"),
-    /**
-     * Southwest direction.
-     */
+
     SOUTHWEST("southwest", "south west", "sw");
 
     private final Set<String> names;
@@ -48,11 +32,6 @@ public enum Direction {
         this.names = Set.of(names);
     }
 
-    /**
-     * Returns the opposite direction.
-     *
-     * @return the opposite direction
-     */
     public Direction opposite() {
         return switch (this) {
             case NORTH -> SOUTH;
