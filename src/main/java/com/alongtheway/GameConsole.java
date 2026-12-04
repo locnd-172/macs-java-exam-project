@@ -1,11 +1,10 @@
 package com.alongtheway;
 
+import com.alongtheway.config.GameConstants;
+import com.alongtheway.service.GameMenu;
 import java.io.InputStream;
 import java.io.PrintStream;
 import java.util.Scanner;
-
-import com.alongtheway.config.GameConstants;
-import com.alongtheway.service.GameMenu;
 
 /**
  * Handles console input and output for the game.

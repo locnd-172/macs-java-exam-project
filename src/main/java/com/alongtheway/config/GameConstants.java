@@ -1,11 +1,6 @@
 package com.alongtheway.config;
 
-import com.alongtheway.config.constants.AssessmentConstants;
-import com.alongtheway.config.constants.CommandConstants;
-import com.alongtheway.config.constants.MessageConstants;
-import com.alongtheway.config.constants.ReportConstants;
-import com.alongtheway.config.constants.ResourceConstants;
-import com.alongtheway.config.constants.TextConstants;
+import com.alongtheway.config.constants.*;
 
 /**
  * Groups the constants used throughout the game.
@@ -26,16 +21,24 @@ public final class GameConstants {
 		private Defaults() {
 		}
 
-		/** Title displayed for the game. */
+		/**
+		 * Title displayed for the game.
+		 */
 		public static final String GAME_TITLE = "Somewhere Along the Way";
 
-		/** Directory used to store saved games. */
+		/**
+		 * Directory used to store saved games.
+		 */
 		public static final String SAVE_DIRECTORY = "saves";
 
-		/** Default name given to the player. */
+		/**
+		 * Default name given to the player.
+		 */
 		public static final String PLAYER_NAME = "Traveler";
 
-		/** Maximum number of items the player can carry. */
+		/**
+		 * Maximum number of items the player can carry.
+		 */
 		public static final int INVENTORY_CAPACITY = 2;
 	}
 
@@ -95,10 +98,14 @@ public final class GameConstants {
 		private Journal() {
 		}
 
-		/** Message displayed when the journal has no entries. */
+		/**
+		 * Message displayed when the journal has no entries.
+		 */
 		public static final String EMPTY_MESSAGE = "Your journal is empty.";
 
-		/** Header displayed at the start of the journal. */
+		/**
+		 * Header displayed at the start of the journal.
+		 */
 		public static final String HEADER = "===== YOUR JOURNAL =====\n";
 	}
 

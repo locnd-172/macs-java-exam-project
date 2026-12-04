@@ -6,33 +6,33 @@ package com.alongtheway.domain.narrative;
  */
 public class JournalEntry {
 
-    private String content;
+	private String content;
 
-    /**
-     * Creates a new journal entry.
-     *
-     * @param content the content of the entry
-     */
-    public JournalEntry(String content) {
-        this.content = content;
-    }
+	/**
+	 * Creates a new journal entry.
+	 *
+	 * @param content the content of the entry
+	 */
+	public JournalEntry(String content) {
+		this.content = content;
+	}
 
-    /**
-     * Returns the content of this entry.
-     *
-     * @return the entry content
-     */
-    public String getContent() {
-        return content;
-    }
+	/**
+	 * Returns the content of this entry.
+	 *
+	 * @return the entry content
+	 */
+	public String getContent() {
+		return content;
+	}
 
-    /**
-     * Returns a readable representation of the entry.
-     *
-     * @return the content
-     */
-    @Override
-    public String toString() {
-        return content;
-    }
+	/**
+	 * Returns a readable representation of the entry.
+	 *
+	 * @return the content
+	 */
+	@Override
+	public String toString() {
+		return content;
+	}
 }

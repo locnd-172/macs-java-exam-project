@@ -1,11 +1,5 @@
 package com.alongtheway.service;
 
-import java.io.IOException;
-import java.nio.file.Path;
-import java.util.List;
-import java.util.Map;
-import java.util.UUID;
-
 import com.alongtheway.action.Action;
 import com.alongtheway.action.ActionFactory;
 import com.alongtheway.config.GameConstants;
@@ -20,13 +14,13 @@ import com.alongtheway.domain.world.World;
 import com.alongtheway.parser.Command;
 import com.alongtheway.parser.CommandParser;
 import com.alongtheway.parser.CommandVerb;
-import com.alongtheway.repository.ArchetypeRepository;
-import com.alongtheway.repository.FileSessionRepository;
-import com.alongtheway.repository.JournalRepository;
-import com.alongtheway.repository.NarrationRepository;
-import com.alongtheway.repository.ObservationRepository;
-import com.alongtheway.repository.SessionRepository;
-import com.alongtheway.repository.WorldRepository;
+import com.alongtheway.repository.*;
+
+import java.io.IOException;
+import java.nio.file.Path;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
 
 /**
  * Manages the game flow, from starting a game to finishing it.
@@ -37,13 +31,21 @@ public class GameService {
 	 * Represents the different states of the game.
 	 */
 	private enum State {
-		/** No game is currently active. */
+		/**
+		 * No game is currently active.
+		 */
 		NO_GAME,
-		/** Waiting for the player to enter a name. */
+		/**
+		 * Waiting for the player to enter a name.
+		 */
 		AWAITING_NAME,
-		/** The player is playing the game. */
+		/**
+		 * The player is playing the game.
+		 */
 		IN_PROGRESS,
-		/** The game has been completed. */
+		/**
+		 * The game has been completed.
+		 */
 		FINISHED
 	}
 

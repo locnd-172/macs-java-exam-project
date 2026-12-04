@@ -1,11 +1,11 @@
 package com.alongtheway.domain.world;
 
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import org.junit.jupiter.api.Test;
 
 import java.util.List;
 
-import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class CharacterTest {
 
@@ -21,7 +21,7 @@ class CharacterTest {
 	@Test
 	void testAliasMatch() {
 		Character character = new Character("Ada", "Bookshop owner",
-				List.of("BookShop   Owner!", "BOOKSELLER", "Keeper of the old shop"));
+			List.of("BookShop   Owner!", "BOOKSELLER", "Keeper of the old shop"));
 		assertTrue(character.match("  THE bookshop-owner!! "));
 		assertTrue(character.match("bookseller"));
 		assertTrue(character.match("talk to the keeper of the old shop"));

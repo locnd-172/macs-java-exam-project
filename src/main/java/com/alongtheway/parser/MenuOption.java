@@ -1,20 +1,28 @@
 package com.alongtheway.parser;
 
-import java.util.Locale;
-
 import com.alongtheway.config.GameConstants;
+
+import java.util.Locale;
 
 /**
  * Defines the options available in the main menu.
  */
 public enum MenuOption {
-	/** Starts a new game. */
+	/**
+	 * Starts a new game.
+	 */
 	NEW_GAME,
-	/** Loads a saved game. */
+	/**
+	 * Loads a saved game.
+	 */
 	LOAD_GAME,
-	/** Quits the game. */
+	/**
+	 * Quits the game.
+	 */
 	QUIT,
-	/** Represents an invalid menu option. */
+	/**
+	 * Represents an invalid menu option.
+	 */
 	UNKNOWN;
 
 	/**

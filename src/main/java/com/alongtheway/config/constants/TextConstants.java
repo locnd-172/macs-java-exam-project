@@ -11,24 +11,38 @@ public abstract class TextConstants {
 	protected TextConstants() {
 	}
 
-	/** Empty string. */
+	/**
+	 * Empty string.
+	 */
 	public static final String EMPTY = "";
 
-	/** Single space character. */
+	/**
+	 * Single space character.
+	 */
 	public static final String SPACE = " ";
 
-	/** New line character. */
+	/**
+	 * New line character.
+	 */
 	public static final String NEW_LINE = "\n";
 
-	/** Separator used between items in a list. */
+	/**
+	 * Separator used between items in a list.
+	 */
 	public static final String LIST_SEPARATOR = ", ";
 
-	/** Regex used to remove characters other than lowercase letters, numbers, and spaces. */
+	/**
+	 * Regex used to remove characters other than lowercase letters, numbers, and spaces.
+	 */
 	public static final String NORMALIZE_FILTER_REGEX = "[^a-z0-9 ]";
 
-	/** Regex used to match one or more whitespace characters. */
+	/**
+	 * Regex used to match one or more whitespace characters.
+	 */
 	public static final String WHITESPACE_REGEX = "\\s+";
 
-	/** Regex used to match word boundaries. */
+	/**
+	 * Regex used to match word boundaries.
+	 */
 	public static final String WORD_BOUNDARY_REGEX = "\\b";
 }

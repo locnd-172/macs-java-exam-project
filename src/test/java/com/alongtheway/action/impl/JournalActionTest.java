@@ -13,7 +13,6 @@ import com.alongtheway.domain.world.Location;
 import com.alongtheway.domain.world.World;
 import com.alongtheway.parser.Command;
 import com.alongtheway.parser.CommandParser;
-
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 

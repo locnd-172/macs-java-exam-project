@@ -1,10 +1,10 @@
 package com.alongtheway.repository;
 
+import com.alongtheway.domain.GameSession;
+
 import java.io.IOException;
 import java.nio.file.Path;
 import java.util.List;
-
-import com.alongtheway.domain.GameSession;
 
 /**
  * Stores and retrieves game sessions using files.

@@ -1,9 +1,9 @@
 package com.alongtheway.repository;
 
+import com.alongtheway.domain.GameSession;
+
 import java.io.IOException;
 import java.util.List;
-
-import com.alongtheway.domain.GameSession;
 
 /**
  * Defines how game sessions are saved and loaded.

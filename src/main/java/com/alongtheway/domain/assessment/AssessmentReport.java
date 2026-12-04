@@ -1,9 +1,9 @@
 package com.alongtheway.domain.assessment;
 
-import java.util.Map;
-
 import com.alongtheway.config.GameConstants;
 import com.alongtheway.config.enums.AssessmentDimension;
+
+import java.util.Map;
 
 /**
  * Holds the results of the player's assessment.

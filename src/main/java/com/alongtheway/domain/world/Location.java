@@ -1,11 +1,11 @@
 package com.alongtheway.domain.world;
 
+import com.alongtheway.util.TextUtils;
+
 import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
-
-import com.alongtheway.util.TextUtils;
 
 /**
  * Represents a location in the game.

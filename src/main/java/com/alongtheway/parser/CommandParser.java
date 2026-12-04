@@ -1,8 +1,8 @@
 package com.alongtheway.parser;
 
-import java.util.Locale;
-
 import com.alongtheway.config.GameConstants;
+
+import java.util.Locale;
 
 /**
  * Parses the player's input into a command verb and target.

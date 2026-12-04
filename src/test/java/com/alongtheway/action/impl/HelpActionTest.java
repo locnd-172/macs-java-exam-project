@@ -1,11 +1,5 @@
 package com.alongtheway.action.impl;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-
-import java.util.List;
-
-import org.junit.jupiter.api.Test;
-
 import com.alongtheway.action.ActionFactory;
 import com.alongtheway.config.GameConstants;
 import com.alongtheway.domain.GameSession;
@@ -15,6 +9,11 @@ import com.alongtheway.domain.player.Player;
 import com.alongtheway.domain.world.Location;
 import com.alongtheway.domain.world.World;
 import com.alongtheway.parser.CommandParser;
+import org.junit.jupiter.api.Test;
+
+import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class HelpActionTest {
 

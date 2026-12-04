@@ -1,12 +1,12 @@
 package com.alongtheway.action.impl;
 
-import java.util.stream.Collectors;
-
 import com.alongtheway.action.Action;
 import com.alongtheway.config.GameConstants;
 import com.alongtheway.domain.GameSession;
 import com.alongtheway.domain.player.Inventory;
 import com.alongtheway.domain.world.Item;
+
+import java.util.stream.Collectors;
 
 /**
  * Lists the items the player is carrying.

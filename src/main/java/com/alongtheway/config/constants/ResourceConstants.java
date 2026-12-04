@@ -11,12 +11,18 @@ public abstract class ResourceConstants {
 	protected ResourceConstants() {
 	}
 
-	/** Path to the world and its narrative content. */
+	/**
+	 * Path to the world and its narrative content.
+	 */
 	public static final String WORLD = "/narrative/world.json";
 
-	/** Path to the journal entries. */
+	/**
+	 * Path to the journal entries.
+	 */
 	public static final String JOURNALS = "/narrative/journals.json";
 
-	/** Path to the player archetype definitions. */
+	/**
+	 * Path to the player archetype definitions.
+	 */
 	public static final String ARCHETYPES = "/narrative/archetypes.json";
 }

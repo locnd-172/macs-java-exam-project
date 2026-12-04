@@ -1,13 +1,12 @@
 package com.alongtheway.domain.player;
 
-import java.util.Arrays;
-
+import com.alongtheway.domain.narrative.Journal;
 import com.alongtheway.domain.world.Item;
 import com.alongtheway.domain.world.Location;
-import com.alongtheway.domain.narrative.Journal;
-
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+
+import java.util.Arrays;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -28,7 +27,8 @@ class PlayerTaskTest {
 	@BeforeEach
 	void setUp() {
 		cottage = new Location("cottage", "Cottage", "A small cottage in the village.", Arrays.asList("home"));
-		cafe = new Location("cafe", "Little Corner Cafe", "A small cafe in the village.", Arrays.asList("coffee shop"));
+		cafe = new Location("cafe", "Little Corner Cafe", "A small cafe in the village.", Arrays.asList("coffee " +
+			"shop"));
 
 		journal = new Journal();
 		player = new Player("player_01", "Test Player", cottage, journal);

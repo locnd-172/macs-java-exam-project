@@ -1,13 +1,5 @@
 package com.alongtheway.action.impl;
 
-import java.io.IOException;
-import java.util.List;
-import java.util.Map;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-
 import com.alongtheway.action.ActionFactory;
 import com.alongtheway.config.GameConstants;
 import com.alongtheway.config.enums.AssessmentDimension;
@@ -21,6 +13,14 @@ import com.alongtheway.domain.world.Location;
 import com.alongtheway.domain.world.World;
 import com.alongtheway.parser.CommandParser;
 import com.alongtheway.repository.NarrationRepository;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import java.io.IOException;
+import java.util.List;
+import java.util.Map;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class TalkActionTest {
 	private GameSession session;
@@ -66,7 +66,6 @@ class TalkActionTest {
 			String.format(GameConstants.Messages.TALK_RESPONSE_WITH_TOPIC_NO_CHARACTER, "the journal"),
 			session.takeMessage()
 		);
-
 
 		factory.create(parser.parse("ask about a letter to Alex")).execute(session);
 		assertEquals(

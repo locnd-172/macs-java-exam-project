@@ -14,19 +14,29 @@ import java.util.Map;
  */
 public class NarrativeContent {
 
-	/** Key used for responses that happen after an action. */
+	/**
+	 * Key used for responses that happen after an action.
+	 */
 	public static final String AFTER = "after";
 
-	/** Key used for a location arrival response. */
+	/**
+	 * Key used for a location arrival response.
+	 */
 	private static final String ARRIVAL = "arrival";
 
-	/** Key used when examining an item. */
+	/**
+	 * Key used when examining an item.
+	 */
 	private static final String EXAMINE = "examine";
 
-	/** Key used when first meeting a character. */
+	/**
+	 * Key used when first meeting a character.
+	 */
 	private static final String ENCOUNTER = "encounter";
 
-	/** Fallback key for a character response. */
+	/**
+	 * Fallback key for a character response.
+	 */
 	private static final String DEFAULT = "default";
 
 	private final String intro;

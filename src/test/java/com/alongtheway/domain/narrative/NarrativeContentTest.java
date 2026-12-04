@@ -1,17 +1,17 @@
 package com.alongtheway.domain.narrative;
 
-import java.io.IOException;
-import java.util.List;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-
 import com.alongtheway.config.GameConstants;
 import com.alongtheway.domain.world.Character;
 import com.alongtheway.domain.world.Item;
 import com.alongtheway.domain.world.Location;
 import com.alongtheway.repository.NarrationRepository;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import java.io.IOException;
+import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class NarrativeContentTest {
 	private static final String GENERIC = GameConstants.Messages.GENERIC_NARRATION;
@@ -45,9 +45,9 @@ public class NarrativeContentTest {
 
 		// what is done with the item
 		assertEquals(
-            "Notice Board - use.",
-            content.message(square, null, board, "use")
-        );
+			"Notice Board - use.",
+			content.message(square, null, board, "use")
+		);
 		assertEquals(GENERIC, content.message(square, null, board, "eat"));
 	}
 

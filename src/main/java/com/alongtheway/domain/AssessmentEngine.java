@@ -1,16 +1,16 @@
 package com.alongtheway.domain;
 
-import java.util.ArrayList;
-import java.util.EnumMap;
-import java.util.List;
-import java.util.Map;
-
 import com.alongtheway.config.GameConstants;
 import com.alongtheway.config.enums.AssessmentDimension;
 import com.alongtheway.domain.assessment.Archetype;
 import com.alongtheway.domain.assessment.AssessmentReport;
 import com.alongtheway.domain.assessment.Dimension;
 import com.alongtheway.domain.assessment.ObservationRecord;
+
+import java.util.ArrayList;
+import java.util.EnumMap;
+import java.util.List;
+import java.util.Map;
 
 /**
  * Records player actions and uses them to calculate an assessment report.

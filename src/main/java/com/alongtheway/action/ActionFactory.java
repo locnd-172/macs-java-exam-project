@@ -1,15 +1,6 @@
 package com.alongtheway.action;
 
-import com.alongtheway.action.impl.AssistAction;
-import com.alongtheway.action.impl.DropAction;
-import com.alongtheway.action.impl.ExamineAction;
-import com.alongtheway.action.impl.HelpAction;
-import com.alongtheway.action.impl.InventoryAction;
-import com.alongtheway.action.impl.JournalAction;
-import com.alongtheway.action.impl.MoveAction;
-import com.alongtheway.action.impl.TakeAction;
-import com.alongtheway.action.impl.TalkAction;
-import com.alongtheway.action.impl.UseAction;
+import com.alongtheway.action.impl.*;
 import com.alongtheway.domain.narrative.NarrativeContent;
 import com.alongtheway.parser.Command;
 

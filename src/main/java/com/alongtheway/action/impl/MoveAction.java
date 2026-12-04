@@ -3,10 +3,10 @@ package com.alongtheway.action.impl;
 import com.alongtheway.action.Action;
 import com.alongtheway.config.GameConstants;
 import com.alongtheway.domain.GameSession;
+import com.alongtheway.domain.narrative.NarrativeContent;
 import com.alongtheway.domain.player.Player;
 import com.alongtheway.domain.world.Direction;
 import com.alongtheway.domain.world.Location;
-import com.alongtheway.domain.narrative.NarrativeContent;
 import com.alongtheway.parser.Command;
 
 /**

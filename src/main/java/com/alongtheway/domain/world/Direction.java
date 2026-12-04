@@ -1,29 +1,45 @@
 package com.alongtheway.domain.world;
 
-import java.util.Set;
-
 import com.alongtheway.config.GameConstants;
 import com.alongtheway.util.TextUtils;
+
+import java.util.Set;
 
 /**
  * Defines the directions in which the player can move.
  */
 public enum Direction {
-	/** North direction. */
+	/**
+	 * North direction.
+	 */
 	NORTH("north", "n"),
-	/** South direction. */
+	/**
+	 * South direction.
+	 */
 	SOUTH("south", "s"),
-	/** East direction. */
+	/**
+	 * East direction.
+	 */
 	EAST("east", "e"),
-	/** West direction. */
+	/**
+	 * West direction.
+	 */
 	WEST("west", "w"),
-	/** Northeast direction. */
+	/**
+	 * Northeast direction.
+	 */
 	NORTHEAST("northeast", "north east", "ne"),
-	/** Northwest direction. */
+	/**
+	 * Northwest direction.
+	 */
 	NORTHWEST("northwest", "north west", "nw"),
-	/** Southeast direction. */
+	/**
+	 * Southeast direction.
+	 */
 	SOUTHEAST("southeast", "south east", "se"),
-	/** Southwest direction. */
+	/**
+	 * Southwest direction.
+	 */
 	SOUTHWEST("southwest", "south west", "sw");
 
 	private final Set<String> names;
