@@ -8,51 +8,51 @@ import com.alongtheway.parser.Command;
  * Creates actions based on the command entered by the player.
  */
 public class ActionFactory {
-	private final NarrativeContent content;
+    private final NarrativeContent content;
 
-	/**
-	 * Creates a factory.
-	 *
-	 * @param content the story texts the actions show
-	 */
-	public ActionFactory(NarrativeContent content) {
-		this.content = content;
-	}
+    /**
+     * Creates a factory.
+     *
+     * @param content the story texts the actions show
+     */
+    public ActionFactory(NarrativeContent content) {
+        this.content = content;
+    }
 
-	/**
-	 * Creates an action for the command's verb.
-	 *
-	 * @param command the command to turn into an action
-	 * @return a new action, or null for a missing or unsupported command
-	 */
-	public Action create(Command command) {
+    /**
+     * Creates an action for the command's verb.
+     *
+     * @param command the command to turn into an action
+     * @return a new action, or null for a missing or unsupported command
+     */
+    public Action create(Command command) {
 
-		if (command == null || command.getVerb() == null) {
-			return null;
-		}
+        if (command == null || command.getVerb() == null) {
+            return null;
+        }
 
-		return switch (command.getVerb()) {
-			case MOVE -> new MoveAction(command, content);
-			case EXAMINE -> new ExamineAction(command, content);
-			case TAKE -> new TakeAction(command);
-			case DROP -> new DropAction(command);
-			case TALK -> new TalkAction(command, content);
-			case USE -> new UseAction(command, content);
-			case ASSIST -> new AssistAction(command, content);
-			case HELP -> hasTarget(command) ? new AssistAction(command, content) : new HelpAction();
-			case JOURNAL -> new JournalAction(command);
-			case INVENTORY -> new InventoryAction();
-			default -> null;
-		};
-	}
+        return switch (command.getVerb()) {
+            case MOVE -> new MoveAction(command, content);
+            case EXAMINE -> new ExamineAction(command, content);
+            case TAKE -> new TakeAction(command);
+            case DROP -> new DropAction(command);
+            case TALK -> new TalkAction(command, content);
+            case USE -> new UseAction(command, content);
+            case ASSIST -> new AssistAction(command, content);
+            case HELP -> hasTarget(command) ? new AssistAction(command, content) : new HelpAction();
+            case JOURNAL -> new JournalAction(command);
+            case INVENTORY -> new InventoryAction();
+            default -> null;
+        };
+    }
 
-	/**
-	 * Checks whether the command has a target.
-	 *
-	 * @param command the command to check
-	 * @return true if the target is not null or blank
-	 */
-	private boolean hasTarget(Command command) {
-		return command.getTarget() != null && !command.getTarget().isBlank();
-	}
+    /**
+     * Checks whether the command has a target.
+     *
+     * @param command the command to check
+     * @return true if the target is not null or blank
+     */
+    private boolean hasTarget(Command command) {
+        return command.getTarget() != null && !command.getTarget().isBlank();
+    }
 }

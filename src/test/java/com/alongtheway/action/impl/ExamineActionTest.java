@@ -24,102 +24,102 @@ import java.util.Map;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class ExamineActionTest {
-	private World world;
-	private Location bookshop;
-	private Player player;
+    private World world;
+    private Location bookshop;
+    private Player player;
 
-	private Item journal;
-	private Item photo;
-	private Item board;
-	private Character alex;
+    private Item journal;
+    private Item photo;
+    private Item board;
+    private Character alex;
 
-	private ActionFactory factory;
-	private CommandParser parser;
-	private GameSession session;
+    private ActionFactory factory;
+    private CommandParser parser;
+    private GameSession session;
 
-	@BeforeEach
-	void setUp() throws IOException {
-		world = new World();
+    @BeforeEach
+    void setUp() throws IOException {
+        world = new World();
 
-		bookshop = new Location("old-bookshop", "The Bookshop", null, List.of());
-		world.addLocations(List.of(bookshop));
+        bookshop = new Location("old-bookshop", "The Bookshop", null, List.of());
+        world.addLocations(List.of(bookshop));
 
-		journal = new Item("old-journal", "The Mysterious Journal", List.of("journal", "old journal"));
-		photo = new Item("photo", List.of("picture"));
-		board = new Item("notice-board", "Notice Board", List.of("board"));
+        journal = new Item("old-journal", "The Mysterious Journal", List.of("journal", "old journal"));
+        photo = new Item("photo", List.of("picture"));
+        board = new Item("notice-board", "Notice Board", List.of("board"));
 
-		alex = new Character("alex", "Alex", null, List.of("bookseller"));
+        alex = new Character("alex", "Alex", null, List.of("bookseller"));
 
-		bookshop.addItem(journal);
-		bookshop.addItem(photo);
-		bookshop.addCharacter(alex);
+        bookshop.addItem(journal);
+        bookshop.addItem(photo);
+        bookshop.addCharacter(alex);
 
-		player = new Player("player01", "Test Player", bookshop, new Journal());
-		player.takeItem(board);
+        player = new Player("player01", "Test Player", bookshop, new Journal());
+        player.takeItem(board);
 
-		session = new GameSession(world, player);
-		factory = new ActionFactory(new NarrationRepository().load());
-		parser = new CommandParser();
-	}
+        session = new GameSession(world, player);
+        factory = new ActionFactory(new NarrationRepository().load());
+        parser = new CommandParser();
+    }
 
-	@Test
-	void testExamineLocationItem() {
-		factory.create(parser.parse("read the journal")).execute(session);
-		assertEquals("The Mysterious Journal - examine.", session.takeMessage());
+    @Test
+    void testExamineLocationItem() {
+        factory.create(parser.parse("read the journal")).execute(session);
+        assertEquals("The Mysterious Journal - examine.", session.takeMessage());
 
-		factory.create(parser.parse("look at the photo")).execute(session);
-		assertEquals(GameConstants.Messages.GENERIC_NARRATION, session.takeMessage());
-	}
+        factory.create(parser.parse("look at the photo")).execute(session);
+        assertEquals(GameConstants.Messages.GENERIC_NARRATION, session.takeMessage());
+    }
 
-	@Test
-	void testExamineInventoryItem() {
-		factory.create(parser.parse("inspect board")).execute(session);
-		assertEquals("Notice Board - examine.", session.takeMessage());
-	}
+    @Test
+    void testExamineInventoryItem() {
+        factory.create(parser.parse("inspect board")).execute(session);
+        assertEquals("Notice Board - examine.", session.takeMessage());
+    }
 
-	@Test
-	void testExamineCharacter() {
-		factory.create(parser.parse("look at the bookseller")).execute(session);
-		assertEquals("Alex - encounter.", session.takeMessage());
-	}
+    @Test
+    void testExamineCharacter() {
+        factory.create(parser.parse("look at the bookseller")).execute(session);
+        assertEquals("Alex - encounter.", session.takeMessage());
+    }
 
-	@Test
-	void testExamineLocation() {
-		factory.create(parser.parse("look around")).execute(session);
-		assertEquals("The Bookshop - arrival.", session.takeMessage());
+    @Test
+    void testExamineLocation() {
+        factory.create(parser.parse("look around")).execute(session);
+        assertEquals("The Bookshop - arrival.", session.takeMessage());
 
-		factory.create(parser.parse("look")).execute(session);
-		assertEquals("The Bookshop - arrival.", session.takeMessage());
+        factory.create(parser.parse("look")).execute(session);
+        assertEquals("The Bookshop - arrival.", session.takeMessage());
 
-		// a location without text
-		player.setLocation(new Location("field", "field", null, List.of()));
-		factory.create(parser.parse("look")).execute(session);
-		assertEquals(GameConstants.Messages.GENERIC_NARRATION, session.takeMessage());
-	}
+        // a location without text
+        player.setLocation(new Location("field", "field", null, List.of()));
+        factory.create(parser.parse("look")).execute(session);
+        assertEquals(GameConstants.Messages.GENERIC_NARRATION, session.takeMessage());
+    }
 
-	@Test
-	void testTargetNotFound() {
-		factory.create(parser.parse("view the bag")).execute(session);
-		assertEquals(GameConstants.Messages.EXAMINE_TARGET_NOT_FOUND, session.takeMessage());
-	}
+    @Test
+    void testTargetNotFound() {
+        factory.create(parser.parse("view the bag")).execute(session);
+        assertEquals(GameConstants.Messages.EXAMINE_TARGET_NOT_FOUND, session.takeMessage());
+    }
 
-	@Test
-	void testObserve() {
-		ObservationDefinition definition = new ObservationDefinition(AssessmentDimension.CURIOSITY, 1, 1.0);
+    @Test
+    void testObserve() {
+        ObservationDefinition definition = new ObservationDefinition(AssessmentDimension.CURIOSITY, 1, 1.0);
 
-		AssessmentEngine engine = new AssessmentEngine(
-			List.of(),
-			Map.of("old-bookshop", Map.of("examine", List.of(definition)))
-		);
-		GameSession observed = new GameSession(world, player, engine);
+        AssessmentEngine engine = new AssessmentEngine(
+            List.of(),
+            Map.of("old-bookshop", Map.of("examine", List.of(definition)))
+        );
+        GameSession observed = new GameSession(world, player, engine);
 
-		// no target
-		factory.create(parser.parse("look around")).execute(observed);
-		// unknown item
-		factory.create(parser.parse("view the bag")).execute(observed);
-		assertEquals(0, engine.getRecords().size());
+        // no target
+        factory.create(parser.parse("look around")).execute(observed);
+        // unknown item
+        factory.create(parser.parse("view the bag")).execute(observed);
+        assertEquals(0, engine.getRecords().size());
 
-		factory.create(parser.parse("read the journal")).execute(observed);
-		assertEquals(1, engine.getRecords().size());
-	}
+        factory.create(parser.parse("read the journal")).execute(observed);
+        assertEquals(1, engine.getRecords().size());
+    }
 }

@@ -18,71 +18,71 @@ import static com.alongtheway.repository.JsonUtils.text;
  */
 public class ObservationRepository {
 
-	private static final String LOCATIONS = "locations";
-	private static final String ID = "id";
-	private static final String OBSERVATIONS = "observations";
-	private static final String DIMENSION = "dimension";
-	private static final String VALUE = "value";
+    private static final String LOCATIONS = "locations";
+    private static final String ID = "id";
+    private static final String OBSERVATIONS = "observations";
+    private static final String DIMENSION = "dimension";
+    private static final String VALUE = "value";
 
-	private final JsonNode root;
+    private final JsonNode root;
 
-	/**
-	 * Reads the world file which also contains the observations.
-	 *
-	 * @throws IOException if the file is missing or is not valid JSON
-	 */
-	public ObservationRepository() throws IOException {
-		this.root = JsonUtils.read(GameConstants.Resources.WORLD);
-	}
+    /**
+     * Reads the world file which also contains the observations.
+     *
+     * @throws IOException if the file is missing or is not valid JSON
+     */
+    public ObservationRepository() throws IOException {
+        this.root = JsonUtils.read(GameConstants.Resources.WORLD);
+    }
 
-	/**
-	 * Builds the observation definitions of the locations.
-	 *
-	 * @return the definitions by location, action and target
-	 */
-	public Map<String, Map<String, Map<String, List<Dimension>>>> load() {
-		Map<String, Map<String, Map<String, List<Dimension>>>> definitions = new LinkedHashMap<>();
+    /**
+     * Builds the observation definitions of the locations.
+     *
+     * @return the definitions by location, action and target
+     */
+    public Map<String, Map<String, Map<String, List<Dimension>>>> load() {
+        Map<String, Map<String, Map<String, List<Dimension>>>> definitions = new LinkedHashMap<>();
 
-		for (JsonNode locationNode : this.root.path(LOCATIONS)) {
-			JsonNode actionsNode = locationNode.path(OBSERVATIONS);
+        for (JsonNode locationNode : this.root.path(LOCATIONS)) {
+            JsonNode actionsNode = locationNode.path(OBSERVATIONS);
 
-			if (!actionsNode.isEmpty()) {
-				String locationId = text(locationNode, ID);
-				definitions.put(locationId, readActions(actionsNode));
-			}
-		}
+            if (!actionsNode.isEmpty()) {
+                String locationId = text(locationNode, ID);
+                definitions.put(locationId, readActions(actionsNode));
+            }
+        }
 
-		return definitions;
-	}
+        return definitions;
+    }
 
-	/**
-	 * Reads the definitions of a location, by action and target.
-	 *
-	 * @param actionsNode the observations object of a location
-	 * @return the definitions of each action, by target ID
-	 */
-	private Map<String, Map<String, List<Dimension>>> readActions(JsonNode actionsNode) {
-		Map<String, Map<String, List<Dimension>>> actions = new LinkedHashMap<>();
+    /**
+     * Reads the definitions of a location, by action and target.
+     *
+     * @param actionsNode the observations object of a location
+     * @return the definitions of each action, by target ID
+     */
+    private Map<String, Map<String, List<Dimension>>> readActions(JsonNode actionsNode) {
+        Map<String, Map<String, List<Dimension>>> actions = new LinkedHashMap<>();
 
-		for (Map.Entry<String, JsonNode> action : actionsNode.properties()) {
-			Map<String, List<Dimension>> targets = new LinkedHashMap<>();
+        for (Map.Entry<String, JsonNode> action : actionsNode.properties()) {
+            Map<String, List<Dimension>> targets = new LinkedHashMap<>();
 
-			for (Map.Entry<String, JsonNode> target : action.getValue().properties()) {
-				List<Dimension> definitions = new ArrayList<>();
+            for (Map.Entry<String, JsonNode> target : action.getValue().properties()) {
+                List<Dimension> definitions = new ArrayList<>();
 
-				for (JsonNode node : target.getValue()) {
-					definitions.add(new Dimension(
-						AssessmentDimension.valueOf(text(node, DIMENSION)),
-						node.path(VALUE).asInt()
-					));
-				}
+                for (JsonNode node : target.getValue()) {
+                    definitions.add(new Dimension(
+                        AssessmentDimension.valueOf(text(node, DIMENSION)),
+                        node.path(VALUE).asInt()
+                    ));
+                }
 
-				targets.put(target.getKey(), definitions);
-			}
+                targets.put(target.getKey(), definitions);
+            }
 
-			actions.put(action.getKey(), targets);
-		}
+            actions.put(action.getKey(), targets);
+        }
 
-		return actions;
-	}
+        return actions;
+    }
 }

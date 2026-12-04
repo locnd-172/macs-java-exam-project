@@ -9,67 +9,67 @@ import java.util.Map;
 import static org.junit.jupiter.api.Assertions.*;
 
 class WorldTest {
-	private World world;
-	private Location square;
-	private Location cafe;
-	private Location outsideWorld;
-	private Location entrance;
+    private World world;
+    private Location square;
+    private Location cafe;
+    private Location outsideWorld;
+    private Location entrance;
 
-	@BeforeEach
-	void setUp() {
-		world = new World();
+    @BeforeEach
+    void setUp() {
+        world = new World();
 
-		square = new Location("village-square", "village square", "square description", List.of("town centre"));
-		cafe = new Location("cafe", "café", "café description", List.of());
-		outsideWorld = new Location("outside", "outside the village", "outside description", List.of());
-		entrance = new Location("entrance", "village entrance", "village entrance description", List.of());
-	}
+        square = new Location("village-square", "village square", "square description", List.of("town centre"));
+        cafe = new Location("cafe", "café", "café description", List.of());
+        outsideWorld = new Location("outside", "outside the village", "outside description", List.of());
+        entrance = new Location("entrance", "village entrance", "village entrance description", List.of());
+    }
 
-	@Test
-	void testLocations() {
-		world.addLocation(null);
-		world.addLocation(square);
-		world.addLocation(square);
-		world.addLocation(new Location("village-square", "another square", "", List.of()));
+    @Test
+    void testLocations() {
+        world.addLocation(null);
+        world.addLocation(square);
+        world.addLocation(square);
+        world.addLocation(new Location("village-square", "another square", "", List.of()));
 
-		Map<String, Location> locations = world.getLocations();
+        Map<String, Location> locations = world.getLocations();
 
-		assertEquals(1, locations.size());
-		assertSame(square, locations.get("village-square"));
-		assertSame(square, world.getLocationById("village-square"));
-		assertNull(world.getLocationById("missing"));
-	}
+        assertEquals(1, locations.size());
+        assertSame(square, locations.get("village-square"));
+        assertSame(square, world.getLocationById("village-square"));
+        assertNull(world.getLocationById("missing"));
+    }
 
-	@Test
-	void testFindLocation() {
-		world.addLocation(square);
-		world.addLocation(cafe);
+    @Test
+    void testFindLocation() {
+        world.addLocation(square);
+        world.addLocation(cafe);
 
-		assertSame(square, world.findLocation("VILLAGE SQUARE"));
-		assertSame(square, world.findLocation("  TOWN-CENTRE! "));
-		assertNull(world.findLocation("unknown"));
-		assertNull(world.findLocation("!!!"));
-		assertNull(world.findLocation(null));
-	}
+        assertSame(square, world.findLocation("VILLAGE SQUARE"));
+        assertSame(square, world.findLocation("  TOWN-CENTRE! "));
+        assertNull(world.findLocation("unknown"));
+        assertNull(world.findLocation("!!!"));
+        assertNull(world.findLocation(null));
+    }
 
-	@Test
-	void testStartingLocation() {
-		world.addLocation(entrance);
-		world.setStartingLocation(entrance);
-		assertSame(entrance, world.getStartingLocation());
-	}
+    @Test
+    void testStartingLocation() {
+        world.addLocation(entrance);
+        world.setStartingLocation(entrance);
+        assertSame(entrance, world.getStartingLocation());
+    }
 
-	@Test
-	void testLinks() {
-		square.addLink(Direction.EAST, cafe);
-		world.addLocation(square);
-		world.addLocation(cafe);
+    @Test
+    void testLinks() {
+        square.addLink(Direction.EAST, cafe);
+        world.addLocation(square);
+        world.addLocation(cafe);
 
-		List<Location> squareLinks = world.getLinks(square);
+        List<Location> squareLinks = world.getLinks(square);
 
-		assertEquals(List.of(cafe), squareLinks);
-		assertEquals(List.of(cafe), square.getLinks());
-		assertTrue(world.getLinks(null).isEmpty());
-		assertTrue(world.getLinks(outsideWorld).isEmpty());
-	}
+        assertEquals(List.of(cafe), squareLinks);
+        assertEquals(List.of(cafe), square.getLinks());
+        assertTrue(world.getLinks(null).isEmpty());
+        assertTrue(world.getLinks(outsideWorld).isEmpty());
+    }
 }

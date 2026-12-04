@@ -17,15 +17,15 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class HelpActionTest {
 
-	@Test
-	void testListsCommands() {
-		Location square = new Location("square", "village square", null, List.of());
-		World world = new World();
-		world.addLocation(square);
-		GameSession session = new GameSession(world, new Player("player01", "Test Player", square, new Journal()));
+    @Test
+    void testListsCommands() {
+        Location square = new Location("square", "village square", null, List.of());
+        World world = new World();
+        world.addLocation(square);
+        GameSession session = new GameSession(world, new Player("player01", "Test Player", square, new Journal()));
 
-		new ActionFactory(new NarrativeContent()).create(new CommandParser().parse("help")).execute(session);
+        new ActionFactory(new NarrativeContent()).create(new CommandParser().parse("help")).execute(session);
 
-		assertEquals(GameConstants.Messages.HELP_COMMANDS, session.takeMessage());
-	}
+        assertEquals(GameConstants.Messages.HELP_COMMANDS, session.takeMessage());
+    }
 }

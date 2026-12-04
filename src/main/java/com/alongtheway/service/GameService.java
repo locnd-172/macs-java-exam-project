@@ -27,206 +27,206 @@ import java.util.UUID;
  */
 public class GameService {
 
-	/**
-	 * Represents the different states of the game.
-	 */
-	private enum State {
-		/**
-		 * No game is currently active.
-		 */
-		NO_GAME,
-		/**
-		 * Waiting for the player to enter a name.
-		 */
-		AWAITING_NAME,
-		/**
-		 * The player is playing the game.
-		 */
-		IN_PROGRESS,
-		/**
-		 * The game has been completed.
-		 */
-		FINISHED
-	}
+    /**
+     * Represents the different states of the game.
+     */
+    private enum State {
+        /**
+         * No game is currently active.
+         */
+        NO_GAME,
+        /**
+         * Waiting for the player to enter a name.
+         */
+        AWAITING_NAME,
+        /**
+         * The player is playing the game.
+         */
+        IN_PROGRESS,
+        /**
+         * The game has been completed.
+         */
+        FINISHED
+    }
 
-	private final CommandParser parser = new CommandParser();
-	private final ActionFactory actionFactory;
-	private final WorldRepository worldRepository;
-	private final List<Archetype> archetypes;
-	private final ObservationRepository observationRepository;
-	private final Map<String, Map<String, JournalEntry>> journalEntries;
-	private final NarrativeContent content;
-	private final SessionRepository sessionRepository;
+    private final CommandParser parser = new CommandParser();
+    private final ActionFactory actionFactory;
+    private final WorldRepository worldRepository;
+    private final List<Archetype> archetypes;
+    private final ObservationRepository observationRepository;
+    private final Map<String, Map<String, JournalEntry>> journalEntries;
+    private final NarrativeContent content;
+    private final SessionRepository sessionRepository;
 
-	private State state = State.NO_GAME;
-	private String playerName;
-	private GameSession session;
+    private State state = State.NO_GAME;
+    private String playerName;
+    private GameSession session;
 
-	/**
-	 * Creates the service with default save folder.
-	 *
-	 * @throws IOException if a game file is missing or is not valid JSON
-	 */
-	public GameService() throws IOException {
-		this(new FileSessionRepository(Path.of(GameConstants.Defaults.SAVE_DIRECTORY)));
-	}
+    /**
+     * Creates the service with default save folder.
+     *
+     * @throws IOException if a game file is missing or is not valid JSON
+     */
+    public GameService() throws IOException {
+        this(new FileSessionRepository(Path.of(GameConstants.Defaults.SAVE_DIRECTORY)));
+    }
 
-	/**
-	 * Creates the service with custom save folder.
-	 *
-	 * @param sessionRepository stores and finds saved sessions
-	 * @throws IOException if a game file is missing or is not valid JSON
-	 */
-	public GameService(SessionRepository sessionRepository) throws IOException {
-		this.worldRepository = new WorldRepository();
-		this.archetypes = new ArchetypeRepository().load();
-		this.content = new NarrationRepository().load();
-		this.observationRepository = new ObservationRepository();
-		this.journalEntries = new JournalRepository().load();
-		this.actionFactory = new ActionFactory(this.content);
-		this.sessionRepository = sessionRepository;
-	}
+    /**
+     * Creates the service with custom save folder.
+     *
+     * @param sessionRepository stores and finds saved sessions
+     * @throws IOException if a game file is missing or is not valid JSON
+     */
+    public GameService(SessionRepository sessionRepository) throws IOException {
+        this.worldRepository = new WorldRepository();
+        this.archetypes = new ArchetypeRepository().load();
+        this.content = new NarrationRepository().load();
+        this.observationRepository = new ObservationRepository();
+        this.journalEntries = new JournalRepository().load();
+        this.actionFactory = new ActionFactory(this.content);
+        this.sessionRepository = sessionRepository;
+    }
 
-	/**
-	 * Checks whether the player is in a game, including while awaiting the name.
-	 *
-	 * @return true until the player quits
-	 */
-	public boolean isInGame() {
-		return this.state != State.NO_GAME;
-	}
+    /**
+     * Checks whether the player is in a game, including while awaiting the name.
+     *
+     * @return true until the player quits
+     */
+    public boolean isInGame() {
+        return this.state != State.NO_GAME;
+    }
 
-	/**
-	 * Begins a game, awaiting the player's name.
-	 *
-	 * @return the question to ask
-	 */
-	public String newGame() {
-		return enterNextState(State.AWAITING_NAME);
-	}
+    /**
+     * Begins a game, awaiting the player's name.
+     *
+     * @return the question to ask
+     */
+    public String newGame() {
+        return enterNextState(State.AWAITING_NAME);
+    }
 
-	/**
-	 * Begins a game from a saved game.
-	 *
-	 * @return the text to show
-	 */
-	public String loadGame() {
-		// TODO: load actual saved game
-		return "";
-	}
+    /**
+     * Begins a game from a saved game.
+     *
+     * @return the text to show
+     */
+    public String loadGame() {
+        // TODO: load actual saved game
+        return "";
+    }
 
-	/**
-	 * General handler for input command when in game.
-	 *
-	 * @param input the player's line
-	 * @return the text to show
-	 */
-	public String handleInGame(String input) {
-		return switch (this.state) {
-			case AWAITING_NAME -> handleStart(input);
-			case IN_PROGRESS -> handleCommand(input);
-			case FINISHED -> enterNextState(State.NO_GAME);
-			case NO_GAME -> GameConstants.Messages.UNKNOWN_INPUT;
-		};
-	}
+    /**
+     * General handler for input command when in game.
+     *
+     * @param input the player's line
+     * @return the text to show
+     */
+    public String handleInGame(String input) {
+        return switch (this.state) {
+            case AWAITING_NAME -> handleStart(input);
+            case IN_PROGRESS -> handleCommand(input);
+            case FINISHED -> enterNextState(State.NO_GAME);
+            case NO_GAME -> GameConstants.Messages.UNKNOWN_INPUT;
+        };
+    }
 
-	/**
-	 * Handles player's name input, starting game.
-	 *
-	 * @param input the typed name (could be blank)
-	 * @return the intro of the game
-	 */
-	private String handleStart(String input) {
-		String name = input == null ? GameConstants.Text.EMPTY : input.trim();
+    /**
+     * Handles player's name input, starting game.
+     *
+     * @param input the typed name (could be blank)
+     * @return the intro of the game
+     */
+    private String handleStart(String input) {
+        String name = input == null ? GameConstants.Text.EMPTY : input.trim();
 
-		this.playerName = name.isEmpty() ? GameConstants.Defaults.PLAYER_NAME : name;
-		return enterNextState(State.IN_PROGRESS);
-	}
+        this.playerName = name.isEmpty() ? GameConstants.Defaults.PLAYER_NAME : name;
+        return enterNextState(State.IN_PROGRESS);
+    }
 
-	/**
-	 * Handles player's command when in game.
-	 *
-	 * @param input the typed command
-	 * @return the text to show
-	 */
-	private String handleCommand(String input) {
-		Command command = this.parser.parse(input);
+    /**
+     * Handles player's command when in game.
+     *
+     * @param input the typed command
+     * @return the text to show
+     */
+    private String handleCommand(String input) {
+        Command command = this.parser.parse(input);
 
-		if (command != null && command.getVerb() == CommandVerb.QUIT) {
-			return enterNextState(State.NO_GAME);
-		}
+        if (command != null && command.getVerb() == CommandVerb.QUIT) {
+            return enterNextState(State.NO_GAME);
+        }
 
-		Action action = this.actionFactory.create(command);
-		if (action == null) {
-			return GameConstants.Messages.UNKNOWN_INPUT;
-		}
+        Action action = this.actionFactory.create(command);
+        if (action == null) {
+            return GameConstants.Messages.UNKNOWN_INPUT;
+        }
 
-		action.execute(this.session);
-		String message = this.session.takeMessage();
+        action.execute(this.session);
+        String message = this.session.takeMessage();
 
-		if (this.session.canFinish()) {
-			return message
-				+ GameConstants.Text.NEW_LINE
-				+ GameConstants.Text.NEW_LINE
-				+ enterNextState(State.FINISHED);
-		}
+        if (this.session.canFinish()) {
+            return message
+                + GameConstants.Text.NEW_LINE
+                + GameConstants.Text.NEW_LINE
+                + enterNextState(State.FINISHED);
+        }
 
-		return message;
-	}
+        return message;
+    }
 
-	/**
-	 * Moves to a state and does what entering it means.
-	 *
-	 * @param next the state to move to
-	 * @return the text to show on entering it
-	 */
-	private String enterNextState(State next) {
-		this.state = next;
+    /**
+     * Moves to a state and does what entering it means.
+     *
+     * @param next the state to move to
+     * @return the text to show on entering it
+     */
+    private String enterNextState(State next) {
+        this.state = next;
 
-		return switch (next) {
-			case AWAITING_NAME -> GameConstants.Messages.ASK_NAME;
-			case IN_PROGRESS -> startGame();
-			case FINISHED -> endGame();
-			case NO_GAME -> {
-				this.session = null;
-				yield GameConstants.Messages.LEFT_GAME;
-			}
-		};
-	}
+        return switch (next) {
+            case AWAITING_NAME -> GameConstants.Messages.ASK_NAME;
+            case IN_PROGRESS -> startGame();
+            case FINISHED -> endGame();
+            case NO_GAME -> {
+                this.session = null;
+                yield GameConstants.Messages.LEFT_GAME;
+            }
+        };
+    }
 
-	/**
-	 * Starts the game by creating its session.
-	 *
-	 * @return the intro of the game
-	 */
-	private String startGame() {
-		World world = this.worldRepository.load();
+    /**
+     * Starts the game by creating its session.
+     *
+     * @return the intro of the game
+     */
+    private String startGame() {
+        World world = this.worldRepository.load();
 
-		Player player = new Player(
-			UUID.randomUUID().toString(),
-			this.playerName,
-			world.getStartingLocation(),
-			new Journal()
-		);
+        Player player = new Player(
+            UUID.randomUUID().toString(),
+            this.playerName,
+            world.getStartingLocation(),
+            new Journal()
+        );
 
-		AssessmentEngine assessment = new AssessmentEngine(
-			this.archetypes,
-			this.observationRepository.load()
-		);
+        AssessmentEngine assessment = new AssessmentEngine(
+            this.archetypes,
+            this.observationRepository.load()
+        );
 
-		this.session = new GameSession(world, player, assessment, this.journalEntries);
+        this.session = new GameSession(world, player, assessment, this.journalEntries);
 
-		return this.content.getIntro();
-	}
+        return this.content.getIntro();
+    }
 
-	/**
-	 * Ends the game and displays the player's assessment report.
-	 *
-	 * @return the final report and finish prompt
-	 */
-	private String endGame() {
-		return this.session.getAssessmentEngine().report().toDisplayString()
-			+ GameConstants.Text.NEW_LINE
-			+ GameConstants.Messages.FINISH_PROMPT;
-	}
+    /**
+     * Ends the game and displays the player's assessment report.
+     *
+     * @return the final report and finish prompt
+     */
+    private String endGame() {
+        return this.session.getAssessmentEngine().report().toDisplayString()
+            + GameConstants.Text.NEW_LINE
+            + GameConstants.Messages.FINISH_PROMPT;
+    }
 }

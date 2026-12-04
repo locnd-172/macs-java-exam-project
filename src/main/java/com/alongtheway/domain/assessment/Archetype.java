@@ -10,73 +10,73 @@ import java.util.Map;
  */
 public class Archetype {
 
-	private String name;
-	private String description;
-	private Map<AssessmentDimension, Double> weights;
+    private String name;
+    private String description;
+    private Map<AssessmentDimension, Double> weights;
 
-	/**
-	 * Creates an archetype.
-	 *
-	 * @param name        the archetype's name
-	 * @param description the archetype's description
-	 * @param weights     the weight of dimension
-	 */
-	public Archetype(String name, String description, Map<AssessmentDimension, Double> weights) {
-		this.name = name;
-		this.description = description;
-		this.weights = weights;
-	}
+    /**
+     * Creates an archetype.
+     *
+     * @param name        the archetype's name
+     * @param description the archetype's description
+     * @param weights     the weight of dimension
+     */
+    public Archetype(String name, String description, Map<AssessmentDimension, Double> weights) {
+        this.name = name;
+        this.description = description;
+        this.weights = weights;
+    }
 
-	/**
-	 * Returns the archetype's name.
-	 *
-	 * @return the name
-	 */
-	public String getName() {
-		return name;
-	}
+    /**
+     * Returns the archetype's name.
+     *
+     * @return the name
+     */
+    public String getName() {
+        return name;
+    }
 
-	/**
-	 * Returns the archetype's description.
-	 *
-	 * @return the description
-	 */
-	public String getDescription() {
-		return description;
-	}
+    /**
+     * Returns the archetype's description.
+     *
+     * @return the description
+     */
+    public String getDescription() {
+        return description;
+    }
 
-	/**
-	 * Returns how much each dimension counts for this archetype.
-	 *
-	 * @return the weights, in the order they were declared
-	 */
-	public Map<AssessmentDimension, Double> getWeights() {
-		return weights;
-	}
+    /**
+     * Returns how much each dimension counts for this archetype.
+     *
+     * @return the weights, in the order they were declared
+     */
+    public Map<AssessmentDimension, Double> getWeights() {
+        return weights;
+    }
 
-	/**
-	 * Calculates the weighted average of scores.
-	 *
-	 * @param scores the score of each dimension
-	 * @return the match, from 0 to MAX_SCORE
-	 */
-	public double match(Map<AssessmentDimension, Double> scores) {
-		double sumDimensionScores = 0;
-		double sumDimensionWeights = 0;
-		double midScore = GameConstants.Assessment.MID_SCORE;
+    /**
+     * Calculates the weighted average of scores.
+     *
+     * @param scores the score of each dimension
+     * @return the match, from 0 to MAX_SCORE
+     */
+    public double match(Map<AssessmentDimension, Double> scores) {
+        double sumDimensionScores = 0;
+        double sumDimensionWeights = 0;
+        double midScore = GameConstants.Assessment.MID_SCORE;
 
-		for (Map.Entry<AssessmentDimension, Double> weight : weights.entrySet()) {
-			AssessmentDimension dimension = weight.getKey();
+        for (Map.Entry<AssessmentDimension, Double> weight : weights.entrySet()) {
+            AssessmentDimension dimension = weight.getKey();
 
-			double dimensionScore = scores.getOrDefault(dimension, midScore);
-			double dimensionWeight = weight.getValue();
+            double dimensionScore = scores.getOrDefault(dimension, midScore);
+            double dimensionWeight = weight.getValue();
 
-			sumDimensionScores += dimensionWeight * dimensionScore;
-			sumDimensionWeights += dimensionWeight;
-		}
+            sumDimensionScores += dimensionWeight * dimensionScore;
+            sumDimensionWeights += dimensionWeight;
+        }
 
-		return sumDimensionWeights == 0
-		       ? midScore
-		       : sumDimensionScores / sumDimensionWeights;
-	}
+        return sumDimensionWeights == 0
+            ? midScore
+            : sumDimensionScores / sumDimensionWeights;
+    }
 }

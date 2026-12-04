@@ -23,74 +23,74 @@ import java.util.Map;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class AssistActionTest {
-	private World world;
+    private World world;
 
-	private Location garden;
-	private Location cafe;
+    private Location garden;
+    private Location cafe;
 
-	private Player player;
+    private Player player;
 
-	private Character thomas;
+    private Character thomas;
 
-	private ActionFactory factory;
-	private CommandParser parser;
-	private GameSession session;
+    private ActionFactory factory;
+    private CommandParser parser;
+    private GameSession session;
 
 
-	@BeforeEach
-	void setUp() throws IOException {
-		world = new World();
+    @BeforeEach
+    void setUp() throws IOException {
+        world = new World();
 
-		garden = new Location("garden", "garden", "garden", List.of());
-		cafe = new Location("cafe", "cafe", "cafe", List.of());
+        garden = new Location("garden", "garden", "garden", List.of());
+        cafe = new Location("cafe", "cafe", "cafe", List.of());
 
-		thomas = new Character("liam", "Liam", "gardener", List.of("gardener"));
+        thomas = new Character("liam", "Liam", "gardener", List.of("gardener"));
 
-		garden.addCharacter(thomas);
-		cafe.addCharacter(new Character("Mara", "cafe owner", List.of("barista")));
+        garden.addCharacter(thomas);
+        cafe.addCharacter(new Character("Mara", "cafe owner", List.of("barista")));
 
-		world.addLocations(List.of(garden, cafe));
-		player = new Player("player01", "Test Player", garden, new Journal());
+        world.addLocations(List.of(garden, cafe));
+        player = new Player("player01", "Test Player", garden, new Journal());
 
-		factory = new ActionFactory(new NarrationRepository().load());
-		parser = new CommandParser();
+        factory = new ActionFactory(new NarrationRepository().load());
+        parser = new CommandParser();
 
-		session = new GameSession(world, player);
-	}
+        session = new GameSession(world, player);
+    }
 
-	@Test
-	void testAssistCharacter() {
-		factory.create(parser.parse("help to the gardener")).execute(session);
-		assertEquals("Liam - help.", session.takeMessage());
-	}
+    @Test
+    void testAssistCharacter() {
+        factory.create(parser.parse("help to the gardener")).execute(session);
+        assertEquals("Liam - help.", session.takeMessage());
+    }
 
-	@Test
-	void testUnknownCharacter() {
-		factory.create(parser.parse("help Mara")).execute(session);
-		assertEquals(GameConstants.Messages.ASSIST_CHARACTER_NOT_FOUND, session.takeMessage());
-	}
+    @Test
+    void testUnknownCharacter() {
+        factory.create(parser.parse("help Mara")).execute(session);
+        assertEquals(GameConstants.Messages.ASSIST_CHARACTER_NOT_FOUND, session.takeMessage());
+    }
 
-	@Test
-	void testMissingTarget() {
-		factory.create(parser.parse("offer")).execute(session);
-		assertEquals(GameConstants.Messages.ASSIST_TARGET_REQUIRED, session.takeMessage());
-	}
+    @Test
+    void testMissingTarget() {
+        factory.create(parser.parse("offer")).execute(session);
+        assertEquals(GameConstants.Messages.ASSIST_TARGET_REQUIRED, session.takeMessage());
+    }
 
-	@Test
-	void testObserve() {
-		ObservationDefinition definition = new ObservationDefinition(AssessmentDimension.EMPATHY, 1, 1.0);
+    @Test
+    void testObserve() {
+        ObservationDefinition definition = new ObservationDefinition(AssessmentDimension.EMPATHY, 1, 1.0);
 
-		AssessmentEngine engine = new AssessmentEngine(
-			List.of(),
-			Map.of("garden", Map.of("assist", List.of(definition)))
-		);
-		GameSession observed = new GameSession(world, player, engine);
+        AssessmentEngine engine = new AssessmentEngine(
+            List.of(),
+            Map.of("garden", Map.of("assist", List.of(definition)))
+        );
+        GameSession observed = new GameSession(world, player, engine);
 
-		// unknown character
-		factory.create(parser.parse("help Mara")).execute(observed);
-		assertEquals(0, engine.getRecords().size());
+        // unknown character
+        factory.create(parser.parse("help Mara")).execute(observed);
+        assertEquals(0, engine.getRecords().size());
 
-		factory.create(parser.parse("help to the gardener")).execute(observed);
-		assertEquals(1, engine.getRecords().size());
-	}
+        factory.create(parser.parse("help to the gardener")).execute(observed);
+        assertEquals(1, engine.getRecords().size());
+    }
 }

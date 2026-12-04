@@ -10,15 +10,15 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 class NarrationRepositoryTest {
 
-	private NarrativeContent content;
+    private NarrativeContent content;
 
-	@BeforeEach
-	void setUp() throws IOException {
-		content = new NarrationRepository().load();
-	}
+    @BeforeEach
+    void setUp() throws IOException {
+        content = new NarrationRepository().load();
+    }
 
-	@Test
-	void loadsNarration() {
-		assertNotNull(content);
-	}
+    @Test
+    void loadsNarration() {
+        assertNotNull(content);
+    }
 }

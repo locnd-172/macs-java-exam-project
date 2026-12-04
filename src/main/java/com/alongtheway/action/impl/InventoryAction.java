@@ -13,26 +13,26 @@ import java.util.stream.Collectors;
  */
 public class InventoryAction implements Action {
 
-	/**
-	 * Displays the items in the player's inventory.
-	 * Shows a message if the inventory is empty.
-	 *
-	 * @param session the current game session
-	 */
-	@Override
-	public void execute(GameSession session) {
-		Inventory inventory = session.getPlayer().getInventory();
+    /**
+     * Displays the items in the player's inventory.
+     * Shows a message if the inventory is empty.
+     *
+     * @param session the current game session
+     */
+    @Override
+    public void execute(GameSession session) {
+        Inventory inventory = session.getPlayer().getInventory();
 
-		if (inventory.isEmpty()) {
-			session.respond(GameConstants.Messages.INVENTORY_EMPTY);
-			return;
-		}
+        if (inventory.isEmpty()) {
+            session.respond(GameConstants.Messages.INVENTORY_EMPTY);
+            return;
+        }
 
-		String names = inventory.getItems()
-		                        .stream()
-		                        .map(Item::getName)
-		                        .collect(Collectors.joining(GameConstants.Text.LIST_SEPARATOR));
+        String names = inventory.getItems()
+            .stream()
+            .map(Item::getName)
+            .collect(Collectors.joining(GameConstants.Text.LIST_SEPARATOR));
 
-		session.respond(String.format(GameConstants.Messages.INVENTORY_LIST, names));
-	}
+        session.respond(String.format(GameConstants.Messages.INVENTORY_LIST, names));
+    }
 }
