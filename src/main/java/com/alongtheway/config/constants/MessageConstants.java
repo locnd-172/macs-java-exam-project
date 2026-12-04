@@ -1,6 +1,7 @@
 package com.alongtheway.config.constants;
 
 public abstract class MessageConstants {
+
     protected MessageConstants() {
     }
 

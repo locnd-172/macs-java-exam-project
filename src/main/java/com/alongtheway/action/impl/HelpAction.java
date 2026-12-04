@@ -9,6 +9,11 @@ import com.alongtheway.domain.GameSession;
  */
 public class HelpAction implements Action {
 
+    /**
+     * Displays the available commands.
+     *
+     * @param session the current game session
+     */
     @Override
     public void execute(GameSession session) {
         session.respond(GameConstants.Messages.HELP_COMMANDS);

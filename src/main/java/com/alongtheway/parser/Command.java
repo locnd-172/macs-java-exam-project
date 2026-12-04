@@ -1,5 +1,9 @@
 package com.alongtheway.parser;
 
+/**
+ * Represents a command entered by the player.
+ * Stores the command verb and its target text.
+ */
 public class Command {
     private final CommandVerb verb;
     private final String target;

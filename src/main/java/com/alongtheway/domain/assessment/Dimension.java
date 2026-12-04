@@ -2,6 +2,9 @@ package com.alongtheway.domain.assessment;
 
 import com.alongtheway.config.enums.AssessmentDimension;
 
+/**
+ * Represents an observed value for an assessment dimension.
+ */
 public class Dimension {
 
     private final AssessmentDimension dimension;
@@ -18,10 +21,20 @@ public class Dimension {
         this.value = value;
     }
 
+    /**
+     * Returns the assessment dimension.
+     *
+     * @return the dimension
+     */
     public AssessmentDimension getDimension() {
         return this.dimension;
     }
 
+    /**
+     * Returns the observed value.
+     *
+     * @return the value
+     */
     public int getValue() {
         return this.value;
     }

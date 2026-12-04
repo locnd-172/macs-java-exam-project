@@ -1,17 +1,14 @@
 package com.alongtheway.repository;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
 import java.util.List;
 
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import static org.junit.jupiter.api.Assertions.*;
 
 class JsonUtilsTest {
 
@@ -20,12 +17,12 @@ class JsonUtilsTest {
     @BeforeEach
     void setUp() throws IOException {
         node = new ObjectMapper().readTree("""
-            {
-              "name": "Emma",
-              "aliases": ["owner", "cafe owner"],
-              "responses": { "b": "2", "a": "1" }
-            }
-            """);
+                                               {
+                                                 "name": "Emma",
+                                                 "aliases": ["owner", "cafe owner"],
+                                                 "responses": { "b": "2", "a": "1" }
+                                               }
+                                               """);
     }
 
     @Test

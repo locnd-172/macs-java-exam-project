@@ -8,6 +8,9 @@ import com.alongtheway.domain.world.Item;
 import com.alongtheway.domain.world.Location;
 import com.alongtheway.parser.Command;
 
+/**
+ * Handles dropping an item from the player's inventory.
+ */
 public class DropAction implements Action {
     private static final String OBSERVED_ACTION = "drop";
 
@@ -22,6 +25,13 @@ public class DropAction implements Action {
         this.command = command;
     }
 
+    /**
+     * Executes the drop command.
+     * Checks if the item is in the player's inventory, removes it,
+     * and adds it to the current location.
+     *
+     * @param session the current game session
+     */
     @Override
     public void execute(GameSession session) {
 

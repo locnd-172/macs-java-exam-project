@@ -10,6 +10,9 @@ import java.util.Map;
 
 import static com.alongtheway.repository.JsonUtils.text;
 
+/**
+ * Loads journal entries from a JSON file.
+ */
 public class JournalRepository {
 
     private static final String ACTION = "action";

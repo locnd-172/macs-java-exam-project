@@ -11,6 +11,9 @@ import java.util.Map;
 import static com.alongtheway.repository.JsonUtils.text;
 import static com.alongtheway.repository.JsonUtils.textMap;
 
+/**
+ * Loads the introduction and narrative responses from the world JSON file.
+ */
 public class NarrationRepository {
 
     private static final String INTRO = "intro";

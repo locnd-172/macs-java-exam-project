@@ -1,8 +1,8 @@
 package com.alongtheway.domain.player;
 
+import com.alongtheway.domain.narrative.Journal;
 import com.alongtheway.domain.world.Item;
 import com.alongtheway.domain.world.Location;
-import com.alongtheway.domain.narrative.Journal;
 
 /**
  * Represents the player in the game.

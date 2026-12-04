@@ -4,6 +4,9 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * Represents the game world and manages its locations.
+ */
 public class World {
     private final Map<String, Location> locations = new LinkedHashMap<>();
     private Location startingLocation;
@@ -19,6 +22,11 @@ public class World {
         }
     }
 
+    /**
+     * Adds multiple locations to the world.
+     *
+     * @param locations the locations to add
+     */
     public void addLocations(List<Location> locations) {
         if (locations == null || locations.isEmpty())
             return;

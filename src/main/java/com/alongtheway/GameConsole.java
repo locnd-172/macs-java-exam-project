@@ -1,12 +1,15 @@
 package com.alongtheway;
 
+import com.alongtheway.config.GameConstants;
+import com.alongtheway.service.GameMenu;
+
 import java.io.InputStream;
 import java.io.PrintStream;
 import java.util.Scanner;
 
-import com.alongtheway.config.GameConstants;
-import com.alongtheway.service.GameMenu;
-
+/**
+ * Handles console input and output for the game.
+ */
 public class GameConsole {
 
     private final Scanner input;
@@ -26,6 +29,9 @@ public class GameConsole {
         this.gameMenu = gameMenu;
     }
 
+    /**
+     * Starts the console loop and handles the player's input.
+     */
     public void start() {
         this.output.println(GameConstants.Defaults.GAME_TITLE);
 

@@ -1,13 +1,12 @@
 package com.alongtheway.repository;
 
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-
-import java.io.IOException;
-
+import com.alongtheway.domain.narrative.NarrativeContent;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import com.alongtheway.domain.narrative.NarrativeContent;
+import java.io.IOException;
+
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 class NarrationRepositoryTest {
 

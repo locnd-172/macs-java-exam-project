@@ -1,4 +1,3 @@
-
 package com.alongtheway.action.impl;
 
 import com.alongtheway.action.Action;
@@ -9,6 +8,9 @@ import com.alongtheway.domain.world.Item;
 import com.alongtheway.domain.world.Location;
 import com.alongtheway.parser.Command;
 
+/**
+ * Handles picking up items from the current location.
+ */
 public class TakeAction implements Action {
     private static final String OBSERVED_ACTION = "take";
 
@@ -23,6 +25,14 @@ public class TakeAction implements Action {
         this.command = command;
     }
 
+    /**
+     * Executes the take command.
+     * Checks if the item is available and the player's inventory has space.
+     * If both conditions are met, the item is added to the inventory
+     * and removed from the current location.
+     *
+     * @param session the current game session
+     */
     @Override
     public void execute(GameSession session) {
 

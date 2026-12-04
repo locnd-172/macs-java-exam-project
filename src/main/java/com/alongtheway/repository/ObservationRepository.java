@@ -13,6 +13,9 @@ import java.util.Map;
 
 import static com.alongtheway.repository.JsonUtils.text;
 
+/**
+ * Loads assessment observation definitions from the world JSON file.
+ */
 public class ObservationRepository {
 
     private static final String LOCATIONS = "locations";

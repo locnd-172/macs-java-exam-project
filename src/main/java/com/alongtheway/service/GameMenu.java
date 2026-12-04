@@ -3,6 +3,9 @@ package com.alongtheway.service;
 import com.alongtheway.config.GameConstants;
 import com.alongtheway.parser.MenuOption;
 
+/**
+ * Handles the main menu and directs input to the game service.
+ */
 public class GameMenu {
 
     private final GameService gameService;

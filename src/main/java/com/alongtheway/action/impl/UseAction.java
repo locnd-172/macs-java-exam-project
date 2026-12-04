@@ -9,6 +9,9 @@ import com.alongtheway.domain.world.Item;
 import com.alongtheway.domain.world.Location;
 import com.alongtheway.parser.Command;
 
+/**
+ * Handles using an item from the player's inventory.
+ */
 public class UseAction implements Action {
     private static final String USE_TOPIC = "use";
     private static final String OBSERVED_ACTION = "use";
@@ -27,6 +30,13 @@ public class UseAction implements Action {
         this.content = content;
     }
 
+    /**
+     * Executes the use command.
+     * Checks whether the item is in the player's inventory, displays
+     * the corresponding response, and records the action.
+     *
+     * @param session the current game session
+     */
     @Override
     public void execute(GameSession session) {
         String target = command.getTarget();

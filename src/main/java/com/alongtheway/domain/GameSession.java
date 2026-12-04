@@ -1,9 +1,5 @@
 package com.alongtheway.domain;
 
-import java.time.LocalDateTime;
-import java.util.Map;
-import java.util.UUID;
-
 import com.alongtheway.config.GameConstants;
 import com.alongtheway.domain.narrative.JournalEntry;
 import com.alongtheway.domain.narrative.NarrativeContent;
@@ -11,8 +7,12 @@ import com.alongtheway.domain.player.Player;
 import com.alongtheway.domain.world.Location;
 import com.alongtheway.domain.world.World;
 
+import java.time.LocalDateTime;
+import java.util.Map;
+import java.util.UUID;
+
 /**
- * One play session of the game: the world, the player, the assessment engine, and the response message
+ * One play session of the game: the world, the player, the assessment engine, and the response message.
  */
 public class GameSession {
 

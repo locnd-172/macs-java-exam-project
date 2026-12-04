@@ -3,11 +3,14 @@ package com.alongtheway.action.impl;
 import com.alongtheway.action.Action;
 import com.alongtheway.config.GameConstants;
 import com.alongtheway.domain.GameSession;
+import com.alongtheway.domain.narrative.NarrativeContent;
 import com.alongtheway.domain.world.Character;
 import com.alongtheway.domain.world.Location;
-import com.alongtheway.domain.narrative.NarrativeContent;
 import com.alongtheway.parser.Command;
 
+/**
+ * Handles talking to characters in the current location.
+ */
 public class TalkAction implements Action {
     private static final String OBSERVED_ACTION = "talk";
 
@@ -25,6 +28,13 @@ public class TalkAction implements Action {
         this.content = content;
     }
 
+    /**
+     * Executes the talk command.
+     * Checks the target and finds the character at the current location.
+     * If the character is found, displays the response and records the action.
+     *
+     * @param session the current game session
+     */
     @Override
     public void execute(GameSession session) {
         String target = command.getTarget();

@@ -1,10 +1,13 @@
 package com.alongtheway.domain.assessment;
 
-import java.util.Map;
-
 import com.alongtheway.config.GameConstants;
 import com.alongtheway.config.enums.AssessmentDimension;
 
+import java.util.Map;
+
+/**
+ * Holds the results of the player's assessment.
+ */
 public class AssessmentReport {
 
     private final Archetype archetype;
@@ -21,10 +24,20 @@ public class AssessmentReport {
         this.scores = scores;
     }
 
+    /**
+     * Returns the player's archetype.
+     *
+     * @return the archetype
+     */
     public Archetype getArchetype() {
         return archetype;
     }
 
+    /**
+     * Returns the score of each assessment dimension.
+     *
+     * @return the dimension scores
+     */
     public Map<AssessmentDimension, Double> getScores() {
         return scores;
     }

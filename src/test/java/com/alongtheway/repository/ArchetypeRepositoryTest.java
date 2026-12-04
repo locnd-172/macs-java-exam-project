@@ -1,17 +1,16 @@
 package com.alongtheway.repository;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
+import com.alongtheway.config.enums.AssessmentDimension;
+import com.alongtheway.domain.assessment.Archetype;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
 import java.util.List;
 import java.util.Map;
 
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-
-import com.alongtheway.config.enums.AssessmentDimension;
-import com.alongtheway.domain.assessment.Archetype;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 
 class ArchetypeRepositoryTest {
 

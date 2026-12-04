@@ -11,10 +11,16 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * Provides helper methods for reading JSON files and their values.
+ */
 final class JsonUtils {
 
     private static final ObjectMapper MAPPER = new ObjectMapper();
 
+    /**
+     * Prevents creating instances of this utility class.
+     */
     private JsonUtils() {
     }
 

@@ -2,7 +2,14 @@ package com.alongtheway.config.constants;
 
 import java.util.Set;
 
+/**
+ * Contains the words and patterns used to recognise player commands.
+ */
 public abstract class CommandConstants {
+
+    /**
+     * Prevents creating instances of this class.
+     */
     protected CommandConstants() {
     }
 
@@ -13,6 +20,7 @@ public abstract class CommandConstants {
     public static final Set<String> EXAMINE_TOKENS = Set.of(
         "look", "examine", "inspect", "read", "check", "view", "see", "observe"
     );
+
     public static final Set<String> EXAMINE_LOCATION_TARGETS = Set.of(
         "around", "here", "surroundings"
     );
@@ -24,8 +32,8 @@ public abstract class CommandConstants {
     public static final Set<String> TALK_TOKENS = Set.of(
         "talk", "speak", "chat", "ask"
     );
-    public static final String TALK_TOPIC_SEPARATOR = "(?i)about";
 
+    public static final String TALK_TOPIC_SEPARATOR = "(?i)about";
 
     public static final Set<String> USE_TOKENS = Set.of(
         "use", "try"

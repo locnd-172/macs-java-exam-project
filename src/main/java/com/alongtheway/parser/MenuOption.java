@@ -1,9 +1,12 @@
 package com.alongtheway.parser;
 
-import java.util.Locale;
-
 import com.alongtheway.config.GameConstants;
 
+import java.util.Locale;
+
+/**
+ * Defines the options available in the main menu.
+ */
 public enum MenuOption {
     NEW_GAME,
     LOAD_GAME,
@@ -14,7 +17,7 @@ public enum MenuOption {
      * Finds the menu option from the player's input.
      *
      * @param input what the player typed
-     * @return the matching option, or #UNKNOWN if invalid
+     * @return the matching option, or {@link #UNKNOWN} if invalid
      */
     public static MenuOption fromInput(String input) {
         if (input == null || input.isBlank())

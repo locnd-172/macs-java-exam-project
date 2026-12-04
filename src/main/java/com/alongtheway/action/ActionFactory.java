@@ -1,18 +1,12 @@
 package com.alongtheway.action;
 
-import com.alongtheway.action.impl.AssistAction;
-import com.alongtheway.action.impl.DropAction;
-import com.alongtheway.action.impl.ExamineAction;
-import com.alongtheway.action.impl.HelpAction;
-import com.alongtheway.action.impl.InventoryAction;
-import com.alongtheway.action.impl.JournalAction;
-import com.alongtheway.action.impl.MoveAction;
-import com.alongtheway.action.impl.TakeAction;
-import com.alongtheway.action.impl.TalkAction;
-import com.alongtheway.action.impl.UseAction;
+import com.alongtheway.action.impl.*;
 import com.alongtheway.domain.narrative.NarrativeContent;
 import com.alongtheway.parser.Command;
 
+/**
+ * Creates actions based on the command entered by the player.
+ */
 public class ActionFactory {
     private final NarrativeContent content;
 
@@ -52,6 +46,12 @@ public class ActionFactory {
         };
     }
 
+    /**
+     * Checks whether the command has a target.
+     *
+     * @param command the command to check
+     * @return true if the target is not null or blank
+     */
     private boolean hasTarget(Command command) {
         return command.getTarget() != null && !command.getTarget().isBlank();
     }

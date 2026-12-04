@@ -1,18 +1,24 @@
 package com.alongtheway.action.impl;
 
-import java.util.stream.Collectors;
-
 import com.alongtheway.action.Action;
 import com.alongtheway.config.GameConstants;
 import com.alongtheway.domain.GameSession;
 import com.alongtheway.domain.player.Inventory;
 import com.alongtheway.domain.world.Item;
 
+import java.util.stream.Collectors;
+
 /**
  * Lists the items the player is carrying.
  */
 public class InventoryAction implements Action {
 
+    /**
+     * Displays the items in the player's inventory.
+     * Shows a message if the inventory is empty.
+     *
+     * @param session the current game session
+     */
     @Override
     public void execute(GameSession session) {
         Inventory inventory = session.getPlayer().getInventory();

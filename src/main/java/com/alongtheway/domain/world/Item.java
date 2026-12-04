@@ -1,11 +1,14 @@
 package com.alongtheway.domain.world;
 
+import com.alongtheway.util.TextUtils;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
-import com.alongtheway.util.TextUtils;
-
+/**
+ * Represents an item that the player can find, examine, and carry.
+ */
 public class Item {
 
     private final String itemId;

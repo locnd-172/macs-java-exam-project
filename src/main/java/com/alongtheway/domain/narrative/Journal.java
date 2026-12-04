@@ -1,9 +1,9 @@
 package com.alongtheway.domain.narrative;
 
+import com.alongtheway.config.GameConstants;
+
 import java.util.ArrayList;
 import java.util.List;
-
-import com.alongtheway.config.GameConstants;
 
 /**
  * Stores the memories and entries discovered by the player.

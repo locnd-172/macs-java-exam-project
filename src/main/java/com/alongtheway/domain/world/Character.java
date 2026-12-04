@@ -1,10 +1,10 @@
 package com.alongtheway.domain.world;
 
+import com.alongtheway.util.TextUtils;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
-
-import com.alongtheway.util.TextUtils;
 
 public class Character {
 
@@ -19,6 +19,10 @@ public class Character {
      * @param name        the character's name
      * @param description the character's description
      * @param aliases     alternate names used to identify the character
+     */
+    /**
+     * Represents a character in the game.
+     * Stores the character's name, description, ID, and aliases.
      */
     public Character(String name, String description, List<String> aliases) {
         this(UUID.randomUUID().toString(), name, description, aliases);

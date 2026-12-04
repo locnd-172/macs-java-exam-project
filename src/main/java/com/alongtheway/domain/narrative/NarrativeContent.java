@@ -9,9 +9,10 @@ import com.alongtheway.util.TextUtils;
 import java.util.List;
 import java.util.Map;
 
-
+/**
+ * Stores the narrative responses for locations, characters, and items.
+ */
 public class NarrativeContent {
-
     public static final String AFTER = "after";
     private static final String ARRIVAL = "arrival";
     private static final String EXAMINE = "examine";

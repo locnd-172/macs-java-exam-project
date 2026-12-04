@@ -1,6 +1,13 @@
 package com.alongtheway.config.constants;
 
+/**
+ * Contains constants used for player assessment.
+ */
 public abstract class AssessmentConstants {
+
+    /**
+     * Prevents creating instances of this class.
+     */
     protected AssessmentConstants() {
     }
 

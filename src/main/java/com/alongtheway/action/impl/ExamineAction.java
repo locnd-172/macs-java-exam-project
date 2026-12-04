@@ -3,14 +3,17 @@ package com.alongtheway.action.impl;
 import com.alongtheway.action.Action;
 import com.alongtheway.config.GameConstants;
 import com.alongtheway.domain.GameSession;
+import com.alongtheway.domain.narrative.NarrativeContent;
 import com.alongtheway.domain.player.Inventory;
 import com.alongtheway.domain.world.Character;
 import com.alongtheway.domain.world.Item;
 import com.alongtheway.domain.world.Location;
-import com.alongtheway.domain.narrative.NarrativeContent;
 import com.alongtheway.parser.Command;
 import com.alongtheway.util.TextUtils;
 
+/**
+ * Handles the examine command.
+ */
 public class ExamineAction implements Action {
     private static final String OBSERVED_ACTION = "examine";
 
@@ -28,6 +31,13 @@ public class ExamineAction implements Action {
         this.content = content;
     }
 
+    /**
+     * Executes the examine command.
+     * Shows information about the current location, an item, or a character.
+     * Records the action when an item or character is examined.
+     *
+     * @param session the current game session
+     */
     @Override
     public void execute(GameSession session) {
         String target = command.getTarget();

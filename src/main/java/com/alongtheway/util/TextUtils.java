@@ -1,13 +1,19 @@
 package com.alongtheway.util;
 
+import com.alongtheway.config.GameConstants;
+
 import java.util.List;
 import java.util.Locale;
 import java.util.regex.Pattern;
 
-import com.alongtheway.config.GameConstants;
-
+/**
+ * Provides helper methods for normalizing and matching text.
+ */
 public final class TextUtils {
 
+    /**
+     * Prevents creating instances of this utility class.
+     */
     private TextUtils() {
     }
 
@@ -53,6 +59,13 @@ public final class TextUtils {
                          );
     }
 
+    /**
+     * Checks whether two normalized strings contain each other as whole words.
+     *
+     * @param normalizedQuery the normalized input text
+     * @param candidate       the candidate text to compare
+     * @return true if either string contains the other as whole words
+     */
     private static boolean matchNormalized(String normalizedQuery, String candidate) {
         String normalizedCandidate = normalize(candidate);
 
@@ -64,6 +77,13 @@ public final class TextUtils {
             || containsWholeWords(normalizedCandidate, normalizedQuery);
     }
 
+    /**
+     * Checks whether the given words appear in the text as whole words.
+     *
+     * @param text  the text to search
+     * @param words the words to find
+     * @return true if the words are found as a whole-word match
+     */
     private static boolean containsWholeWords(String text, String words) {
         String boundary = GameConstants.Text.WORD_BOUNDARY_REGEX;
         String pattern = boundary + Pattern.quote(words) + boundary;

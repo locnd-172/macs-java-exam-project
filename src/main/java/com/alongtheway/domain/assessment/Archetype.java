@@ -1,10 +1,13 @@
 package com.alongtheway.domain.assessment;
 
-import java.util.Map;
-
 import com.alongtheway.config.GameConstants;
 import com.alongtheway.config.enums.AssessmentDimension;
 
+import java.util.Map;
+
+/**
+ * Represents a player archetype and its assessment dimension weights.
+ */
 public class Archetype {
 
     private String name;
@@ -73,6 +76,7 @@ public class Archetype {
         }
 
         return sumDimensionWeights == 0
+
                ? midScore
                : sumDimensionScores / sumDimensionWeights;
     }

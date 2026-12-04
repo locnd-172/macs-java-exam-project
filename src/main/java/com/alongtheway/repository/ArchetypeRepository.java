@@ -13,6 +13,9 @@ import java.util.Map;
 
 import static com.alongtheway.repository.JsonUtils.text;
 
+/**
+ * Loads player archetypes and their assessment weights from a JSON file.
+ */
 public class ArchetypeRepository {
 
     private static final String NAME = "name";

@@ -1,23 +1,14 @@
 package com.alongtheway.repository;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertSame;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import com.alongtheway.domain.world.*;
+import com.alongtheway.domain.world.Character;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
 import java.util.Set;
 
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-
-import com.alongtheway.domain.world.Character;
-import com.alongtheway.domain.world.Direction;
-import com.alongtheway.domain.world.Item;
-import com.alongtheway.domain.world.Location;
-import com.alongtheway.domain.world.World;
+import static org.junit.jupiter.api.Assertions.*;
 
 class WorldRepositoryTest {
 

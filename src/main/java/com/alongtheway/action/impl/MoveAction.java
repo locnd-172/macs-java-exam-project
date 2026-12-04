@@ -3,12 +3,15 @@ package com.alongtheway.action.impl;
 import com.alongtheway.action.Action;
 import com.alongtheway.config.GameConstants;
 import com.alongtheway.domain.GameSession;
+import com.alongtheway.domain.narrative.NarrativeContent;
 import com.alongtheway.domain.player.Player;
 import com.alongtheway.domain.world.Direction;
 import com.alongtheway.domain.world.Location;
-import com.alongtheway.domain.narrative.NarrativeContent;
 import com.alongtheway.parser.Command;
 
+/**
+ * Handles moving the player to another location.
+ */
 public class MoveAction implements Action {
     private final Command command;
     private final NarrativeContent content;
@@ -24,6 +27,14 @@ public class MoveAction implements Action {
         this.content = content;
     }
 
+    /**
+     * Executes the move command.
+     * Checks whether the destination exists and is connected to the
+     * player's current location. If the move is valid, updates the
+     * player's location and displays the arrival message.
+     *
+     * @param session the current game session
+     */
     @Override
     public void execute(GameSession session) {
         String target = command.getTarget();
@@ -33,6 +44,7 @@ public class MoveAction implements Action {
 
         Direction direction = Direction.fromText(target);
         Location destination = direction != null
+
                                ? current.getLink(direction)
                                : session.getWorld().findLocation(target);
 

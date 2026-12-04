@@ -1,12 +1,16 @@
 package com.alongtheway.domain.world;
 
+import com.alongtheway.util.TextUtils;
+
 import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 
-import com.alongtheway.util.TextUtils;
-
+/**
+ * Represents a location in the game.
+ * Stores its details, exits, characters, and items.
+ */
 public class Location {
 
     private final String locationId;
@@ -62,18 +66,38 @@ public class Location {
         return description;
     }
 
+    /**
+     * Checks whether this is the starting location.
+     *
+     * @return true if this is the starting location
+     */
     public boolean isStart() {
         return isStart;
     }
 
+    /**
+     * Sets whether this is the starting location.
+     *
+     * @param start true if this is the starting location
+     */
     public void setStart(boolean start) {
         this.isStart = start;
     }
 
+    /**
+     * Checks whether this is an exit location.
+     *
+     * @return true if this is an exit location
+     */
     public boolean isExit() {
         return isExit;
     }
 
+    /**
+     * Sets whether this is an exit location.
+     *
+     * @param exit true if this is an exit location
+     */
     public void setExit(boolean exit) {
         this.isExit = exit;
     }
