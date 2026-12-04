@@ -10,4 +10,7 @@ public enum AssessmentDimension {
     ASSERTIVENESS,
     CAUTION,
     RESPONSIBILITY
+
+
+    
 }
