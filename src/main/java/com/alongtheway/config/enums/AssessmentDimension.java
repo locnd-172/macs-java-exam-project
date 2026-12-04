@@ -33,5 +33,8 @@ public enum AssessmentDimension {
     /**
      * Willingness to express opinions and take initiative.
      */
-    ASSERTIVENESS
+    ASSERTIVENESS,
+
+    CAUTION,
+    RESPONSIBILITY
 }

@@ -43,9 +43,7 @@ public class MoveAction implements Action {
         Location current = player.getLocation();
 
         Direction direction = Direction.fromText(target);
-        Location destination = direction != null
-                               ? current.getLink(direction)
-                               : session.getWorld().findLocation(target);
+        Location destination = direction != null ? current.getLink(direction) : session.getWorld().findLocation(target);
 
         if (destination == null) {
             session.respond(GameConstants.Messages.MOVE_UNKNOWN);
