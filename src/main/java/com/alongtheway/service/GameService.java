@@ -213,8 +213,9 @@ public class GameService {
      * @return the final report and finish prompt
      */
     private String endGame() {
-        return this.session.getAssessmentEngine().report().toDisplayString()
+        return this.content.getEnding()
             + GameConstants.Text.NEW_LINE
-            + GameConstants.Messages.FINISH_PROMPT;
+            + GameConstants.Text.NEW_LINE
+            + this.session.getAssessmentEngine().report().toDisplayString();
     }
 }
