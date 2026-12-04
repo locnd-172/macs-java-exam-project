@@ -45,12 +45,29 @@ public class Character {
         }
     }
 
+    /**
+     * Gets the character's ID.
+     *
+     * @return the character ID
+     */
     public String getCharacterId() {
         return characterId;
     }
+
+    /**
+     * Gets the character's name.
+     *
+     * @return the character's name
+     */
     public String getName() {
         return name;
     }
+
+    /**
+     * Gets the character's description.
+     *
+     * @return the character's description
+     */
     public String getDescription() {
         return description;
     }

@@ -23,6 +23,12 @@ public enum Direction {
         this.names = Set.of(names);
     }
 
+    /**
+     * Returns the opposite direction.
+     *
+     * @return the opposite direction
+     */
+
     public Direction opposite() {
         return switch (this) {
             case NORTH -> SOUTH;

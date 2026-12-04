@@ -40,6 +40,11 @@ public class Item {
             this.aliases.addAll(aliases);
     }
 
+    /**
+     * Gets the item's ID.
+     *
+     * @return the item's ID
+     */
     public String getItemId() {
         return itemId;
     }
@@ -52,15 +57,39 @@ public class Item {
     public String examine() {
         return this.description;
     }
+
+    /**
+     * Gets the item's name.
+     *
+     * @return the item's name
+     */
     public String getName() {
         return name;
     }
+
+    /**
+     * Sets the item's name.
+     *
+     * @param name the new name
+     */
     public void setName(String name) {
         this.name = name;
     }
+
+    /**
+     * Gets the item's description.
+     *
+     * @return the description, or null if none has been assigned
+     */
     public String getDescription() {
         return description;
     }
+
+    /**
+     * Sets the item's description.
+     *
+     * @param description the new description
+     */
     public void setDescription(String description) {
         this.description = description;
     }

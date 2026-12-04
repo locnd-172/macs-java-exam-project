@@ -12,7 +12,7 @@ import java.util.Map;
 import java.util.UUID;
 
 /**
- * One play session of the game: the world, the player, the assessment engine, and the response message
+ * One play session of the game: the world, the player, the assessment engine, and the response message.
  */
 public class GameSession {
 
