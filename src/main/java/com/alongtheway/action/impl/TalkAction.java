@@ -49,7 +49,9 @@ public class TalkAction implements Action {
         String topic = parts.length > 1 ? parts[1].trim() : GameConstants.Text.EMPTY;
 
         if (characterQuery.isBlank()) {
-            session.respond(topic.isBlank() ? GameConstants.Messages.TALK_GENERAL_RESPONSE : String.format(GameConstants.Messages.TALK_RESPONSE_WITH_TOPIC_NO_CHARACTER, topic));
+            session.respond(topic.isBlank()
+                            ? GameConstants.Messages.TALK_GENERAL_RESPONSE
+                            : String.format(GameConstants.Messages.TALK_RESPONSE_WITH_TOPIC_NO_CHARACTER, topic));
             return;
         }
 
