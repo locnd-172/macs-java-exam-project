@@ -1,76 +1,69 @@
 {
   "intro": "You booked a tour that promised to help you escape reality.\nAll you got was a postcard:\n\nwhere the wind blows.\nwhere we talk about what is coming.\nwhere you meet yourself.\n\nSo here you are, in a highland village, following a few directions.",
-  "ending": "Andy stays up here so anyone who needs to get away has somewhere to go.\nThat is the whole tour. People come to leave their lives behind.\nBut up here, away from everything, you still acted like yourself.\nYou can't leave that behind. You can only meet it.\nHere is what the road showed.",
+  "ending": "Every morning Andy reads the sky, and a village plans its day around the number.\nNo one sees the hands behind it, and the number comes anyway.\nThis tour is Andy's way of letting tired people stand in that quiet for a day.\nYou carried something up and left something behind.\nHere is what the road showed.",
   "locations": [
     {
       "id": "pickup",
       "name": "Pickup Point",
       "aliases": [
         "pickup",
-        "last stop"
+        "pickup point"
       ],
       "is_start": true,
       "links": {
-        "east": "cafe"
+        "north": "crossroads"
       },
       "responses": {
-        "arrival": "Daniel is tying down crates and warns of a storm, but your phone says it is clear.\nA jacket and a parcel for Andy lie on the seat, and a notice board stands beside the van.\nA dirt road leads east.",
-        "after": "Daniel is busy with the crates."
+        "arrival": "Daniel stacks crates beside the old van.\nA few things lie on the bench: a water bottle, a first-aid kit, a coil of rope, a pair of binoculars.\nA path climbs north behind the shed."
       },
       "observations": {
-        "talk": {
-          "daniel": [
+        "take": {
+          "water": [
             {
-              "dimension": "SOCIABILITY",
+              "dimension": "CAUTION",
               "value": 3
             },
             {
-              "dimension": "OPENNESS",
+              "dimension": "INDEPENDENCE",
+              "value": 2
+            },
+            {
+              "dimension": "SOCIABILITY",
+              "value": 1
+            }
+          ],
+          "firstaid": [
+            {
+              "dimension": "EMPATHY",
+              "value": 4
+            },
+            {
+              "dimension": "RESPONSIBILITY",
               "value": 3
             }
-          ]
-        },
-        "examine": {
-          "board": [
+          ],
+          "rope": [
+            {
+              "dimension": "INDEPENDENCE",
+              "value": 3
+            },
+            {
+              "dimension": "ASSERTIVENESS",
+              "value": 3
+            }
+          ],
+          "binoculars": [
             {
               "dimension": "CURIOSITY",
               "value": 4
             },
             {
-              "dimension": "CAUTION",
-              "value": 3
-            },
-            {
               "dimension": "OPENNESS",
-              "value": 1
-            }
-          ]
-        },
-        "assist": {
-          "daniel": [
-            {
-              "dimension": "RESPONSIBILITY",
-              "value": 4
-            },
-            {
-              "dimension": "EMPATHY",
-              "value": 3
+              "value": 2
             },
             {
               "dimension": "CAUTION",
               "value": 2
-            }
-          ]
-        },
-        "take": {
-          "jacket": [
-            {
-              "dimension": "CAUTION",
-              "value": 4
-            },
-            {
-              "dimension": "INDEPENDENCE",
-              "value": 1
             }
           ]
         }
@@ -84,50 +77,83 @@
             "van driver"
           ],
           "responses": {
-            "encounter": "Daniel says a big storm will hit today, and it will be cold up high, so take the jacket.\nThe weather station is high above the village, he says.",
-            "default": "Daniel looks at the sky and says nothing.",
-            "help": "You help Daniel tie down the crates.\nHe thanks you and says the path to the ridge starts past the café.",
-            "andy": "Andy lives at the weather station and rarely comes down.\nDaniel asks you to carry the parcel up to Andy."
+            "encounter": "Daniel checks the straps on a crate and does not look up.",
+            "default": "Daniel nods toward the path north.",
+            "help": "You steady a crate while Daniel ties it down.\nHe nods once and moves to the next one."
           }
         }
       ],
       "items": [
         {
-          "id": "phone",
-          "name": "Phone",
+          "id": "water",
+          "name": "Water Bottle",
           "aliases": [
-            "phone",
-            "your phone",
-            "mobile"
+            "water",
+            "bottle"
           ],
           "responses": {
-            "examine": "The app says it will be sunny all day.\nBut there is no signal here, so it may be out of date.",
-            "use": "You try to send a message and wait for a reply."
+            "examine": "A dented bottle, full and cold.",
+            "use": "You drink a little. The water is cold and clear."
           }
         },
         {
-          "id": "jacket",
-          "name": "Rain Jacket",
+          "id": "firstaid",
+          "name": "First-aid Kit",
           "aliases": [
-            "jacket",
-            "rain"
+            "first-aid",
+            "kit",
+            "aid"
           ],
           "responses": {
-            "examine": "A warm rain jacket, still dry.",
-            "use": "You put the jacket on. It is warm."
+            "examine": "A worn kit with a faded red cross.",
+            "use": "You check the bandages and put them back."
           }
         },
         {
-          "id": "parcel",
-          "name": "Parcel for Andy",
+          "id": "rope",
+          "name": "Rope",
           "aliases": [
-            "parcel",
-            "package"
+            "rope",
+            "coil"
           ],
           "responses": {
-            "examine": "A small parcel for Andy at the weather station.\nDaniel asks you to carry it up.",
-            "use": "You shake it gently.\nSomething rattles inside."
+            "examine": "Ten meters of sound rope, neatly coiled.",
+            "use": "You run the rope through your hands and coil it again."
           }
+        },
+        {
+          "id": "binoculars",
+          "name": "Binoculars",
+          "aliases": [
+            "binoculars",
+            "glasses"
+          ],
+          "responses": {
+            "examine": "Old binoculars with a cracked strap.",
+            "use": "You look at the far ridge. It is only a gray line."
+          }
+        },
+        {
+          "id": "sign",
+          "name": "Sign",
+          "aliases": [
+            "sign"
+          ],
+          "responses": {
+            "examine": "Pack light. The steps are long.\nSigned: A."
+          },
+          "fixed": true
+        },
+        {
+          "id": "shelf",
+          "name": "Shelf",
+          "aliases": [
+            "shelf"
+          ],
+          "responses": {
+            "examine": "Things guests left behind: a watch, a tie, a set of keys.\nEach has a tag with a name, and each was collected on the way down."
+          },
+          "fixed": true
         },
         {
           "id": "board",
@@ -138,87 +164,103 @@
             "notice board"
           ],
           "responses": {
-            "examine": "A handwritten report from the weather station warns of a big storm this afternoon.\nIt is signed Andy, who posts one every morning."
-          }
+            "examine": "A handwritten report from the weather station: clear above 2,000 m, about zero degrees at the top.\nIt is signed A. and numbered, like every morning before it."
+          },
+          "fixed": true
         }
       ]
     },
     {
-      "id": "cafe",
-      "name": "Every Half Café",
+      "id": "crossroads",
+      "name": "Crossroads",
       "aliases": [
-        "cafe",
-        "coffee shop",
-        "every half cafe"
+        "crossroads",
+        "fork"
       ],
       "links": {
-        "north": "ridge"
+        "northwest": "forest",
+        "northeast": "rocks"
       },
       "responses": {
-        "arrival": "The only place in the village with a signal.\nEmma holds two identical paper bags. One was meant for Andy, up at the station.\nIt went to a guest who has already left for a party.\nAn order book lies by the till. A stone path leads north.",
-        "after": "Emma has turned back to her counter. Nothing comes of it."
+        "arrival": "The path splits in two: dark trees to the northwest, a stone stairway to the northeast.\nEmma sits on a rock between them, tying up a bundle.\nPast the fork, both ways lead up.",
+        "use binoculars": "Far above, a small figure bends over the stairs.\nIn the forest, a narrow bridge hangs over a dark stream.",
+        "use rope": "You pull her torn strap tight with your rope.\nEmma says Alex mends the stairs most mornings."
       },
       "observations": {
-        "assist": {
-          "emma": [
-            {
-              "dimension": "EMPATHY",
-              "value": 4
-            },
-            {
-              "dimension": "RESPONSIBILITY",
-              "value": 3
-            },
-            {
-              "dimension": "SOCIABILITY",
-              "value": 3
-            }
-          ]
-        },
         "examine": {
-          "order-book": [
+          "tracks": [
             {
               "dimension": "CURIOSITY",
               "value": 4
             },
             {
+              "dimension": "INDEPENDENCE",
+              "value": 2
+            }
+          ],
+          "signpost": [
+            {
               "dimension": "CAUTION",
+              "value": 3
+            },
+            {
+              "dimension": "RESPONSIBILITY",
+              "value": 2
+            }
+          ],
+          "bundle": [
+            {
+              "dimension": "CURIOSITY",
               "value": 3
             },
             {
               "dimension": "OPENNESS",
               "value": 3
+            },
+            {
+              "dimension": "EMPATHY",
+              "value": 2
             }
           ]
         },
-        "talk": {
-          "emma": [
+        "use": {
+          "binoculars": [
             {
-              "dimension": "ASSERTIVENESS",
-              "value": 3
+              "dimension": "CURIOSITY",
+              "value": 4
             },
+            {
+              "dimension": "INDEPENDENCE",
+              "value": 3
+            }
+          ],
+          "rope": [
             {
               "dimension": "SOCIABILITY",
               "value": 3
             },
             {
-              "dimension": "CAUTION",
-              "value": 3
+              "dimension": "ASSERTIVENESS",
+              "value": 2
+            },
+            {
+              "dimension": "RESPONSIBILITY",
+              "value": 2
             }
           ]
         },
-        "use": {
-          "phone": [
+        "assist": {
+          "emma": [
             {
-              "dimension": "CAUTION",
+              "dimension": "SOCIABILITY",
               "value": 4
             },
             {
-              "dimension": "OPENNESS",
+              "dimension": "EMPATHY",
               "value": 3
             },
             {
-              "dimension": "INDEPENDENCE",
+              "dimension": "OPENNESS",
               "value": 3
             }
           ]
@@ -230,80 +272,329 @@
           "name": "Emma",
           "aliases": [
             "cafe owner",
-            "coffee shop owner",
             "owner"
           ],
           "responses": {
-            "encounter": "You suggest the guest keeps the bag until afternoon. Daniel can swap it later.\nEmma relaxes. She points up beyond the steps.\nYou leave with empty hands.",
-            "default": "Emma wipes the counter and sighs.",
-            "help": "You swap the bags across the village. The party is only a little late.\nEmma sighs with relief. Andy is stubborn, she says, never comes down for an order.\nPast the stone steps, the path forks to the ridge.",
-            "andy": "Stubborn, Emma says. Andy orders things and never comes down to pick them up."
+            "encounter": "Emma pulls a knot tight and glances at the stairs.",
+            "default": "Emma shrugs and keeps working.",
+            "help": "You hold the bundle while she re-ties her strap.\nShe says the forest bridge shook last week, and no one has fixed it."
           }
         }
       ],
       "items": [
         {
-          "id": "order-book",
-          "name": "Order Book",
+          "id": "tracks",
+          "name": "Tracks",
           "aliases": [
-            "book",
-            "orders",
-            "order"
+            "tracks",
+            "prints",
+            "footprints"
           ],
           "responses": {
-            "examine": "Andy's lines are short: leave it there, someone will carry it up, thank you for waking early.\nEvery month, a payment for the road crew's breakfast. No name.\nThe bags stay mixed up."
-          }
+            "examine": "Boot prints climb the stairs, still sharp in the frost.\nNone lead into the forest."
+          },
+          "fixed": true
+        },
+        {
+          "id": "signpost",
+          "name": "Signpost",
+          "aliases": [
+            "sign",
+            "signpost"
+          ],
+          "responses": {
+            "examine": "A weathered sign, scratched over in places.\nForest: four hours. Stairs: two hours, steep."
+          },
+          "fixed": true
+        },
+        {
+          "id": "bundle",
+          "name": "Bundle",
+          "aliases": [
+            "bundle",
+            "pack"
+          ],
+          "responses": {
+            "examine": "A tag reads: For Andy, tea, bread and letters.\nBelow, in pencil: frost on the upper stairs since Tuesday."
+          },
+          "fixed": true
         }
       ]
     },
     {
-      "id": "ridge",
-      "name": "Cloud Ridge",
+      "id": "forest",
+      "name": "Forest Stream",
       "aliases": [
-        "ridge",
-        "cloud ridge"
+        "forest",
+        "forest stream"
       ],
       "links": {
-        "north": "station"
+        "northeast": "station"
       },
       "responses": {
-        "arrival": "Hundreds of visitors, phones raised at a sea of cloud. The wind is rising.\nLiam keeps the festival going. He says Andy is proud.\nAlex checks a worn rope. He says Andy is cold.\nA young guest hides a bad ankle and keeps looking north.\nA letter is pinned to the stall.",
-        "after": "The wind tugs at your sleeve. Nothing comes of it."
+        "arrival": "The log bridge is cracked through the middle.\nThree broken logs lie in the water below.\nPlanks and a heap of flat stones lie on the bank.",
+        "use rope": "You throw a loop over a stump on the far bank and pull it tight.\nHand over hand, you cross with dry boots.",
+        "use binoculars": "Upstream, flat stones lie in a shallow row.\nThe far bank looks firm there.",
+        "use firstaid": "You clean a small scrape on your hand and wrap it.\nIt is nothing, but it feels better.",
+        "use water": "You drink slowly and rinse the mud from your hands.\nYour breathing steadies."
       },
       "observations": {
         "use": {
-          "wind-meter": [
+          "plank": [
+            {
+              "dimension": "ASSERTIVENESS",
+              "value": 4
+            },
+            {
+              "dimension": "INDEPENDENCE",
+              "value": 3
+            }
+          ],
+          "rope": [
+            {
+              "dimension": "INDEPENDENCE",
+              "value": 3
+            },
+            {
+              "dimension": "ASSERTIVENESS",
+              "value": 2
+            },
             {
               "dimension": "CAUTION",
+              "value": 2
+            }
+          ],
+          "binoculars": [
+            {
+              "dimension": "CURIOSITY",
+              "value": 3
+            },
+            {
+              "dimension": "OPENNESS",
+              "value": 2
+            },
+            {
+              "dimension": "CAUTION",
+              "value": 2
+            }
+          ],
+          "firstaid": [
+            {
+              "dimension": "RESPONSIBILITY",
+              "value": 3
+            },
+            {
+              "dimension": "INDEPENDENCE",
+              "value": 2
+            }
+          ],
+          "water": [
+            {
+              "dimension": "CAUTION",
+              "value": 2
+            },
+            {
+              "dimension": "INDEPENDENCE",
+              "value": 2
+            }
+          ]
+        },
+        "examine": {
+          "logs": [
+            {
+              "dimension": "CURIOSITY",
+              "value": 3
+            },
+            {
+              "dimension": "OPENNESS",
               "value": 4
+            }
+          ],
+          "stream": [
+            {
+              "dimension": "CURIOSITY",
+              "value": 4
+            },
+            {
+              "dimension": "CAUTION",
+              "value": 3
+            },
+            {
+              "dimension": "INDEPENDENCE",
+              "value": 2
+            }
+          ]
+        }
+      },
+      "items": [
+        {
+          "id": "plank",
+          "name": "Plank",
+          "aliases": [
+            "plank",
+            "board",
+            "wood"
+          ],
+          "responses": {
+            "examine": "A short plank, cracked at one end.",
+            "use": "You lay the plank across the gap, but it is too short and slides off the far edge.\nYour boot goes into the stream, and the cold climbs up your leg."
+          }
+        },
+        {
+          "id": "bridge",
+          "name": "Bridge",
+          "aliases": [
+            "bridge",
+            "log"
+          ],
+          "responses": {
+            "examine": "The middle log is split along its length.\nIt will not hold a person."
+          },
+          "fixed": true
+        },
+        {
+          "id": "logs",
+          "name": "Broken Logs",
+          "aliases": [
+            "logs",
+            "broken logs"
+          ],
+          "responses": {
+            "examine": "Each of the three logs is tied with a different knot.\nSomeone tried this three times."
+          },
+          "fixed": true
+        },
+        {
+          "id": "stream",
+          "name": "Stream",
+          "aliases": [
+            "stream",
+            "water",
+            "creek"
+          ],
+          "responses": {
+            "examine": "The water is fast and cold at the bridge.\nUpstream it spreads out, shallow over flat stones."
+          },
+          "fixed": true
+        },
+        {
+          "id": "stones",
+          "name": "Flat Stones",
+          "aliases": [
+            "stones",
+            "rocks"
+          ],
+          "responses": {
+            "examine": "Flat gray stones, smooth with frost.\nThey look slippery to stand on."
+          },
+          "fixed": true
+        }
+      ]
+    },
+    {
+      "id": "rocks",
+      "name": "Rocky Stairs",
+      "aliases": [
+        "rocks",
+        "rocky stairs",
+        "stairs"
+      ],
+      "links": {
+        "northwest": "station"
+      },
+      "responses": {
+        "arrival": "One step of the stone stairs has slid away.\nAlex, the district path worker, is trying to hold a new stone and the lever at once.\nA loose stone lies nearby.",
+        "use rope": "You loop the rope around the new stone and haul as Alex guides it with the lever.\nIt drops into place.",
+        "use binoculars": "You study the slope below the gap.\nThe gravel looks loose and ready to slide.",
+        "use firstaid": "You wrap a bandage around Alex's split knuckle.\nHe looks at it as if he had not noticed.",
+        "use water": "You hold out your bottle, and Alex drinks without a word.\nHe hands it back with a nod."
+      },
+      "observations": {
+        "assist": {
+          "alex": [
+            {
+              "dimension": "RESPONSIBILITY",
+              "value": 4
+            },
+            {
+              "dimension": "SOCIABILITY",
+              "value": 3
+            },
+            {
+              "dimension": "EMPATHY",
+              "value": 3
+            }
+          ]
+        },
+        "use": {
+          "rope": [
+            {
+              "dimension": "RESPONSIBILITY",
+              "value": 3
             },
             {
               "dimension": "ASSERTIVENESS",
               "value": 3
             },
             {
+              "dimension": "SOCIABILITY",
+              "value": 2
+            }
+          ],
+          "stone": [
+            {
+              "dimension": "ASSERTIVENESS",
+              "value": 4
+            },
+            {
               "dimension": "INDEPENDENCE",
               "value": 3
             }
-          ]
-        },
-        "assist": {
-          "guest": [
+          ],
+          "binoculars": [
+            {
+              "dimension": "CURIOSITY",
+              "value": 3
+            },
+            {
+              "dimension": "OPENNESS",
+              "value": 2
+            },
+            {
+              "dimension": "CAUTION",
+              "value": 2
+            }
+          ],
+          "firstaid": [
             {
               "dimension": "EMPATHY",
               "value": 4
             },
             {
+              "dimension": "SOCIABILITY",
+              "value": 2
+            },
+            {
               "dimension": "RESPONSIBILITY",
-              "value": 4
+              "value": 2
+            }
+          ],
+          "water": [
+            {
+              "dimension": "EMPATHY",
+              "value": 3
+            },
+            {
+              "dimension": "SOCIABILITY",
+              "value": 3
             }
           ]
         },
         "examine": {
-          "andy-letter": [
+          "hammer": [
             {
               "dimension": "CURIOSITY",
-              "value": 4
+              "value": 3
             },
             {
               "dimension": "OPENNESS",
@@ -311,78 +602,73 @@
             },
             {
               "dimension": "EMPATHY",
-              "value": 3
+              "value": 2
             }
-          ]
-        },
-        "drop": {
-          "jacket": [
+          ],
+          "gap": [
             {
-              "dimension": "EMPATHY",
+              "dimension": "CURIOSITY",
               "value": 4
             },
             {
-              "dimension": "INDEPENDENCE",
-              "value": 1
+              "dimension": "CAUTION",
+              "value": 2
             }
           ]
         }
       },
       "characters": [
         {
-          "id": "liam",
-          "name": "Liam",
-          "aliases": [
-            "tour leader",
-            "cooperative leader"
-          ],
-          "responses": {
-            "encounter": "Liam keeps the festival going.\nHe wants the day to continue, and the station as a check-in spot.",
-            "default": "Liam checks his watch and waves at the crowd.",
-            "andy": "Proud, Liam says. Andy refuses even a talk with the students."
-          }
-        },
-        {
           "id": "alex",
           "name": "Alex",
           "aliases": [
-            "bookseller",
-            "stall owner",
-            "gear owner"
+            "district worker",
+            "path worker",
+            "worker"
           ],
           "responses": {
-            "encounter": "Alex checks a worn rope.\nLast season's torn rope still weighs on him.",
-            "default": "Alex tugs the rope and says nothing.",
-            "andy": "Cold, Alex says. Only numbers, never a word to anyone."
-          }
-        },
-        {
-          "id": "guest",
-          "name": "Young Guest",
-          "aliases": [
-            "guest",
-            "young guest",
-            "hiker"
-          ],
-          "responses": {
-            "encounter": "The guest waves your concern away. The ankle says otherwise.\nThey keep looking north.",
-            "default": "The guest only looks north.",
-            "help": "You take the guest to the clinic. The ankle is taped.\nAlex says the stream path is faster, but the rope must hold."
+            "encounter": "Alex grunts and wedges the lever under the stone.",
+            "default": "Alex wipes his forehead and keeps working.",
+            "help": "You grip the stone while Alex works the lever.\nIt settles into place with a soft thud, and he nods."
           }
         }
       ],
       "items": [
         {
-          "id": "andy-letter",
-          "name": "Andy's Letter",
+          "id": "stone",
+          "name": "Loose Stone",
           "aliases": [
-            "letter",
-            "andy letter",
-            "note"
+            "stone",
+            "rock"
           ],
           "responses": {
-            "examine": "Andy's letter: do not name me, but any student may come up.\nBelow it: no one to blame, the rope was worn before.\nThe crowd stays. The guest leaves alone."
+            "examine": "A loose stone, about the size of a loaf of bread.",
+            "use": "You push the loose stone into the gap and step on it.\nIt rolls, you slide down three steps, and you scrape your hand."
           }
+        },
+        {
+          "id": "gap",
+          "name": "Gap",
+          "aliases": [
+            "gap",
+            "step",
+            "hole"
+          ],
+          "responses": {
+            "examine": "The ground under the missing step is loose gravel.\nA stone laid there would roll."
+          },
+          "fixed": true
+        },
+        {
+          "id": "hammer",
+          "name": "Hammer",
+          "aliases": [
+            "hammer"
+          ],
+          "responses": {
+            "examine": "Notches are cut into the handle, each with a year and a word.\nThe words are: fell, cracked, slipped, held."
+          },
+          "fixed": true
         }
       ]
     },
@@ -391,14 +677,32 @@
       "name": "Weather Station",
       "aliases": [
         "station",
-        "weather station",
-        "hut"
+        "weather station"
       ],
       "is_exit": true,
       "responses": {
-        "arrival": "A squat hut among instruments. The mast bends in the wind.\nThe logger's screen is dark. A guy-line has snapped.\nAndy bends over a gauge, ready to read it by hand.\nA guest book lies open on the table."
+        "arrival": "Frost whitens every instrument.\nAndy brushes it off a gauge with a sleeve and leans close to read.\nA logbook lies open on the table, waiting for the number.",
+        "use rope": "You tie the lamp to the post so it hangs over the gauge.\nAndy's hands are free for the first time this morning.",
+        "use firstaid": "You wrap a bandage around Andy's cracked fingers.\nAndy laughs and says it happens every winter.",
+        "use binoculars": "Far below, the village is a gray smudge.\nAt its edge, a tiny white square: the board."
       },
       "observations": {
+        "examine": {
+          "gauge": [
+            {
+              "dimension": "CURIOSITY",
+              "value": 3
+            },
+            {
+              "dimension": "RESPONSIBILITY",
+              "value": 3
+            },
+            {
+              "dimension": "INDEPENDENCE",
+              "value": 2
+            }
+          ]
+        },
         "assist": {
           "andy": [
             {
@@ -406,60 +710,56 @@
               "value": 4
             },
             {
-              "dimension": "OPENNESS",
-              "value": 3
-            },
-            {
               "dimension": "SOCIABILITY",
               "value": 3
-            }
-          ]
-        },
-        "examine": {
-          "guest-book": [
-            {
-              "dimension": "CURIOSITY",
-              "value": 4
-            },
-            {
-              "dimension": "OPENNESS",
-              "value": 4
             },
             {
               "dimension": "EMPATHY",
-              "value": 3
-            }
-          ]
-        },
-        "talk": {
-          "andy": [
-            {
-              "dimension": "SOCIABILITY",
-              "value": 4
-            },
-            {
-              "dimension": "EMPATHY",
-              "value": 3
-            },
-            {
-              "dimension": "CAUTION",
-              "value": 3
-            },
-            {
-              "dimension": "ASSERTIVENESS",
               "value": 2
             }
           ]
         },
-        "drop": {
-          "jacket": [
+        "use": {
+          "rope": [
+            {
+              "dimension": "INDEPENDENCE",
+              "value": 3
+            },
+            {
+              "dimension": "ASSERTIVENESS",
+              "value": 3
+            },
+            {
+              "dimension": "RESPONSIBILITY",
+              "value": 2
+            }
+          ],
+          "firstaid": [
             {
               "dimension": "EMPATHY",
               "value": 4
             },
             {
-              "dimension": "INDEPENDENCE",
-              "value": 1
+              "dimension": "SOCIABILITY",
+              "value": 3
+            },
+            {
+              "dimension": "OPENNESS",
+              "value": 2
+            }
+          ],
+          "binoculars": [
+            {
+              "dimension": "OPENNESS",
+              "value": 4
+            },
+            {
+              "dimension": "SOCIABILITY",
+              "value": 3
+            },
+            {
+              "dimension": "CURIOSITY",
+              "value": 2
             }
           ]
         }
@@ -473,24 +773,49 @@
             "observer"
           ],
           "responses": {
-            "encounter": "You ask why Andy stays.\nSomeone has to read the sky, Andy says. That is all.",
-            "default": "Andy keeps working.",
-            "help": "You hold the lamp. Andy reads the gauge aloud, low and even.\nYou write the numbers down."
+            "encounter": "Andy hums a tune and does not look up.\nThere is no hurry in it.",
+            "default": "Andy smiles and goes back to the gauge.",
+            "help": "You hold the lamp steady while Andy reads the number aloud.\nYou write it down together."
           }
         }
       ],
       "items": [
         {
-          "id": "guest-book",
-          "name": "Guest Book",
+          "id": "gauge",
+          "name": "Gauge",
           "aliases": [
-            "book",
-            "guestbook",
-            "names"
+            "gauge",
+            "instrument",
+            "instruments"
           ],
           "responses": {
-            "examine": "Name after name: thank you for the tea, the wind, the quiet.\nSome came to get away from something. None say they left with it.\nAndy keeps working."
-          }
+            "examine": "You brush the frost aside and read the number.\nIt is small, plain, and exactly right."
+          },
+          "fixed": true
+        },
+        {
+          "id": "radio",
+          "name": "Radio",
+          "aliases": [
+            "radio"
+          ],
+          "responses": {
+            "examine": "The radio sends the morning number down to the village.\nDaniel copies it onto his board every day."
+          },
+          "fixed": true
+        },
+        {
+          "id": "logbook",
+          "name": "Logbook",
+          "aliases": [
+            "logbook",
+            "book",
+            "log"
+          ],
+          "responses": {
+            "examine": "Pages of numbers in one careful hand, year after year.\nNo day is left blank."
+          },
+          "fixed": true
         }
       ]
     }

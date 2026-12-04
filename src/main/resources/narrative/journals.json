@@ -1,42 +1,86 @@
 [
   {
-    "action": "talk",
-    "target": "daniel",
-    "content": "The weather station is high above the village."
-  },
-  {
+    "location": "pickup",
     "action": "examine",
     "target": "board",
-    "content": "Andy posts a weather report every morning."
+    "content": "The station reports every morning, from the top of the mountain."
   },
   {
-    "action": "assist",
-    "target": "daniel",
-    "content": "The path to the ridge starts past the café."
+    "location": "station",
+    "action": "use",
+    "target": "binoculars",
+    "content": "From the station you can just see the board at the pickup."
   },
   {
-    "action": "assist",
-    "target": "emma",
-    "content": "Past the stone steps, the path forks toward the ridge."
-  },
-  {
-    "action": "talk",
-    "target": "emma",
-    "content": "Emma pointed up past the steps. The ridge is that way."
-  },
-  {
+    "location": "station",
     "action": "examine",
-    "target": "order-book",
-    "content": "The order book says: leave it there, someone will carry it up."
+    "target": "radio",
+    "content": "Every morning's number goes down to the village by radio."
   },
   {
+    "location": "station",
+    "action": "examine",
+    "target": "logbook",
+    "content": "No day in the logbook is blank."
+  },
+  {
+    "location": "crossroads",
+    "action": "examine",
+    "target": "tracks",
+    "content": "Boot prints climb the stairs. None go into the forest."
+  },
+  {
+    "location": "crossroads",
+    "action": "examine",
+    "target": "signpost",
+    "content": "The forest takes four hours. The stairs take two, but they are steep."
+  },
+  {
+    "location": "crossroads",
+    "action": "examine",
+    "target": "bundle",
+    "content": "A tag says there has been frost on the upper stairs since Tuesday."
+  },
+  {
+    "location": "crossroads",
+    "action": "use",
+    "target": "binoculars",
+    "content": "Someone is working on the stairs, far above. The forest bridge looks narrow and dark."
+  },
+  {
+    "location": "crossroads",
+    "action": "use",
+    "target": "rope",
+    "content": "Emma says Alex mends the stairs most mornings."
+  },
+  {
+    "location": "crossroads",
     "action": "assist",
-    "target": "guest",
-    "content": "The stream path is faster, but the rope must hold."
+    "target": "emma",
+    "content": "Emma says the forest bridge shook last week. No one has fixed it."
   },
   {
-    "action": "drop",
-    "target": "jacket",
-    "content": "The guest pointed to the saddle path. The station is above."
+    "location": "forest",
+    "action": "examine",
+    "target": "logs",
+    "content": "Someone has tried to mend this bridge three times."
+  },
+  {
+    "location": "forest",
+    "action": "examine",
+    "target": "stream",
+    "content": "Upstream the stream is shallow, over flat stones."
+  },
+  {
+    "location": "rocks",
+    "action": "examine",
+    "target": "hammer",
+    "content": "Alex cuts a notch in his hammer for every repair, even the ones that failed."
+  },
+  {
+    "location": "rocks",
+    "action": "examine",
+    "target": "gap",
+    "content": "The ground under the missing step is still loose."
   }
 ]
