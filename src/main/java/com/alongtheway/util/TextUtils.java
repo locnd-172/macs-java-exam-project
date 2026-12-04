@@ -32,9 +32,9 @@ public final class TextUtils {
             return GameConstants.Text.EMPTY;
         }
         return value.toLowerCase(Locale.ROOT)
-            .replaceAll(GameConstants.Text.NORMALIZE_FILTER_REGEX, GameConstants.Text.SPACE)
-            .trim()
-            .replaceAll(GameConstants.Text.WHITESPACE_REGEX, GameConstants.Text.SPACE);
+                    .replaceAll(GameConstants.Text.NORMALIZE_FILTER_REGEX, GameConstants.Text.SPACE)
+                    .trim()
+                    .replaceAll(GameConstants.Text.WHITESPACE_REGEX, GameConstants.Text.SPACE);
     }
 
     /**
@@ -54,9 +54,9 @@ public final class TextUtils {
         }
 
         return candidates.stream()
-            .anyMatch(candidate
-                -> matchNormalized(normalizedQuery, candidate)
-            );
+                         .anyMatch(candidate
+                                       -> matchNormalized(normalizedQuery, candidate)
+                         );
     }
 
     /**

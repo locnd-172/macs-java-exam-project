@@ -95,9 +95,9 @@ public class World {
      */
     public Location findLocation(String query) {
         return locations.values()
-            .stream()
-            .filter(location -> location.match(query))
-            .findFirst()
-            .orElse(null);
+                        .stream()
+                        .filter(location -> location.match(query))
+                        .findFirst()
+                        .orElse(null);
     }
 }

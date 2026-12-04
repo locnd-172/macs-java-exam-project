@@ -59,9 +59,9 @@ public class WorldRepository {
      */
     private Location findStartingLocation(World world) {
         return world.getLocations().values().stream()
-            .filter(loc -> loc.isStart())
-            .findFirst()
-            .orElse(null);
+                    .filter(loc -> loc.isStart())
+                    .findFirst()
+                    .orElse(null);
     }
 
     /**

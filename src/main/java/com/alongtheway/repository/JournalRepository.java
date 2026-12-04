@@ -39,10 +39,10 @@ public class JournalRepository {
         Map<String, Map<String, JournalEntry>> entries = new LinkedHashMap<>();
         for (JsonNode node : root) {
             entries.computeIfAbsent(
-                    text(node, ACTION),
-                    k -> new LinkedHashMap<>()
-                )
-                .put(text(node, TARGET), new JournalEntry(text(node, CONTENT)));
+                       text(node, ACTION),
+                       k -> new LinkedHashMap<>()
+                   )
+                   .put(text(node, TARGET), new JournalEntry(text(node, CONTENT)));
         }
         return entries;
     }

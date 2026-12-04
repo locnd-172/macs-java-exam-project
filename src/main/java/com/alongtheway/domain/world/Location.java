@@ -121,9 +121,9 @@ public class Location {
      */
     public Character findCharacter(String query) {
         return characters.stream()
-            .filter(character -> character.match(query))
-            .findFirst()
-            .orElse(null);
+                         .filter(character -> character.match(query))
+                         .findFirst()
+                         .orElse(null);
     }
 
     /**
@@ -159,9 +159,9 @@ public class Location {
      */
     public Item findItem(String name) {
         return items.stream()
-            .filter(item -> item.match(name))
-            .findFirst()
-            .orElse(null);
+                    .filter(item -> item.match(name))
+                    .findFirst()
+                    .orElse(null);
     }
 
     /**

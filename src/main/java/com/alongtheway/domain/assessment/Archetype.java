@@ -76,7 +76,7 @@ public class Archetype {
         }
 
         return sumDimensionWeights == 0
-            ? midScore
-            : sumDimensionScores / sumDimensionWeights;
+               ? midScore
+               : sumDimensionScores / sumDimensionWeights;
     }
 }

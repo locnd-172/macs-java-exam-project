@@ -17,12 +17,12 @@ class JsonUtilsTest {
     @BeforeEach
     void setUp() throws IOException {
         node = new ObjectMapper().readTree("""
-            {
-              "name": "Emma",
-              "aliases": ["owner", "cafe owner"],
-              "responses": { "b": "2", "a": "1" }
-            }
-            """);
+                                               {
+                                                 "name": "Emma",
+                                                 "aliases": ["owner", "cafe owner"],
+                                                 "responses": { "b": "2", "a": "1" }
+                                               }
+                                               """);
     }
 
     @Test

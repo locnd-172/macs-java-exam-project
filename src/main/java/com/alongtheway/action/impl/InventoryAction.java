@@ -29,9 +29,9 @@ public class InventoryAction implements Action {
         }
 
         String names = inventory.getItems()
-            .stream()
-            .map(Item::getName)
-            .collect(Collectors.joining(GameConstants.Text.LIST_SEPARATOR));
+                                .stream()
+                                .map(Item::getName)
+                                .collect(Collectors.joining(GameConstants.Text.LIST_SEPARATOR));
 
         session.respond(String.format(GameConstants.Messages.INVENTORY_LIST, names));
     }

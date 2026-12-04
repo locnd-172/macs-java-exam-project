@@ -66,9 +66,9 @@ public class Inventory {
      */
     public Item removeItem(String itemId) {
         Item found = items.stream()
-            .filter(item -> item.getItemId().equals(itemId))
-            .findFirst()
-            .orElse(null);
+                          .filter(item -> item.getItemId().equals(itemId))
+                          .findFirst()
+                          .orElse(null);
 
         if (found != null) {
             items.remove(found);
@@ -99,9 +99,9 @@ public class Inventory {
      */
     public Item findItem(String query) {
         return items.stream()
-            .filter(item -> item.match(query))
-            .findFirst()
-            .orElse(null);
+                    .filter(item -> item.match(query))
+                    .findFirst()
+                    .orElse(null);
     }
 
     /**
@@ -112,7 +112,7 @@ public class Inventory {
      */
     public boolean contains(String itemId) {
         return items.stream()
-            .anyMatch(item -> item.getItemId().equals(itemId));
+                    .anyMatch(item -> item.getItemId().equals(itemId));
     }
 
     /**

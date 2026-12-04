@@ -61,7 +61,7 @@ public class AssessmentEngine {
      */
     public boolean hasRecord(String locationId) {
         return this.records.stream()
-            .anyMatch(rec -> rec.getLocationId().equals(locationId));
+                           .anyMatch(rec -> rec.getLocationId().equals(locationId));
     }
 
     /**
@@ -107,7 +107,7 @@ public class AssessmentEngine {
             for (Dimension definition : record.getDimensions()) {
                 AssessmentDimension dimension = definition.getDimension();
                 values.computeIfAbsent(dimension, k -> new ArrayList<>())
-                    .add(definition.getValue());
+                      .add(definition.getValue());
             }
         }
 
@@ -130,9 +130,9 @@ public class AssessmentEngine {
      */
     private double calculateDimensionScore(List<Integer> values) {
         double mean = values.stream()
-            .mapToInt(Integer::intValue)
-            .average()
-            .orElseThrow();
+                            .mapToInt(Integer::intValue)
+                            .average()
+                            .orElseThrow();
 
         int min = GameConstants.Assessment.MIN_VALUE;
         int max = GameConstants.Assessment.MAX_VALUE;

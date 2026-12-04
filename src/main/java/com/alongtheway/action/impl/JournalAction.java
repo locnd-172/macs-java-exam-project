@@ -29,8 +29,8 @@ public class JournalAction implements Action {
     @Override
     public void execute(GameSession session) {
         String journalContent = session.getPlayer()
-            .getJournal()
-            .toDisplayString();
+                                       .getJournal()
+                                       .toDisplayString();
 
         session.respond(journalContent);
     }

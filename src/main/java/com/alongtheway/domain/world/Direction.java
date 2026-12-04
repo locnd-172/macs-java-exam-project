@@ -75,8 +75,8 @@ public enum Direction {
      */
     public static Direction fromText(String text) {
         String cleaned = TextUtils.normalize(text)
-            .replaceAll(GameConstants.Commands.DIRECTION_FILLER_REGEX, GameConstants.Text.EMPTY)
-            .trim();
+                                  .replaceAll(GameConstants.Commands.DIRECTION_FILLER_REGEX, GameConstants.Text.EMPTY)
+                                  .trim();
 
         for (Direction direction : values()) {
             if (direction.names.contains(cleaned)) {
