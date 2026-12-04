@@ -25,6 +25,7 @@ public class WorldRepository {
     private static final String ALIASES = "aliases";
     private static final String IS_START = "is_start";
     private static final String IS_EXIT = "is_exit";
+    private static final String FIXED = "fixed";
 
     /**
      * Reads the world file.
@@ -135,10 +136,12 @@ public class WorldRepository {
      * @return the item
      */
     private Item readItem(JsonNode node) {
-        return new Item(
+        Item item = new Item(
             text(node, ID),
             text(node, NAME),
             texts(node.path(ALIASES))
         );
+        item.setFixed(bool(node, FIXED));
+        return item;
     }
 }

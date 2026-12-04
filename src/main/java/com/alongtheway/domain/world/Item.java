@@ -15,6 +15,7 @@ public class Item {
     private String name;
     private String description;
     private List<String> aliases = new ArrayList<>();
+    private boolean fixed;
 
     /**
      * Creates an item with UUID as item's ID.
@@ -92,6 +93,24 @@ public class Item {
      */
     public void setDescription(String description) {
         this.description = description;
+    }
+
+    /**
+     * Checks whether the item stays where it is, so the player cannot pick it up.
+     *
+     * @return true if the item is fixed
+     */
+    public boolean isFixed() {
+        return fixed;
+    }
+
+    /**
+     * Sets whether the item stays where it is.
+     *
+     * @param fixed true if the player cannot pick the item up
+     */
+    public void setFixed(boolean fixed) {
+        this.fixed = fixed;
     }
 
     /**

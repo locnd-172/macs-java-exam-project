@@ -63,6 +63,7 @@ public abstract class MessageConstants {
     public static final String TAKE_ITEM_NOT_FOUND = "There is no such item here.";
     public static final String TAKE_SUCCESS = "You picked up the %s.";
     public static final String TAKE_BAG_FULL = "Your bag is full. Drop something first.";
+    public static final String TAKE_FIXED = "You cannot take that.";
 
     public static final String DROP_TARGET_REQUIRED = "What would you like to drop?";
     public static final String DROP_ITEM_NOT_FOUND = "You are not carrying anything by that name.";
