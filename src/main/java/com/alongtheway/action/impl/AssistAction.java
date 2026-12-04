@@ -8,40 +8,50 @@ import com.alongtheway.domain.world.Character;
 import com.alongtheway.domain.world.Location;
 import com.alongtheway.parser.Command;
 
+/**
+ * Handles the assist command.
+ */
 public class AssistAction implements Action {
-    private static final String HELP_TOPIC = "help";
-    private static final String OBSERVED_ACTION = "assist";
+	private static final String HELP_TOPIC = "help";
+	private static final String OBSERVED_ACTION = "assist";
 
-    private final Command command;
-    private final NarrativeContent content;
+	private final Command command;
+	private final NarrativeContent content;
 
-    /**
-     * Creates an assist action for a command.
-     *
-     * @param command the command containing the character
-     * @param content the story texts to show
-     */
-    public AssistAction(Command command, NarrativeContent content) {
-        this.command = command;
-        this.content = content;
-    }
+	/**
+	 * Creates an assist action for a command.
+	 *
+	 * @param command the command containing the character
+	 * @param content the story texts to show
+	 */
+	public AssistAction(Command command, NarrativeContent content) {
+		this.command = command;
+		this.content = content;
+	}
 
-    @Override
-    public void execute(GameSession session) {
-        String target = command.getTarget();
-        if (target == null || target.isBlank()) {
-            session.respond(GameConstants.Messages.ASSIST_TARGET_REQUIRED);
-            return;
-        }
+	/**
+	 * Executes the assist command.
+	 * Checks if the target character is at the player's current location.
+	 * If found, it displays the response and records the action.
+	 *
+	 * @param session the current game session
+	 */
+	@Override
+	public void execute(GameSession session) {
+		String target = command.getTarget();
+		if (target == null || target.isBlank()) {
+			session.respond(GameConstants.Messages.ASSIST_TARGET_REQUIRED);
+			return;
+		}
 
-        Location location = session.getPlayer().getLocation();
-        Character character = location.findCharacter(target);
-        if (character == null) {
-            session.respond(GameConstants.Messages.ASSIST_CHARACTER_NOT_FOUND);
-            return;
-        }
+		Location location = session.getPlayer().getLocation();
+		Character character = location.findCharacter(target);
+		if (character == null) {
+			session.respond(GameConstants.Messages.ASSIST_CHARACTER_NOT_FOUND);
+			return;
+		}
 
-        session.respond(content.message(location, character, null, HELP_TOPIC));
-        session.observe(OBSERVED_ACTION, character.getCharacterId(), content);
-    }
+		session.respond(content.message(location, character, null, HELP_TOPIC));
+		session.observe(OBSERVED_ACTION, character.getCharacterId(), content);
+	}
 }

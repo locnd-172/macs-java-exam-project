@@ -9,41 +9,51 @@ import com.alongtheway.domain.world.Item;
 import com.alongtheway.domain.world.Location;
 import com.alongtheway.parser.Command;
 
+/**
+ * Handles using an item from the player's inventory.
+ */
 public class UseAction implements Action {
-    private static final String USE_TOPIC = "use";
-    private static final String OBSERVED_ACTION = "use";
+	private static final String USE_TOPIC = "use";
+	private static final String OBSERVED_ACTION = "use";
 
-    private final Command command;
-    private final NarrativeContent content;
+	private final Command command;
+	private final NarrativeContent content;
 
-    /**
-     * Creates a use action for a command.
-     *
-     * @param command the command containing item
-     * @param content the story texts to show
-     */
-    public UseAction(Command command, NarrativeContent content) {
-        this.command = command;
-        this.content = content;
-    }
+	/**
+	 * Creates a use action for a command.
+	 *
+	 * @param command the command containing item
+	 * @param content the story texts to show
+	 */
+	public UseAction(Command command, NarrativeContent content) {
+		this.command = command;
+		this.content = content;
+	}
 
-    @Override
-    public void execute(GameSession session) {
-        String target = command.getTarget();
-        if (target == null || target.isBlank()) {
-            session.respond(GameConstants.Messages.USE_TARGET_REQUIRED);
-            return;
-        }
+	/**
+	 * Executes the use command.
+	 * Checks whether the item is in the player's inventory, displays
+	 * the corresponding response, and records the action.
+	 *
+	 * @param session the current game session
+	 */
+	@Override
+	public void execute(GameSession session) {
+		String target = command.getTarget();
+		if (target == null || target.isBlank()) {
+			session.respond(GameConstants.Messages.USE_TARGET_REQUIRED);
+			return;
+		}
 
-        Inventory inventory = session.getPlayer().getInventory();
-        Item item = inventory.findItem(target);
-        if (item == null) {
-            session.respond(GameConstants.Messages.USE_ITEM_NOT_FOUND);
-            return;
-        }
+		Inventory inventory = session.getPlayer().getInventory();
+		Item item = inventory.findItem(target);
+		if (item == null) {
+			session.respond(GameConstants.Messages.USE_ITEM_NOT_FOUND);
+			return;
+		}
 
-        Location location = session.getPlayer().getLocation();
-        session.respond(content.message(location, null, item, USE_TOPIC));
-        session.observe(OBSERVED_ACTION, item.getItemId(), content);
-    }
+		Location location = session.getPlayer().getLocation();
+		session.respond(content.message(location, null, item, USE_TOPIC));
+		session.observe(OBSERVED_ACTION, item.getItemId(), content);
+	}
 }

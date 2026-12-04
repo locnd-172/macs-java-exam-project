@@ -6,67 +6,87 @@ import java.util.regex.Pattern;
 
 import com.alongtheway.config.GameConstants;
 
+/**
+ * Provides helper methods for normalizing and matching text.
+ */
 public final class TextUtils {
 
-    private TextUtils() {
-    }
+	/**
+	 * Prevents creating instances of this utility class.
+	 */
+	private TextUtils() {
+	}
 
-    /**
-     * Normalizes text for comparison:
-     * 1. lowercases
-     * 2. replaces characters other than letters, digits, and spaces with a space
-     * 3. trims leading and trailing whitespace
-     * 4. collapses repeated whitespace into a single space
-     *
-     * @param value the text to normalize
-     * @return the normalized text, or an empty string when the value is null
-     */
-    public static String normalize(String value) {
-        if (value == null) {
-            return GameConstants.Text.EMPTY;
-        }
-        return value.toLowerCase(Locale.ROOT)
-                    .replaceAll(GameConstants.Text.NORMALIZE_FILTER_REGEX, GameConstants.Text.SPACE)
-                    .trim()
-                    .replaceAll(GameConstants.Text.WHITESPACE_REGEX, GameConstants.Text.SPACE);
-    }
+	/**
+	 * Normalizes text for comparison:
+	 * 1. lowercases
+	 * 2. replaces characters other than letters, digits, and spaces with a space
+	 * 3. trims leading and trailing whitespace
+	 * 4. collapses repeated whitespace into a single space
+	 *
+	 * @param value the text to normalize
+	 * @return the normalized text, or an empty string when the value is null
+	 */
+	public static String normalize(String value) {
+		if (value == null) {
+			return GameConstants.Text.EMPTY;
+		}
+		return value.toLowerCase(Locale.ROOT)
+		            .replaceAll(GameConstants.Text.NORMALIZE_FILTER_REGEX, GameConstants.Text.SPACE)
+		            .trim()
+		            .replaceAll(GameConstants.Text.WHITESPACE_REGEX, GameConstants.Text.SPACE);
+	}
 
-    /**
-     * Matches a query against any candidate.
-     * Both sides are normalized and compared as whole words in either direction.
-     * A null candidate list does not match.
-     *
-     * @param query      the input text
-     * @param candidates the candidate to check
-     * @return true when the query matches any candidate
-     */
-    public static boolean match(String query, List<String> candidates) {
-        String normalizedQuery = normalize(query);
+	/**
+	 * Matches a query against any candidate.
+	 * Both sides are normalized and compared as whole words in either direction.
+	 * A null candidate list does not match.
+	 *
+	 * @param query      the input text
+	 * @param candidates the candidate to check
+	 * @return true when the query matches any candidate
+	 */
+	public static boolean match(String query, List<String> candidates) {
+		String normalizedQuery = normalize(query);
 
-        if (normalizedQuery.isBlank() || candidates == null) {
-            return false;
-        }
+		if (normalizedQuery.isBlank() || candidates == null) {
+			return false;
+		}
 
-        return candidates.stream()
-                         .anyMatch(candidate
-                                       -> matchNormalized(normalizedQuery, candidate)
-                         );
-    }
+		return candidates.stream()
+		                 .anyMatch(candidate
+			                 -> matchNormalized(normalizedQuery, candidate)
+		                 );
+	}
 
-    private static boolean matchNormalized(String normalizedQuery, String candidate) {
-        String normalizedCandidate = normalize(candidate);
+	/**
+	 * Checks whether two normalized strings contain each other as whole words.
+	 *
+	 * @param normalizedQuery the normalized input text
+	 * @param candidate the candidate text to compare
+	 * @return true if either string contains the other as whole words
+	 */
+	private static boolean matchNormalized(String normalizedQuery, String candidate) {
+		String normalizedCandidate = normalize(candidate);
 
-        if (normalizedCandidate.isBlank()) {
-            return false;
-        }
+		if (normalizedCandidate.isBlank()) {
+			return false;
+		}
 
-        return containsWholeWords(normalizedQuery, normalizedCandidate)
-            || containsWholeWords(normalizedCandidate, normalizedQuery);
-    }
+		return containsWholeWords(normalizedQuery, normalizedCandidate)
+			|| containsWholeWords(normalizedCandidate, normalizedQuery);
+	}
 
-    private static boolean containsWholeWords(String text, String words) {
-        String boundary = GameConstants.Text.WORD_BOUNDARY_REGEX;
-        String pattern = boundary + Pattern.quote(words) + boundary;
-        return Pattern.compile(pattern).matcher(text).find();
-    }
+	/**
+	 * Checks whether the given words appear in the text as whole words.
+	 *
+	 * @param text the text to search
+	 * @param words the words to find
+	 * @return true if the words are found as a whole-word match
+	 */
+	private static boolean containsWholeWords(String text, String words) {
+		String boundary = GameConstants.Text.WORD_BOUNDARY_REGEX;
+		String pattern = boundary + Pattern.quote(words) + boundary;
+		return Pattern.compile(pattern).matcher(text).find();
+	}
 }

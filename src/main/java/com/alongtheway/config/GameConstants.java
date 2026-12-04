@@ -7,61 +7,99 @@ import com.alongtheway.config.constants.ReportConstants;
 import com.alongtheway.config.constants.ResourceConstants;
 import com.alongtheway.config.constants.TextConstants;
 
+/**
+ * Groups the constants used throughout the game.
+ */
 public final class GameConstants {
 
-    private GameConstants() {
-    }
+	/**
+	 * Prevents creating instances of this class.
+	 */
+	private GameConstants() {
+	}
 
-    public static final class Defaults {
-        private Defaults() {
-        }
+	/**
+	 * Contains the default game settings.
+	 */
+	public static final class Defaults {
 
-        public static final String GAME_TITLE = "Somewhere Along the Way";
-        public static final String SAVE_DIRECTORY = "saves";
-        public static final String PLAYER_NAME = "Traveler";
-        public static final int INVENTORY_CAPACITY = 2;
-    }
+		private Defaults() {
+		}
 
-    public static final class Text extends TextConstants {
-        private Text() {
-        }
-    }
+		/** Title displayed for the game. */
+		public static final String GAME_TITLE = "Somewhere Along the Way";
 
-    public static final class Assessment extends AssessmentConstants {
-        private Assessment() {
-        }
-    }
+		/** Directory used to store saved games. */
+		public static final String SAVE_DIRECTORY = "saves";
 
-    public static final class Report extends ReportConstants {
-        private Report() {
-        }
-    }
+		/** Default name given to the player. */
+		public static final String PLAYER_NAME = "Traveler";
 
-    public static final class Commands extends CommandConstants {
-        private Commands() {
-        }
-    }
+		/** Maximum number of items the player can carry. */
+		public static final int INVENTORY_CAPACITY = 2;
+	}
 
-    public static final class Messages extends MessageConstants {
-        private Messages() {
-        }
-    }
+	/**
+	 * Provides access to common text constants.
+	 */
+	public static final class Text extends TextConstants {
+		private Text() {
+		}
+	}
 
-    public static final class Resources extends ResourceConstants {
-        private Resources() {
-        }
-    }
+	/**
+	 * Provides access to assessment constants.
+	 */
+	public static final class Assessment extends AssessmentConstants {
+		private Assessment() {
+		}
+	}
 
-    /**
-     * Contains constants related to the player's journal.
-     */
-    public static final class Journal {
+	/**
+	 * Provides access to report constants.
+	 */
+	public static final class Report extends ReportConstants {
+		private Report() {
+		}
+	}
 
-        private Journal() {
-        }
+	/**
+	 * Provides access to command constants.
+	 */
+	public static final class Commands extends CommandConstants {
+		private Commands() {
+		}
+	}
 
-        public static final String EMPTY_MESSAGE = "Your journal is empty.";
-        public static final String HEADER = "===== YOUR JOURNAL =====\n";
-    }
+	/**
+	 * Provides access to game message constants.
+	 */
+	public static final class Messages extends MessageConstants {
+		private Messages() {
+		}
+	}
+
+	/**
+	 * Provides access to resource file paths.
+	 */
+	public static final class Resources extends ResourceConstants {
+		private Resources() {
+		}
+	}
+
+	/**
+	 * Contains constants related to the player's journal.
+	 */
+	public static final class Journal {
+
+		private Journal() {
+		}
+
+		/** Message displayed when the journal has no entries. */
+		public static final String EMPTY_MESSAGE = "Your journal is empty.";
+
+		/** Header displayed at the start of the journal. */
+		public static final String HEADER = "===== YOUR JOURNAL =====\n";
+	}
 
 }

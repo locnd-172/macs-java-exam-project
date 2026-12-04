@@ -1,4 +1,3 @@
-
 package com.alongtheway.action.impl;
 
 import com.alongtheway.action.Action;
@@ -9,61 +8,72 @@ import com.alongtheway.domain.world.Item;
 import com.alongtheway.domain.world.Location;
 import com.alongtheway.parser.Command;
 
+/**
+ * Handles picking up items from the current location.
+ */
 public class TakeAction implements Action {
-    private static final String OBSERVED_ACTION = "take";
+	private static final String OBSERVED_ACTION = "take";
 
-    private final Command command;
+	private final Command command;
 
-    /**
-     * Creates a take action for a command.
-     *
-     * @param command the command containing the item to pick up
-     */
-    public TakeAction(Command command) {
-        this.command = command;
-    }
+	/**
+	 * Creates a take action for a command.
+	 *
+	 * @param command the command containing the item to pick up
+	 */
+	public TakeAction(Command command) {
+		this.command = command;
+	}
 
-    @Override
-    public void execute(GameSession session) {
+	/**
+	 * Executes the take command.
+	 * Checks if the item is available and the player's inventory has space.
+	 * If both conditions are met, the item is added to the inventory
+	 * and removed from the current location.
+	 *
+	 * @param session the current game session
+	 */
+	@Override
+	public void execute(GameSession session) {
 
-        String target = command.getTarget();
+		String target = command.getTarget();
 
-        if (target == null || target.isBlank()) {
-            session.respond(GameConstants.Messages.TAKE_TARGET_REQUIRED);
-            return;
-        }
+		if (target == null || target.isBlank()) {
+			session.respond(GameConstants.Messages.TAKE_TARGET_REQUIRED);
+			return;
+		}
 
-        Player player = session.getPlayer();
-        Location location = player.getLocation();
+		Player player = session.getPlayer();
+		Location location = player.getLocation();
 
-        // Find the item in the current location.
-        Item item = location.findItem(target);
+		// Find the item in the current location.
+		Item item = location.findItem(target);
 
-        if (item == null) {
-            session.respond(GameConstants.Messages.TAKE_ITEM_NOT_FOUND);
-            return;
-        }
+		if (item == null) {
+			session.respond(GameConstants.Messages.TAKE_ITEM_NOT_FOUND);
+			return;
+		}
 
-        if (player.getInventory().isFull()) {
-            session.respond(GameConstants.Messages.TAKE_BAG_FULL);
-            return;
-        }
+		if (player.getInventory().isFull()) {
+			session.respond(GameConstants.Messages.TAKE_BAG_FULL);
+			return;
+		}
 
-        // Add the item to the player's inventory.
-        if (!player.takeItem(item)) {
-            session.respond(GameConstants.Messages.TAKE_ITEM_NOT_FOUND);
-            return;
-        }
+		// Add the item to the player's inventory.
+		if (!player.takeItem(item)) {
+			session.respond(GameConstants.Messages.TAKE_ITEM_NOT_FOUND);
+			return;
+		}
 
-        // Remove the item from the current location.
-        location.removeItem(item);
+		// Remove the item from the current location.
+		location.removeItem(item);
 
-        String response = String.format(
-            GameConstants.Messages.TAKE_SUCCESS,
-            item.getName()
-        );
+		String response = String.format(
+			GameConstants.Messages.TAKE_SUCCESS,
+			item.getName()
+		);
 
-        session.respond(response);
-        session.observe(OBSERVED_ACTION, item.getItemId(), null);
-    }
+		session.respond(response);
+		session.observe(OBSERVED_ACTION, item.getItemId(), null);
+	}
 }

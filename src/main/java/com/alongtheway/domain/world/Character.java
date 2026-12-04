@@ -20,6 +20,10 @@ public class Character {
      * @param description the character's description
      * @param aliases     alternate names used to identify the character
      */
+	/**
+	 * Represents a character in the game.
+	 * Stores the character's name, description, ID, and aliases.
+	 */
     public Character(String name, String description, List<String> aliases) {
         this(UUID.randomUUID().toString(), name, description, aliases);
     }

@@ -9,117 +9,128 @@ import com.alongtheway.util.TextUtils;
 import java.util.List;
 import java.util.Map;
 
-
+/**
+ * Stores the narrative responses for locations, characters, and items.
+ */
 public class NarrativeContent {
 
-    public static final String AFTER = "after";
-    private static final String ARRIVAL = "arrival";
-    private static final String EXAMINE = "examine";
-    private static final String ENCOUNTER = "encounter";
-    private static final String DEFAULT = "default";
+	/** Key used for responses that happen after an action. */
+	public static final String AFTER = "after";
 
-    private final String intro;
-    private final Map<String, Map<String, String>> locationResponses;
-    private final Map<String, Map<String, String>> characterResponses;
-    private final Map<String, Map<String, String>> itemResponses;
+	/** Key used for a location arrival response. */
+	private static final String ARRIVAL = "arrival";
 
-    /**
-     * Creates a narration without any text.
-     */
-    public NarrativeContent() {
-        this("", Map.of(), Map.of(), Map.of());
-    }
+	/** Key used when examining an item. */
+	private static final String EXAMINE = "examine";
 
-    /**
-     * Creates a narration.
-     *
-     * @param intro              the text shown when a game starts
-     * @param locationResponses  the responses of each location
-     * @param characterResponses the responses of each character
-     * @param itemResponses      the responses of each item
-     */
-    public NarrativeContent(
-        String intro,
-        Map<String, Map<String, String>> locationResponses,
-        Map<String, Map<String, String>> characterResponses,
-        Map<String, Map<String, String>> itemResponses
-    ) {
-        this.intro = intro;
-        this.locationResponses = locationResponses;
-        this.characterResponses = characterResponses;
-        this.itemResponses = itemResponses;
-    }
+	/** Key used when first meeting a character. */
+	private static final String ENCOUNTER = "encounter";
 
-    /**
-     * Returns the text shown when a game starts.
-     *
-     * @return the intro, never null
-     */
-    public String getIntro() {
-        return this.intro;
-    }
+	/** Fallback key for a character response. */
+	private static final String DEFAULT = "default";
 
-    /**
-     * Picks the text for the character, else the item, else the location.
-     *
-     * @param location  the location, or null
-     * @param character the character, or null
-     * @param item      the item, or null
-     * @param topic     what is asked, or done with the item, or the response key of a location, or null
-     * @return the message to show, never null
-     */
-    public String message(Location location, Character character, Item item, String topic) {
-        String text = null;
+	private final String intro;
+	private final Map<String, Map<String, String>> locationResponses;
+	private final Map<String, Map<String, String>> characterResponses;
+	private final Map<String, Map<String, String>> itemResponses;
 
-        if (character != null) {
-            text = characterMessage(character.getCharacterId(), topic);
-        } else if (item != null) {
-            String key = topic == null || topic.isBlank() ? EXAMINE : topic;
-            text = find(this.itemResponses, item.getItemId(), key);
-        } else if (location != null) {
-            String key = topic == null || topic.isBlank() ? ARRIVAL : topic;
-            text = find(this.locationResponses, location.getLocationId(), key);
-        }
+	/**
+	 * Creates a narration without any text.
+	 */
+	public NarrativeContent() {
+		this("", Map.of(), Map.of(), Map.of());
+	}
 
-        return text != null ? text : GameConstants.Messages.GENERIC_NARRATION;
-    }
+	/**
+	 * Creates a narration.
+	 *
+	 * @param intro              the text shown when a game starts
+	 * @param locationResponses  the responses of each location
+	 * @param characterResponses the responses of each character
+	 * @param itemResponses      the responses of each item
+	 */
+	public NarrativeContent(
+		String intro,
+		Map<String, Map<String, String>> locationResponses,
+		Map<String, Map<String, String>> characterResponses,
+		Map<String, Map<String, String>> itemResponses
+	) {
+		this.intro = intro;
+		this.locationResponses = locationResponses;
+		this.characterResponses = characterResponses;
+		this.itemResponses = itemResponses;
+	}
 
-    /**
-     * Picks a character's text by topic: encounter if none, else the matching one, else default.
-     *
-     * @param characterId the character's ID
-     * @param topic       what is asked, or null
-     * @return the text, or null if the character has none
-     */
-    private String characterMessage(String characterId, String topic) {
-        if (topic == null || topic.isBlank()) {
-            return find(characterResponses, characterId, ENCOUNTER);
-        }
+	/**
+	 * Returns the text shown when a game starts.
+	 *
+	 * @return the intro, never null
+	 */
+	public String getIntro() {
+		return this.intro;
+	}
 
-        Map<String, String> responses = characterResponses.getOrDefault(characterId, Map.of());
-        for (Map.Entry<String, String> response : responses.entrySet()) {
-            String subject = response.getKey();
-            boolean isTopic = !subject.equals(ENCOUNTER) && !subject.equals(DEFAULT);
-            if (isTopic && TextUtils.match(topic, List.of(subject))) {
-                return response.getValue();
-            }
-        }
-        return responses.get(DEFAULT);
-    }
+	/**
+	 * Picks the text for the character, else the item, else the location.
+	 *
+	 * @param location  the location, or null
+	 * @param character the character, or null
+	 * @param item      the item, or null
+	 * @param topic     what is asked, or done with the item, or the response key of a location, or null
+	 * @return the message to show, never null
+	 */
+	public String message(Location location, Character character, Item item, String topic) {
+		String text = null;
 
-    /**
-     * Looks up one response of an entry.
-     *
-     * @param responses the responses of a location, character or item
-     * @param id        the ID of the entry
-     * @param key       the response key (subject)
-     * @return the text, or null if there is none
-     */
-    private String find(
-        Map<String, Map<String, String>> responses,
-        String id,
-        String key
-    ) {
-        return responses.getOrDefault(id, Map.of()).get(key);
-    }
+		if (character != null) {
+			text = characterMessage(character.getCharacterId(), topic);
+		} else if (item != null) {
+			String key = topic == null || topic.isBlank() ? EXAMINE : topic;
+			text = find(this.itemResponses, item.getItemId(), key);
+		} else if (location != null) {
+			String key = topic == null || topic.isBlank() ? ARRIVAL : topic;
+			text = find(this.locationResponses, location.getLocationId(), key);
+		}
+
+		return text != null ? text : GameConstants.Messages.GENERIC_NARRATION;
+	}
+
+	/**
+	 * Picks a character's text by topic: encounter if none, else the matching one, else default.
+	 *
+	 * @param characterId the character's ID
+	 * @param topic       what is asked, or null
+	 * @return the text, or null if the character has none
+	 */
+	private String characterMessage(String characterId, String topic) {
+		if (topic == null || topic.isBlank()) {
+			return find(characterResponses, characterId, ENCOUNTER);
+		}
+
+		Map<String, String> responses = characterResponses.getOrDefault(characterId, Map.of());
+		for (Map.Entry<String, String> response : responses.entrySet()) {
+			String subject = response.getKey();
+			boolean isTopic = !subject.equals(ENCOUNTER) && !subject.equals(DEFAULT);
+			if (isTopic && TextUtils.match(topic, List.of(subject))) {
+				return response.getValue();
+			}
+		}
+		return responses.get(DEFAULT);
+	}
+
+	/**
+	 * Looks up one response of an entry.
+	 *
+	 * @param responses the responses of a location, character or item
+	 * @param id        the ID of the entry
+	 * @param key       the response key (subject)
+	 * @return the text, or null if there is none
+	 */
+	private String find(
+		Map<String, Map<String, String>> responses,
+		String id,
+		String key
+	) {
+		return responses.getOrDefault(id, Map.of()).get(key);
+	}
 }
