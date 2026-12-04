@@ -2,17 +2,17 @@
   {
     "action": "talk",
     "target": "daniel",
-    "content": "The clouds clear by three. The station sits above them."
+    "content": "The weather station is high above the village."
   },
   {
     "action": "examine",
-    "target": "whatsapp-group",
-    "content": "Andy posts the readings from the station every dawn."
+    "target": "board",
+    "content": "Andy posts a weather report every morning."
   },
   {
     "action": "assist",
     "target": "daniel",
-    "content": "Past the cafe, the path climbs to the ridge."
+    "content": "The path to the ridge starts past the café."
   },
   {
     "action": "assist",
@@ -36,7 +36,7 @@
   },
   {
     "action": "drop",
-    "target": "rain-jacket",
+    "target": "jacket",
     "content": "The guest pointed to the saddle path. The station is above."
   }
 ]

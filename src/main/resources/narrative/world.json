@@ -3,20 +3,19 @@
   "ending": "Andy stays up here so anyone who needs to get away has somewhere to go.\nThat is the whole tour. People come to leave their lives behind.\nBut up here, away from everything, you still acted like yourself.\nYou can't leave that behind. You can only meet it.\nHere is what the road showed.",
   "locations": [
     {
-      "id": "pickup-point",
+      "id": "pickup",
       "name": "Pickup Point",
       "aliases": [
         "pickup",
-        "last stop",
-        "van"
+        "last stop"
       ],
       "is_start": true,
       "links": {
         "east": "cafe"
       },
       "responses": {
-        "arrival": "The last stop. A gravel lot, one van, engine running.\nDaniel keeps looking at the sky. Your phone says clear.\nA wind meter hangs on the dash. A rain jacket lies on the seat.\nCrates wait to be tied down. The village street runs east.",
-        "after": "Daniel is already checking the van again. Nothing comes of it."
+        "arrival": "Daniel is tying down crates and warns of a storm, but your phone says it is clear.\nA jacket and a parcel for Andy lie on the seat, and a notice board stands beside the van.\nA dirt road leads east.",
+        "after": "Daniel is busy with the crates."
       },
       "observations": {
         "talk": {
@@ -32,7 +31,7 @@
           ]
         },
         "examine": {
-          "whatsapp-group": [
+          "board": [
             {
               "dimension": "CURIOSITY",
               "value": 4
@@ -64,7 +63,7 @@
           ]
         },
         "take": {
-          "rain-jacket": [
+          "jacket": [
             {
               "dimension": "CAUTION",
               "value": 4
@@ -85,38 +84,14 @@
             "van driver"
           ],
           "responses": {
-            "encounter": "Daniel talks about the storm like someone who has seen many.\nAndy posts the readings every dawn, he says. The cloud clears after three.\nYou take the last van, late and cold.",
-            "default": "Daniel shrugs and glances at the sky.",
-            "help": "You strap down the last crates together.\nPast the cafe, Daniel says, the path climbs to the ridge.\nThe van leaves late, with you in it.",
-            "andy": "The kindest person he knows, Daniel says. Andy posts the readings in the group every dawn."
+            "encounter": "Daniel says a big storm will hit today, and it will be cold up high, so take the jacket.\nThe weather station is high above the village, he says.",
+            "default": "Daniel looks at the sky and says nothing.",
+            "help": "You help Daniel tie down the crates.\nHe thanks you and says the path to the ridge starts past the café.",
+            "andy": "Andy lives at the weather station and rarely comes down.\nDaniel asks you to carry the parcel up to Andy."
           }
         }
       ],
       "items": [
-        {
-          "id": "wind-meter",
-          "name": "Wind Meter",
-          "aliases": [
-            "meter",
-            "wind"
-          ],
-          "responses": {
-            "examine": "A hand-held wind meter. The needle trembles.",
-            "use": "The needle sits well past the safe line.\nThe wind is stronger than it feels."
-          }
-        },
-        {
-          "id": "rain-jacket",
-          "name": "Rain Jacket",
-          "aliases": [
-            "jacket",
-            "rain"
-          ],
-          "responses": {
-            "examine": "A spare rain jacket. Still dry.",
-            "use": "You pull the jacket on. It is warm, and a little big."
-          }
-        },
         {
           "id": "phone",
           "name": "Phone",
@@ -126,21 +101,44 @@
             "mobile"
           ],
           "responses": {
-            "examine": "No bars on the road. The app still says sunny.",
-            "use": "You send a message and wait for a reply."
+            "examine": "The app says it will be sunny all day.\nBut there is no signal here, so it may be out of date.",
+            "use": "You try to send a message and wait for a reply."
           }
         },
         {
-          "id": "whatsapp-group",
-          "name": "Group Chat",
+          "id": "jacket",
+          "name": "Rain Jacket",
           "aliases": [
-            "whatsapp",
-            "group",
-            "chat",
-            "readings"
+            "jacket",
+            "rain"
           ],
           "responses": {
-            "examine": "Every dawn, a short message from the station: pressure, wind, cloud.\nThe last one is hours old and exact.\nWhen you look up, the van is gone. You walk."
+            "examine": "A warm rain jacket, still dry.",
+            "use": "You put the jacket on. It is warm."
+          }
+        },
+        {
+          "id": "parcel",
+          "name": "Parcel for Andy",
+          "aliases": [
+            "parcel",
+            "package"
+          ],
+          "responses": {
+            "examine": "A small parcel for Andy at the weather station.\nDaniel asks you to carry it up.",
+            "use": "You shake it gently.\nSomething rattles inside."
+          }
+        },
+        {
+          "id": "board",
+          "name": "Notice Board",
+          "aliases": [
+            "board",
+            "notice",
+            "notice board"
+          ],
+          "responses": {
+            "examine": "A handwritten report from the weather station warns of a big storm this afternoon.\nIt is signed Andy, who posts one every morning."
           }
         }
       ]
@@ -318,7 +316,7 @@
           ]
         },
         "drop": {
-          "rain-jacket": [
+          "jacket": [
             {
               "dimension": "EMPATHY",
               "value": 4
@@ -454,7 +452,7 @@
           ]
         },
         "drop": {
-          "rain-jacket": [
+          "jacket": [
             {
               "dimension": "EMPATHY",
               "value": 4
