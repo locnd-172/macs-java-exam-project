@@ -115,29 +115,12 @@ public class Inventory {
                     .anyMatch(item -> item.getItemId().equals(itemId));
     }
 
-    /**
-     * Returns all items currently in the inventory.
-     *
-     * @return a list containing the inventory items
-     */
     public List<Item> getItems() {
         return new ArrayList<>(items);
     }
-
-    /**
-     * Returns the number of items in the inventory.
-     *
-     * @return number of items
-     */
     public int size() {
         return items.size();
     }
-
-    /**
-     * Checks whether the inventory is empty.
-     *
-     * @return true if the inventory is empty
-     */
     public boolean isEmpty() {
         return items.isEmpty();
     }

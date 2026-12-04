@@ -31,21 +31,9 @@ public class GameService {
      * Represents the different states of the game.
      */
     private enum State {
-        /**
-         * No game is currently active.
-         */
         NO_GAME,
-        /**
-         * Waiting for the player to enter a name.
-         */
         AWAITING_NAME,
-        /**
-         * The player is playing the game.
-         */
         IN_PROGRESS,
-        /**
-         * The game has been completed.
-         */
         FINISHED
     }
 
@@ -87,29 +75,12 @@ public class GameService {
         this.sessionRepository = sessionRepository;
     }
 
-    /**
-     * Checks whether the player is in a game, including while awaiting the name.
-     *
-     * @return true until the player quits
-     */
     public boolean isInGame() {
         return this.state != State.NO_GAME;
     }
-
-    /**
-     * Begins a game, awaiting the player's name.
-     *
-     * @return the question to ask
-     */
     public String newGame() {
         return enterNextState(State.AWAITING_NAME);
     }
-
-    /**
-     * Begins a game from a saved game.
-     *
-     * @return the text to show
-     */
     public String loadGame() {
         // TODO: load actual saved game
         return "";

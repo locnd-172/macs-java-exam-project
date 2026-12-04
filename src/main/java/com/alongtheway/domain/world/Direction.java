@@ -9,23 +9,14 @@ import java.util.Set;
  * Defines the directions in which the player can move.
  */
 public enum Direction {
-
     NORTH("north", "n"),
-
     SOUTH("south", "s"),
-
     EAST("east", "e"),
-
     WEST("west", "w"),
-
     NORTHEAST("northeast", "north east", "ne"),
-
     NORTHWEST("northwest", "north west", "nw"),
-
     SOUTHEAST("southeast", "south east", "se"),
-
     SOUTHWEST("southwest", "south west", "sw");
-
     private final Set<String> names;
 
     Direction(String... names) {

@@ -32,38 +32,15 @@ public class ObservationRecord {
         this.dimensions = List.copyOf(dimensions);
     }
 
-    /**
-     * Returns the ID of the location where the action was performed.
-     *
-     * @return the location ID
-     */
     public String getLocationId() {
         return this.locationId;
     }
-
-    /**
-     * Returns the observed action.
-     *
-     * @return the action
-     */
     public String getAction() {
         return this.action;
     }
-
-    /**
-     * Returns the ID of the action's target.
-     *
-     * @return the target ID
-     */
     public String getTargetId() {
         return this.targetId;
     }
-
-    /**
-     * Returns the assessment dimensions recorded for the action.
-     *
-     * @return the list of dimensions
-     */
     public List<Dimension> getDimensions() {
         return this.dimensions;
     }

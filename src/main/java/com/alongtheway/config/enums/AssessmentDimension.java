@@ -1,7 +1,6 @@
 package com.alongtheway.config.enums;
 
 public enum AssessmentDimension {
-
     OPENNESS,
     CURIOSITY,
     INDEPENDENCE,
@@ -10,7 +9,4 @@ public enum AssessmentDimension {
     ASSERTIVENESS,
     CAUTION,
     RESPONSIBILITY
-
-
-    
 }

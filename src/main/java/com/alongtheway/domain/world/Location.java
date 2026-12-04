@@ -39,38 +39,15 @@ public class Location {
             this.aliases.addAll(aliases);
     }
 
-    /**
-     * Returns the location's ID.
-     *
-     * @return the location ID
-     */
     public String getLocationId() {
         return locationId;
     }
-
-    /**
-     * Returns location's name.
-     *
-     * @return the location's name
-     */
     public String getName() {
         return name;
     }
-
-    /**
-     * Returns the location's description.
-     *
-     * @return the location's description
-     */
     public String getDescription() {
         return description;
     }
-
-    /**
-     * Checks whether this is the starting location.
-     *
-     * @return true if this is the starting location
-     */
     public boolean isStart() {
         return isStart;
     }
