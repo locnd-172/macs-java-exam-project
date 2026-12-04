@@ -216,6 +216,8 @@ public class GameService {
         return this.content.getEnding()
             + GameConstants.Text.NEW_LINE
             + GameConstants.Text.NEW_LINE
-            + this.session.getAssessmentEngine().report().toDisplayString();
+            + this.session.getAssessmentEngine().report().toDisplayString()
+            + GameConstants.Text.NEW_LINE
+            + GameConstants.Messages.FINISH_PROMPT;
     }
 }
