@@ -820,22 +820,6 @@
         "use/binoculars": "Far below, the village is a gray smudge.\nAt its edge, a tiny white square: the board."
       },
       "observations": {
-        "examine": {
-          "gauge": [
-            {
-              "dimension": "CURIOSITY",
-              "value": 3
-            },
-            {
-              "dimension": "RESPONSIBILITY",
-              "value": 3
-            },
-            {
-              "dimension": "INDEPENDENCE",
-              "value": 2
-            }
-          ]
-        },
         "assist": {
           "andy": [
             {
@@ -878,20 +862,6 @@
             },
             {
               "dimension": "OPENNESS",
-              "value": 2
-            }
-          ],
-          "binoculars": [
-            {
-              "dimension": "OPENNESS",
-              "value": 4
-            },
-            {
-              "dimension": "SOCIABILITY",
-              "value": 3
-            },
-            {
-              "dimension": "CURIOSITY",
               "value": 2
             }
           ]
