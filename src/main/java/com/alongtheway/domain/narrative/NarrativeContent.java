@@ -74,6 +74,16 @@ public class NarrativeContent {
     }
 
     /**
+     * Checks whether a location has message after location's task is done.
+     *
+     * @param location the location
+     * @return true if the location has an after text
+     */
+    public boolean hasAfter(Location location) {
+        return find(this.locationResponses, location.getLocationId(), AFTER) != null;
+    }
+
+    /**
      * Picks the text for the character, else the item, else the location.
      *
      * @param location  the location, or null
