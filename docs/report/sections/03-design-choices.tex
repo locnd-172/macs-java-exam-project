@@ -1,0 +1,92 @@
+\section{Design Choices}
+
+\subsection{Layered Architecture}
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[node distance=0.7cm]
+        \node[box, minimum width=8cm] (ui)
+            {\textbf{UI}\\\texttt{Main}, \texttt{GameConsole}};
+        \node[box, minimum width=8cm, below=of ui] (app)
+            {\textbf{Application}\\packages \texttt{service}, \texttt{parser}, \texttt{action}};
+        \node[box, minimum width=3.6cm, below=of app, xshift=-2.7cm] (domain)
+            {\textbf{Domain}\\package \texttt{domain}};
+        \node[box, minimum width=3.6cm, below=of app, xshift=2.7cm] (repo)
+            {\textbf{Data access}\\package \texttt{repository}};
+        \node[box, minimum width=3.6cm, below=of repo] (json)
+            {\textbf{Resources}\\JSON files};
+        \draw[->, thick] (ui) -- (app);
+        \draw[->, thick] (app.south -| domain) -- (domain);
+        \draw[->, thick] (app.south -| repo) -- (repo);
+        \draw[->, thick] (repo) -- (domain);
+        \draw[->, thick] (repo) -- (json);
+    \end{tikzpicture}
+    \caption{Layers and dependency direction. \texttt{config} and \texttt{util} are shared by all layers.}
+\end{figure}
+
+\begin{itemize}
+    \item \textbf{One-way dependencies:} the domain never calls the upper
+    layers and never reads files.
+    \item \textbf{Isolated technology:} Jackson is used only in
+    \texttt{repository}; console input and output go through
+    \texttt{GameConsole}.
+    \item \textbf{Command flow:} input line $\to$ \texttt{GameConsole} $\to$
+    \texttt{GameMenu} $\to$ \texttt{GameService} $\to$
+    \texttt{CommandParser} $\to$ \texttt{ActionFactory} $\to$
+    \texttt{Action.execute(session)} $\to$ response text.
+\end{itemize}
+
+\subsection{Design Patterns}
+
+\begin{table}[H]
+    \centering
+    \small
+    \caption{Patterns used}
+    \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{4.5cm}@{}}
+        \toprule
+        \textbf{Pattern} & \textbf{Where} & \textbf{Why} \\
+        \midrule
+        Command &
+        \texttt{Action} interface, implemented by ten classes in \texttt{action.impl} &
+        One class per behaviour; no large game-loop \texttt{switch} \\
+        Simple factory &
+        \texttt{ActionFactory.create(command)} &
+        One place maps verbs to actions \\
+        Repository &
+        \texttt{repository} package; \texttt{SessionRepository} interface &
+        Hides the file format; storage can be replaced \\
+        Constructor injection &
+        \texttt{GameConsole}, \texttt{GameMenu}, \texttt{GameService}, actions &
+        Explicit dependencies; easier testing \\
+        State machine (enum) &
+        \texttt{GameService.State}: no game, awaiting name, in progress, finished &
+        Each input is handled according to the current stage \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\subsection{Object-Oriented Design and Extensibility}
+
+\begin{itemize}
+    \item \textbf{Encapsulation:} getters such as
+    \texttt{Inventory.getItems()} and \texttt{Journal.listEntries()}
+    return copies.
+    \item \textbf{Polymorphism:} \texttt{GameService} runs every command
+    through the same \texttt{Action} interface.
+    \item \textbf{New content} (locations, items, characters, texts, scored
+    choices): edit JSON only.
+    \item \textbf{New command:} add a verb and its words, one \texttt{Action}
+    class, and one factory case.
+    \item \textbf{Main trade-off:} \texttt{GameService} wires repositories,
+    parser, factory, and session, so changes in these can affect it. In
+    return, actions load nothing themselves: they receive the
+    \texttt{GameSession} and, for story text, \texttt{NarrativeContent}.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \imagebox{images/class-diagram.png}{8cm}
+        {Up-to-date UML class diagram. The preliminary v5 diagram is outdated
+        (it still has \texttt{Scenario}, \texttt{Narrator}, and \texttt{Game}).}
+    \caption{UML class diagram}
+\end{figure}

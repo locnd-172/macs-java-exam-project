@@ -26,26 +26,58 @@
 \usepackage{listings}
 \usepackage{longtable}
 
-% Line spacing
-\onehalfspacing
+% Compact lists and formulas
+\usepackage{enumitem}
+\setlist{nosep, topsep=2pt, leftmargin=1.4em}
+\usepackage{amsmath}
 
-% Report information
-\title{\textbf{Somewhere Along the Way}\\
-Project Report}
-\author{
-    Dang Loc Nguyen\\
-    Sufian Ahmad
+% Front page (VUB template)
+% Sans serif for the whole report, including code and formulas
+\usepackage[scaled=0.9]{DejaVuSans}
+\usepackage[scaled=0.9]{DejaVuSansMono}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{sfmath}
+\usepackage{xcolor}
+\usepackage{tikz}
+\definecolor{vuborange}{HTML}{FF6600}
+\definecolor{vubblue}{HTML}{003399}
+
+% Line spacing
+\setstretch{1.1}
+
+% Diagrams
+\usetikzlibrary{positioning}
+\tikzset{box/.style={draw=vubblue, rounded corners=2pt, align=center,
+    inner sep=5pt, font=\small}}
+
+% Code excerpts
+\lstset{basicstyle=\ttfamily\footnotesize, frame=single, columns=fullflexible}
+
+% Open points that must be removed before submission
+\newcommand{\todo}[1]{\textcolor{red}{\textbf{[TODO: #1]}}}
+
+% Image slot: shows a red placeholder until the image file exists
+% \imagebox{file}{height}{what to put there}
+\newcommand{\imagebox}[3]{%
+    \IfFileExists{#1}{%
+        \includegraphics[width=\linewidth,height=#2,keepaspectratio]{#1}%
+    }{%
+        \fbox{\begin{minipage}[c][#2][c]{0.92\linewidth}
+            \centering\small\color{red}
+            \textbf{Image needed:}\\\texttt{\detokenize{#1}}\\[4pt]
+            #3
+        \end{minipage}}%
+    }%
 }
-\date{\today}
 
 \begin{document}
 
 % Title page
-\maketitle
-\thispagestyle{empty}
-\newpage
+\input{sections/00-frontpage}
+\setcounter{page}{2}
 
 % Table of contents
+\setcounter{tocdepth}{2}
 \tableofcontents
 \newpage
 
@@ -53,10 +85,13 @@ Project Report}
 \input{sections/01-introduction}
 \input{sections/02-user-manual}
 \input{sections/03-design-choices}
-\input{sections/04-division-of-workload}
 \input{sections/05-special-elements}
+\input{sections/08-limitations}
+\input{sections/04-division-of-workload}
 \input{sections/06-teamwork-experience}
+\input{sections/09-next-steps}
 \input{sections/07-conclusion}
+\input{sections/10-ai-disclaimer}
 
 % Appendices (optional)
 % \appendix

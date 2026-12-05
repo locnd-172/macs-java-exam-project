@@ -1,35 +1,182 @@
-\section{Special Elements and Design Considerations}
+\section{Special Components}
 
-\subsection{Dependencies Between Classes}
+\subsection{Identifiers}
 
-Some classes in the project depend on several other classes to perform their tasks. One example is \texttt{GameService}, which is responsible for managing the main game flow. It uses the command parser, action factory, world repository, observation repository, and other repositories to load the required data and process the player's commands.
+\begin{table}[H]
+    \centering
+    \small
+    \caption{How objects are identified}
+    \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4cm}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}X@{}}
+        \toprule
+        \textbf{Object} & \textbf{ID type} & \textbf{Origin} \\
+        \midrule
+        Location, item, character & \texttt{String}, one word (\texttt{pickup}, \texttt{rope}, \texttt{alex}) & Predefined in \texttt{world.json} \\
+        Player & \texttt{String} & \texttt{UUID.randomUUID()} for each new game \\
+        Game session & \texttt{java.util.UUID} & Generated in the constructor; meant for save/load \\
+        Scored choice, clue & location, action, target & Built from the predefined IDs \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
 
-This makes \texttt{GameService} one of the more central classes in the application. It connects different parts of the system, but it also means that changes to some of these components can affect how the game service works.
+\begin{itemize}
+    \item \textbf{Predefined values} for content: links, observations,
+    journal clues, and text overrides refer to them, so they must be stable
+    and readable.
+    \item \textbf{UUIDs} for runtime objects that no content file refers to:
+    unique without a counter.
+    \item \textbf{Strings} match the JSON keys directly. \texttt{Item} and
+    \texttt{Character} also offer constructors that generate a UUID string.
+    \item The player never types an ID: objects are found by name or alias.
+\end{itemize}
 
-The action classes also depend on other parts of the application. For example, \texttt{MoveAction}, \texttt{ExamineAction}, and \texttt{TalkAction} use \texttt{GameSession} to access the player, current location, and world data. Some actions also use \texttt{NarrativeContent} to retrieve the appropriate response. Although these dependencies are necessary for the actions to work, keeping each action in a separate class helps avoid putting all command logic in one large class.
+\subsection{JSON Content Storage}
 
-\subsection{Static Fields and Methods}
+\begin{table}[H]
+    \centering
+    \small
+    \caption{Content files in \texttt{resources/narrative}}
+    \begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{4.2cm}@{}}
+        \toprule
+        \textbf{File} & \textbf{Content} & \textbf{Loaded by} \\
+        \midrule
+        \texttt{world.json} & Intro, ending, locations, links, start/exit flags, characters, items, texts, observations & \texttt{WorldRepository}, \texttt{NarrationRepository}, \texttt{ObservationRepository} \\
+        \texttt{journals.json} & Clue lines, keyed by location, action, target & \texttt{JournalRepository} \\
+        \texttt{archetypes.json} & Name, description, dimension weights & \texttt{ArchetypeRepository} \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
 
-The project uses static fields mainly for constants that are shared between different classes. These are grouped in the \texttt{GameConstants} class and its nested classes. Examples include the game title, default player name, inventory capacity, command tokens, and messages displayed to the player.
+\begin{lstlisting}[title={Excerpt of an item in \texttt{world.json}}]
+{ "id": "rope", "name": "Rope", "aliases": ["rope", "coil"],
+  "responses": { "examine": "Ten meters of sound rope, neatly coiled." } }
+\end{lstlisting}
 
-Using constants in one place avoids repeating the same values throughout the code. It also makes changes easier because a value can be updated without searching through every class that uses it.
+\begin{itemize}
+    \item Jackson reads the JSON tree; repositories map it by hand into
+    domain objects.
+    \item Each new game builds a fresh \texttt{World}, so games never share
+    changed state.
+    \item A link is declared once; the reverse direction is added
+    automatically.
+    \item A missing or malformed file stops start-up with an error message.
+\end{itemize}
 
-Static utility methods are also used in the project. For example, \texttt{TextUtils} provides methods for normalising and matching text. These methods can be called directly without creating an object of the class.
+\subsection{Message Mapping and Lookup}
 
-Another example is \texttt{JsonUtils}, which provides helper methods for reading JSON data. It also contains a static final \texttt{ObjectMapper} that is shared when reading JSON resources. The project does not use static fields to store the current player's progress or other changing game state. This information is kept in objects such as \texttt{GameSession} and \texttt{Player}.
+Story text is stored per object as \emph{response key} $\to$ \emph{text}.
+The text is selected from the location, character, item, and topic by one
+method: \texttt{NarrativeContent.message}.
 
-\subsection{Use of Interfaces and Constructor Injection}
+\begin{table}[H]
+    \centering
+    \small
+    \caption{Lookup order}
+    \begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+        \toprule
+        \textbf{Request} & \textbf{Keys tried, in order} \\
+        \midrule
+        Arrive or look around & location \texttt{arrival} \\
+        Examine an item & location \texttt{examine/<itemId>}, then item \texttt{examine} \\
+        Use an item & location \texttt{use/<itemId>}, then item \texttt{use} \\
+        Meet a person (no topic) & character \texttt{encounter} \\
+        Talk about a topic, or help & character key matching the topic, then \texttt{default} \\
+        Nothing found & ``A quiet moment passes.'' \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
 
-The project uses the \texttt{Action} interface to define a common structure for gameplay actions. Each action class implements the \texttt{execute()} method, which receives the current \texttt{GameSession}. This allows different actions to be handled in a similar way, while each class contains its own specific behaviour.
+\begin{itemize}
+    \item \textbf{Finding targets:} \texttt{TextUtils} lowercases the input,
+    strips punctuation, and matches whole words against names and aliases,
+    so \texttt{talk to the van driver} finds Daniel. The first match wins.
+    \item \textbf{Directions:} filler words (\texttt{to}, \texttt{the},
+    \texttt{towards}) are ignored; short forms such as \texttt{ne} work.
+    \item \textbf{Journal:} the key \texttt{location/action/target} selects a
+    clue, which is added only once.
+    \item \textbf{System messages} (errors, prompts) are constants.
+\end{itemize}
 
-Constructor injection is also used to provide objects that a class needs. For example, \texttt{GameMenu} receives a \texttt{GameService} through its constructor, and \texttt{GameConsole} receives a \texttt{GameMenu} together with the input and output streams. The \texttt{GameService} also accepts a \texttt{SessionRepository}, which allows a different repository implementation to be supplied.
+\subsection{The \texttt{after} Response}
 
-This approach makes some classes easier to test because their dependencies can be provided from outside instead of being created inside the class.
+\texttt{after} is an optional response key of a location.
 
-\subsection{Separation of Game Data and Logic}
+\begin{itemize}
+    \item \textbf{Shown when:} the location already has its recorded choice,
+    the player makes another choice that could have counted there, and the
+    location defines \texttt{after}.
+    \item \textbf{Effect:} this neutral text replaces the action's usual
+    result. Actions without story text, such as \texttt{take}, keep their
+    own message.
+    \item \textbf{Without it:} the usual result is shown and nothing is
+    recorded.
+    \item The current content defines no \texttt{after} text, so the player
+    cannot tell which choice counted.
+\end{itemize}
 
-Another important part of the project is that much of the game content is stored in JSON files instead of being written directly into the Java classes. The repositories read this information and convert it into Java objects that are used by the game.
+\subsection{Scoring Mechanism}
 
-For example, the \texttt{WorldRepository} loads locations, characters, items, and connections. Other repositories load narrative content, journal entries, and assessment definitions. This keeps much of the story and configuration data separate from the code that controls the game.
+\begin{enumerate}
+    \item \textbf{Define:} \texttt{world.json} maps location $\to$ action
+    $\to$ target to a list of (dimension, value from 0 to 4). Currently
+    \texttt{take}, \texttt{use}, and \texttt{help} can score.
+    \item \textbf{Record:} only the \textbf{first} matching successful choice
+    in each location is stored (at most five per game).
+    \item \textbf{Score} each observed dimension $d$ by scaling the mean of
+    its values to 0--100:
+    \[ s_d = \frac{\mathrm{mean}_d - 0}{4 - 0} \times 100 \]
+    \item \textbf{Match} each archetype $a$, with weights $w_{a,d}$, as a
+    weighted average; an unobserved dimension counts as 50:
+    \[ M_a = \frac{\sum_d w_{a,d}\, s_d}{\sum_d w_{a,d}} \]
+    \item \textbf{Report:} the highest $M_a$ above 50 wins (ties: first in
+    the file), otherwise the profile is ``not clear yet''. The scores of the
+    observed dimensions are listed.
+\end{enumerate}
 
-As a result, some game content can be changed in the JSON files without changing the Java logic, provided that the expected data structure remains the same.
+\textbf{Dimensions:} openness, curiosity, independence, empathy,
+sociability, assertiveness, caution, responsibility.
+
+\begin{table}[H]
+    \centering
+    \small
+    \caption{Archetypes and weights}
+    \begin{tabular}{@{}ll@{}}
+        \toprule
+        \textbf{Archetype} & \textbf{Weights} \\
+        \midrule
+        The Barometer & curiosity 5, caution 4, independence 4 \\
+        The Kite & independence 5, openness 4, assertiveness 4 \\
+        The Hearth & sociability 5, empathy 4, openness 3 \\
+        The Compass & assertiveness 5, responsibility 4, sociability 4 \\
+        The Lightning Rod & empathy 5, curiosity 3, assertiveness 2 \\
+        The Lighthouse & responsibility 5, empathy 3, caution 2 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\textbf{Example:} if the only recorded choice is \texttt{help Andy}, the
+scores are responsibility 100, sociability 75, and empathy 50. The
+Lighthouse matches best:
+$(5 \cdot 100 + 3 \cdot 50 + 2 \cdot 50) / 10 = 75$.
+
+\subsection{Use of \texttt{static}}
+
+\begin{table}[H]
+    \centering
+    \small
+    \caption{Where \texttt{static} is used}
+    \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{4.3cm}@{}}
+        \toprule
+        \textbf{Use} & \textbf{Examples} & \textbf{Reason} \\
+        \midrule
+        Shared constants & \texttt{GameConstants} and its static nested classes & No repeated literals or magic numbers \\
+        Local constants & JSON field names, action names, \texttt{NarrativeContent.AFTER} & Named where they are used \\
+        Stateless helpers & \texttt{TextUtils}, \texttt{JsonUtils} (private constructors) & No object state needed \\
+        Look-up methods & \texttt{CommandVerb.fromInputToken}, \texttt{MenuOption.fromInput}, \texttt{Direction.fromText}, \texttt{JournalEntry.key} & Obtain a value before any instance exists \\
+        Shared reader & \texttt{JsonUtils.MAPPER} (\texttt{private static final}) & One \texttt{ObjectMapper} is reused \\
+        Entry point & \texttt{Main.main} & Required by Java \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\textbf{No mutable static state:} everything that changes during play lives
+in objects such as \texttt{GameSession} and \texttt{Player}.

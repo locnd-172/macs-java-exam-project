@@ -1,239 +1,122 @@
 \section{Player Manual}
 \label{sec:player-manual}
 
-\subsection{Introduction}
+\subsection{Starting and Leaving}
 
-\textit{Somewhere Along the Way} is a text-based adventure game where
-the player explores a mountain village and the paths around it. During
-the journey, the player can examine objects and locations, talk to
-characters, collect and use items, and keep track of discoveries in
-a journal.
-
-The game also records certain player actions. These observations are
-used by the assessment system to generate a report at the end of the
-journey. The game is played through commands entered in the console.
-
-\subsection{Starting the Game}
-
-When the application starts, the game title and main menu are
-displayed. The player can enter one of the following options:
+Run \texttt{com.alongtheway.Main} (Java 21, Maven project). The main menu
+accepts:
 
 \begin{itemize}
-    \item \texttt{new} or \texttt{start} --- starts a new game.
-    \item \texttt{load} or \texttt{resume} --- selects the load-game option.
-    \item \texttt{quit}, \texttt{exit}, or \texttt{stop} --- closes the application.
+    \item \texttt{new}, \texttt{start}: asks for a name (blank gives
+    \texttt{Traveler}), shows the introduction, and starts at the Pickup Point.
+    \item \texttt{load}, \texttt{resume}: listed in the menu but
+    \textbf{not implemented yet}; it returns to the menu.
+    \item \texttt{quit}, \texttt{exit}, \texttt{stop}: closes the program.
+    During a game, the same words only return to the menu.
 \end{itemize}
 
-When starting a new game, the player is asked to enter a name. If no
-name is entered, the default name \texttt{Traveler} is used. After
-this, the introduction is displayed and the player starts at the
-Pickup Point.
+\subsection{Commands}
 
-\subsection{Entering Commands}
-
-The game uses a command-based interface. The player enters a command
-in the console, and the game displays the result. A command usually
-consists of an action followed by a target or destination. The game
-recognises alternative words for some actions, so the player does not
-always have to use exactly the same command.
-
-Table~\ref{tab:game-commands} shows the main commands available
-during gameplay.
-
-\begin{table}[htbp]
+\begin{table}[H]
     \centering
-    \caption{Available gameplay commands}
+    \small
+    \caption{Gameplay commands}
     \label{tab:game-commands}
-    \begin{tabularx}{\textwidth}{@{}lX@{}}
+    \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.5cm}>{\ttfamily\raggedright\arraybackslash}p{3.8cm}>{\raggedright\arraybackslash}X@{}}
         \toprule
-        \textbf{Command} & \textbf{Description} \\
+        \textbf{Command words} & \textnormal{\textbf{Example}} & \textbf{Effect} \\
         \midrule
-        \texttt{move} & Moves to a connected location or in a valid direction. \\
-        \texttt{examine} & Examines an object, character, or the current surroundings. \\
-        \texttt{take} & Picks up an item from the current location. \\
-        \texttt{drop} & Drops an item from the player's inventory. \\
-        \texttt{talk} & Talks to a character, optionally about a topic. \\
-        \texttt{use} & Uses an item carried in the inventory. \\
-        \texttt{assist} & Offers help to a character. \\
-        \texttt{help} & Displays the available commands. It can also be used with a character's name to offer help. \\
-        \texttt{journal} & Displays the entries discovered during the journey. \\
-        \texttt{inventory} & Displays the items currently carried by the player. \\
-        \texttt{quit} & Leaves the current game and returns to the main menu. \\
+        \texttt{go}, \texttt{move}, \texttt{walk}, \texttt{head}, \texttt{travel}
+            & go north\newline go to the crossroads
+            & Move to a linked place, by direction (\texttt{n}, \texttt{sw}, \ldots) or name \\
+        \texttt{look}, \texttt{examine}, \texttt{inspect}, \texttt{read}, \texttt{check}
+            & look\newline examine board
+            & Describe the surroundings, an item, or a person \\
+        \texttt{take}, \texttt{get}, \texttt{pick}, \texttt{collect}
+            & take rope & Pick up a movable item \\
+        \texttt{drop}, \texttt{put}, \texttt{throw}
+            & drop rope & Put down a carried item \\
+        \texttt{use}, \texttt{try}
+            & use rope & Use a carried item at the current place \\
+        \texttt{talk}, \texttt{speak}, \texttt{chat}, \texttt{ask}
+            & talk to Emma & Talk to a person who is here \\
+        \texttt{help}, \texttt{offer}, \texttt{support} + person
+            & help Alex & Offer help to a person \\
+        \texttt{help}
+            & help & List the commands \\
+        \texttt{inventory}, \texttt{i}
+            & i & List carried items \\
+        \texttt{journal}, \texttt{review}
+            & journal & List collected clues \\
+        \texttt{quit}, \texttt{exit}, \texttt{stop}
+            & quit & Return to the main menu \\
         \bottomrule
     \end{tabularx}
 \end{table}
 
-Some examples of commands are:
+\subsection{World Map}
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[node distance=1cm]
+        \node[box] (pickup) at (0,0) {\textbf{Pickup Point}\\(start)};
+        \node[box] (cross) at (0,1.9) {\textbf{Crossroads}};
+        \node[box] (forest) at (-3.8,3.5) {\textbf{Forest Stream}};
+        \node[box] (rocks) at (3.8,3.5) {\textbf{Rocky Stairs}};
+        \node[box] (station) at (0,5.1) {\textbf{Weather Station}\\(exit)};
+        \draw[->, thick] (pickup) -- node[right, font=\small] {north} (cross);
+        \draw[->, thick] (cross) -- node[below left, font=\small] {northwest} (forest);
+        \draw[->, thick] (cross) -- node[below right, font=\small] {northeast} (rocks);
+        \draw[->, thick] (forest) -- node[above left, font=\small] {northeast} (station);
+        \draw[->, thick] (rocks) -- node[above right, font=\small] {northwest} (station);
+    \end{tikzpicture}
+    \caption{World map. The opposite direction leads back.}
+\end{figure}
+
+\begin{table}[H]
+    \centering
+    \small
+    \caption{What each location contains}
+    \begin{tabularx}{\textwidth}{@{}ll>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+        \toprule
+        \textbf{Location} & \textbf{Person} & \textbf{Items to take} & \textbf{Things to examine (examples)} \\
+        \midrule
+        Pickup Point & Daniel & water bottle, first-aid kit, rope, binoculars & notice board, sign, shelf, van \\
+        Crossroads & Emma & none & signpost, tracks, bundle \\
+        Forest Stream & none & plank & bridge, broken logs, stream, stones \\
+        Rocky Stairs & Alex & loose stone & gap, hammer, lever \\
+        Weather Station & Andy & none & gauge, radio, logbook, lamp \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\subsection{Items, Journal, and Ending}
 
 \begin{itemize}
-    \item \texttt{go north}
-    \item \texttt{examine board}
-    \item \texttt{take rope}
-    \item \texttt{use binoculars}
-    \item \texttt{talk to Emma}
-    \item \texttt{talk to Emma about the bridge}
-    \item \texttt{assist Alex}
-    \item \texttt{help Alex}
-    \item \texttt{inventory}
-    \item \texttt{journal}
+    \item The bag holds \textbf{two items}; drop one before taking a third.
+    Fixed objects cannot be picked up. Using an item does not consume it.
+    \item Some actions add a clue to the journal.
+    \item \textbf{To finish}, reach the Weather Station and act there:
+    \texttt{help Andy}, \texttt{use rope}, or \texttt{use first-aid kit}.
+    The ending text and the report follow; press Enter to return to the menu.
+    \item \textbf{Sample run:} \texttt{new} $\to$ name $\to$
+    \texttt{take rope} $\to$ \texttt{go north} $\to$ \texttt{help Emma}
+    $\to$ \texttt{go northeast} $\to$ \texttt{help Alex} $\to$
+    \texttt{go northwest} $\to$ \texttt{help Andy}.
 \end{itemize}
 
-There are also alternative words for some commands. For example,
-the player can use \texttt{go}, \texttt{move}, or \texttt{walk} for
-movement. Similarly, \texttt{look} and \texttt{inspect} can be used
-instead of \texttt{examine}. The \texttt{i} command can also be used
-to display the inventory.
-
-\subsection{Exploring the World}
-
-The journey starts at the Pickup Point. The player moves between
-locations using movement commands. Only locations connected to the
-current location can be reached directly.
-
-The game contains five locations:
-
-\begin{enumerate}
-    \item \textbf{Pickup Point:} This is the starting location.
-    Daniel is preparing crates beside the tour van. The player can
-    examine the notice board and other objects before continuing
-    towards the crossroads.
-
-    \item \textbf{Crossroads:} At this location, the path divides
-    into two routes. The north-western path leads to the forest,
-    while the north-eastern path leads to the rocky stairs. Emma
-    is also present at this location, along with a signpost,
-    boot prints, and a bundle.
-
-    \item \textbf{Forest Stream:} This area contains a damaged
-    wooden bridge over a stream. The player can examine the
-    broken logs, stones, and stream to find a way forward.
-
-    \item \textbf{Rocky Stairs:} One of the steps on this route
-    has been damaged. Alex, a district path worker, is working
-    on the stairs. The player can examine the damaged step and
-    tools and offer help with the repair.
-
-    \item \textbf{Weather Station:} This is the exit location
-    of the journey. Andy works with the weather instruments and
-    records the daily readings. The player can examine the
-    instruments, radio, and logbook and interact with Andy.
-\end{enumerate}
-
-The routes between the locations are:
-
-\begin{itemize}
-    \item Pickup Point to Crossroads.
-    \item Crossroads to Forest Stream.
-    \item Crossroads to Rocky Stairs.
-    \item Forest Stream to Weather Station.
-    \item Rocky Stairs to Weather Station.
-\end{itemize}
-
-The player can enter a direction or the name of a connected location
-as the movement target. Moving directly to a location that is not
-connected to the current one is not allowed.
-
-\subsection{Examining and Interacting}
-
-The \texttt{examine} command is used to inspect objects, characters,
-and the surroundings. This can reveal information about the current
-situation and help the player decide what to do next.
-
-The \texttt{talk} command allows the player to speak with characters
-at the current location. A conversation can also include a topic.
-For example, the player can enter
-\texttt{talk to Emma about the bridge} to ask about the bridge.
-
-The \texttt{use} command allows the player to use an item from the
-inventory in the current situation. The item must be collected
-before it can be used. Items such as the rope, binoculars,
-first-aid kit, and water bottle can be useful in different
-situations during the journey.
-
-The player can also offer help to characters using
-\texttt{assist} followed by a character's name. The command
-\texttt{help} followed by a character's name is also recognised.
-For example, the player can enter \texttt{assist Alex} or
-\texttt{help Alex}.
-
-Not every item can be used in every situation. The game displays
-a response depending on the item, character, or location involved.
-
-\subsection{Inventory Management}
-
-Items collected during the journey are stored in the player's
-inventory. The player can check the inventory at any time by
-entering:
-
-\begin{center}
-    \texttt{inventory}
-\end{center}
-
-To collect an item, the player uses the \texttt{take} command
-followed by the item's name. For example:
-
-\begin{center}
-    \texttt{take rope}
-\end{center}
-
-An item can be removed from the inventory using the
-\texttt{drop} command:
-
-\begin{center}
-    \texttt{drop rope}
-\end{center}
-
-The inventory can hold a maximum of two items. If it is full,
-the player must drop an item before collecting another one.
-Fixed objects in the environment cannot be picked up.
-
-\subsection{The Journal}
-
-The journal stores information discovered during the journey.
-Certain actions, such as examining objects or interacting with
-characters, can add entries to it. These entries contain details
-about places, objects, and events that the player encounters.
-
-The player can view the journal by entering:
-
-\begin{center}
-    \texttt{journal}
-\end{center}
-
-The journal can be checked during the game to review information
-that has already been discovered.
-
-\subsection{Player Assessment}
-
-The game records observations from selected actions and interactions
-performed by the player. These observations are passed to the
-assessment system and contribute to the final report.
-
-The assessment is based on behavioural dimensions defined in the
-game. The player's actions and decisions determine which observations
-are recorded. The system uses these records to calculate the results
-and identify a behavioural profile.
-
-There is no separate questionnaire. The assessment is based on
-what the player does during the journey.
-
-\subsection{Completing the Journey}
-
-The Weather Station is configured as the exit location. Reaching
-it does not automatically finish the game. The player must perform
-an action that records an assessment observation at this location.
-
-When this condition is met, the game displays the ending narrative
-and the assessment report. The player can then review the results
-of the journey.
-
-\subsection{Leaving the Game}
-
-The player can leave an active game by entering:
-
-\begin{center}
-    \texttt{quit}
-\end{center}
-
-This returns the player to the main menu. To close the application
-completely, the player can select the quit option from the main menu.
+\begin{figure}[H]
+    \centering
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \imagebox{images/gameplay.png}{4.5cm}
+            {Console screenshot: main menu, name prompt, introduction, and a few commands.}
+        \caption{A game session}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \imagebox{images/final-report.png}{4.5cm}
+            {Console screenshot: ending text and ``YOUR REPORT'' (run the sample route).}
+        \caption{Final assessment report}
+    \end{minipage}
+\end{figure}
