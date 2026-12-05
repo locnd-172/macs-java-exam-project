@@ -183,8 +183,8 @@
       },
       "responses": {
         "arrival": "The path splits in two: dark trees to the northwest, a stone stairway to the northeast.\nEmma sits on a rock between them, tying up a bundle.\nPast the fork, both ways lead up.",
-        "use binoculars": "Far above, a small figure bends over the stairs.\nIn the forest, a narrow bridge hangs over a dark stream.",
-        "use rope": "You pull her torn strap tight with your rope.\nEmma says Alex mends the stairs most mornings."
+        "use/binoculars": "Far above, a small figure bends over the stairs.\nIn the forest, a narrow bridge hangs over a dark stream.",
+        "use/rope": "You pull her torn strap tight with your rope.\nEmma says Alex mends the stairs most mornings."
       },
       "observations": {
         "examine": {
@@ -333,10 +333,10 @@
       },
       "responses": {
         "arrival": "The log bridge is cracked through the middle.\nThree broken logs lie in the water below.\nPlanks and a heap of flat stones lie on the bank.",
-        "use rope": "You throw a loop over a stump on the far bank and pull it tight.\nHand over hand, you cross with dry boots.",
-        "use binoculars": "Upstream, flat stones lie in a shallow row.\nThe far bank looks firm there.",
-        "use firstaid": "You clean a small scrape on your hand and wrap it.\nIt is nothing, but it feels better.",
-        "use water": "You drink slowly and rinse the mud from your hands.\nYour breathing steadies."
+        "use/rope": "You throw a loop over a stump on the far bank and pull it tight.\nHand over hand, you cross with dry boots.",
+        "use/binoculars": "Upstream, flat stones lie in a shallow row.\nThe far bank looks firm there.",
+        "use/firstaid": "You clean a small scrape on your hand and wrap it.\nIt is nothing, but it feels better.",
+        "use/water": "You drink slowly and rinse the mud from your hands.\nYour breathing steadies."
       },
       "observations": {
         "use": {
@@ -504,10 +504,10 @@
       },
       "responses": {
         "arrival": "One step of the stone stairs has slid away.\nAlex, the district path worker, is trying to hold a new stone and the lever at once.\nA loose stone lies nearby.",
-        "use rope": "You loop the rope around the new stone and haul as Alex guides it with the lever.\nIt drops into place.",
-        "use binoculars": "You study the slope below the gap.\nThe gravel looks loose and ready to slide.",
-        "use firstaid": "You wrap a bandage around Alex's split knuckle.\nHe looks at it as if he had not noticed.",
-        "use water": "You hold out your bottle, and Alex drinks without a word.\nHe hands it back with a nod."
+        "use/rope": "You loop the rope around the new stone and haul as Alex guides it with the lever.\nIt drops into place.",
+        "use/binoculars": "You study the slope below the gap.\nThe gravel looks loose and ready to slide.",
+        "use/firstaid": "You wrap a bandage around Alex's split knuckle.\nHe looks at it as if he had not noticed.",
+        "use/water": "You hold out your bottle, and Alex drinks without a word.\nHe hands it back with a nod."
       },
       "observations": {
         "assist": {
@@ -682,9 +682,9 @@
       "is_exit": true,
       "responses": {
         "arrival": "Frost whitens every instrument.\nAndy brushes it off a gauge with a sleeve and leans close to read.\nA logbook lies open on the table, waiting for the number.",
-        "use rope": "You tie the lamp to the post so it hangs over the gauge.\nAndy's hands are free for the first time this morning.",
-        "use firstaid": "You wrap a bandage around Andy's cracked fingers.\nAndy laughs and says it happens every winter.",
-        "use binoculars": "Far below, the village is a gray smudge.\nAt its edge, a tiny white square: the board."
+        "use/rope": "You tie the lamp to the post so it hangs over the gauge.\nAndy's hands are free for the first time this morning.",
+        "use/firstaid": "You wrap a bandage around Andy's cracked fingers.\nAndy laughs and says it happens every winter.",
+        "use/binoculars": "Far below, the village is a gray smudge.\nAt its edge, a tiny white square: the board."
       },
       "observations": {
         "examine": {

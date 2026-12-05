@@ -115,7 +115,7 @@ public class NarrativeContent {
             String text = find(
                 this.locationResponses,
                 location.getLocationId(),
-                topic + " " + itemId
+                topic + GameConstants.Text.KEY_SEPARATOR + itemId
             );
             if (text != null) {
                 return text;
