@@ -24,9 +24,9 @@ class JournalTaskTest {
 
         journal = new Journal();
 
-        cafeEntry = new JournalEntry("Café Owner", "Sometimes a small conversation can change someone's day.");
+        cafeEntry = new JournalEntry("Sometimes a small conversation can change someone's day.");
 
-        gardenerEntry = new JournalEntry("Gardener", "Taking care of something requires patience.");
+        gardenerEntry = new JournalEntry("Taking care of something requires patience.");
     }
 
     @Test
@@ -34,12 +34,6 @@ class JournalTaskTest {
 
         assertTrue(journal.isEmpty());
         assertEquals(0, journal.size());
-    }
-
-    @Test
-    void journalEntryStoresAuthorCorrectly() {
-
-        assertEquals("Café Owner", cafeEntry.getAuthor());
     }
 
     @Test
@@ -51,10 +45,7 @@ class JournalTaskTest {
     @Test
     void journalEntryHasCorrectStringRepresentation() {
 
-        String result = cafeEntry.toString();
-
-        assertTrue(result.contains("Café Owner"));
-        assertTrue(result.contains("Sometimes a small conversation can change someone's day."));
+        assertEquals("Sometimes a small conversation can change someone's day.", cafeEntry.toString());
     }
 
     @Test
@@ -113,12 +104,7 @@ class JournalTaskTest {
 
         assertTrue(result.contains("===== YOUR JOURNAL ====="));
 
-        assertTrue(result.contains("Entry 1"));
-        assertTrue(result.contains("Café Owner"));
         assertTrue(result.contains("Sometimes a small conversation can change someone's day."));
-
-        assertTrue(result.contains("Entry 2"));
-        assertTrue(result.contains("Gardener"));
         assertTrue(result.contains("Taking care of something requires patience."));
     }
 
