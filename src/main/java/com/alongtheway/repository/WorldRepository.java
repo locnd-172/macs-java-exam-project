@@ -18,25 +18,15 @@ public class WorldRepository {
      * Root node containing the world data loaded from JSON.
      */
     private final JsonNode root;
-
     private static final String LOCATIONS = "locations";
-
     private static final String CHARACTERS = "characters";
-
     private static final String ITEMS = "items";
-
     private static final String ID = "id";
-
     private static final String NAME = "name";
-
     private static final String LINKS = "links";
-
     private static final String ALIASES = "aliases";
-
     private static final String IS_START = "is_start";
-
     private static final String IS_EXIT = "is_exit";
-
     private static final String FIXED = "fixed";
 
     /**

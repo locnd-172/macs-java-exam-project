@@ -17,19 +17,12 @@ import static com.alongtheway.repository.JsonUtils.textMap;
 public class NarrationRepository {
 
     private static final String INTRO = "intro";
-
     private static final String ENDING = "ending";
-
     private static final String LOCATIONS = "locations";
-
     private static final String CHARACTERS = "characters";
-
     private static final String ITEMS = "items";
-
     private static final String ID = "id";
-
     private static final String RESPONSES = "responses";
-
     /**
      * Root node containing the world data loaded from JSON.
      */

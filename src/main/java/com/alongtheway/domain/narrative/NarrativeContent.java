@@ -18,7 +18,6 @@ public class NarrativeContent {
     private static final String EXAMINE = "examine";
     private static final String ENCOUNTER = "encounter";
     private static final String DEFAULT = "default";
-
     /**
      * Text displayed when the game starts.
      */
