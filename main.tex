@@ -1,0 +1,66 @@
+
+\documentclass[11pt,a4paper]{article}
+
+% Page layout
+\usepackage[a4paper,margin=2.5cm]{geometry}
+
+% Text and formatting
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{setspace}
+\usepackage{parskip}
+
+% Tables
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+
+% Images and diagrams
+\usepackage{graphicx}
+\usepackage{float}
+
+% Links
+\usepackage[hidelinks]{hyperref}
+
+\usepackage{listings}
+\usepackage{longtable}
+
+% Line spacing
+\onehalfspacing
+
+% Report information
+\title{\textbf{Somewhere Along the Way}\\
+Project Report}
+\author{
+    Dan Loc\\
+    Sufian Ahmad
+}
+\date{\today}
+
+\begin{document}
+
+% Title page
+\maketitle
+\thispagestyle{empty}
+\newpage
+
+% Table of contents
+\tableofcontents
+\newpage
+
+% Report sections
+\input{sections/01-introduction}
+\input{sections/02-user-manual}
+\input{sections/03-design-choices}
+\input{sections/04-division-of-workload}
+\input{sections/05-special-elements}
+\input{sections/06-teamwork-experience}
+\input{sections/07-conclusion}
+
+% Appendices (optional)
+% \appendix
+% \input{appendices/appendix-a}
+% \input{appendices/appendix-b}
+
+\end{document}
