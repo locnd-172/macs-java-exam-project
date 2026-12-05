@@ -75,13 +75,8 @@ public final class GameConstants {
     /**
      * Contains constants used for the player's journal.
      */
-    public static final class Journal {
-
+    public static final class Journal extends JournalConstants {
         private Journal() {
         }
-
-        public static final String EMPTY_MESSAGE = "Your journal is empty.";
-
-        public static final String HEADER = "===== YOUR JOURNAL =====\n";
     }
 }

@@ -15,6 +15,7 @@ import static com.alongtheway.repository.JsonUtils.text;
  */
 public class JournalRepository {
 
+    private static final String LOCATION = "location";
     private static final String ACTION = "action";
     private static final String TARGET = "target";
     private static final String CONTENT = "content";
@@ -33,16 +34,17 @@ public class JournalRepository {
     /**
      * Builds the journal entries.
      *
-     * @return the entries by action and target ID
+     * @return the entries by `location/action/target`
      */
-    public Map<String, Map<String, JournalEntry>> load() {
-        Map<String, Map<String, JournalEntry>> entries = new LinkedHashMap<>();
+    public Map<String, JournalEntry> load() {
+        Map<String, JournalEntry> entries = new LinkedHashMap<>();
         for (JsonNode node : root) {
-            entries.computeIfAbsent(
-                       text(node, ACTION),
-                       k -> new LinkedHashMap<>()
-                   )
-                   .put(text(node, TARGET), new JournalEntry(text(node, CONTENT)));
+            String key = JournalEntry.key(
+                text(node, LOCATION),
+                text(node, ACTION),
+                text(node, TARGET)
+            );
+            entries.put(key, new JournalEntry(text(node, CONTENT)));
         }
         return entries;
     }

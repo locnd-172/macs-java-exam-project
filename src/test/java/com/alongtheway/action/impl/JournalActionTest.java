@@ -4,6 +4,7 @@ package com.alongtheway.action.impl;
 import com.alongtheway.action.Action;
 import com.alongtheway.action.ActionFactory;
 import com.alongtheway.config.GameConstants;
+import com.alongtheway.domain.AssessmentEngine;
 import com.alongtheway.domain.GameSession;
 import com.alongtheway.domain.narrative.Journal;
 import com.alongtheway.domain.narrative.JournalEntry;
@@ -15,6 +16,9 @@ import com.alongtheway.parser.Command;
 import com.alongtheway.parser.CommandParser;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+
+import java.util.List;
+import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -34,7 +38,7 @@ public class JournalActionTest {
             "entrance",
             "village entrance",
             "village entrance description",
-            java.util.List.of()
+            List.of()
         );
 
         journal = new Journal();
@@ -43,21 +47,14 @@ public class JournalActionTest {
         actionFactory = new ActionFactory(new NarrativeContent());
         parser = new CommandParser();
 
-        session = new GameSession(world, player);
+        session = new GameSession(world, player, new AssessmentEngine(List.of(), Map.of()), Map.of());
     }
 
     @Test
     void testDisplayJournalEntries() {
 
-        journal.addEntry(new JournalEntry(
-            "Cafe Owner",
-            "The old bookshop contains an important secret."
-        ));
-
-        journal.addEntry(new JournalEntry(
-            "Shopkeeper",
-            "You should visit the village square."
-        ));
+        journal.addEntry(new JournalEntry("The old bookshop contains an important secret."));
+        journal.addEntry(new JournalEntry("You should visit the village square."));
 
         Command command = parser.parse("journal");
         Action action = actionFactory.create(command);
@@ -68,9 +65,7 @@ public class JournalActionTest {
 
         String message = session.takeMessage();
 
-        assertTrue(message.contains("Cafe Owner"));
         assertTrue(message.contains("The old bookshop contains an important secret."));
-        assertTrue(message.contains("Shopkeeper"));
         assertTrue(message.contains("You should visit the village square."));
     }
 
@@ -93,10 +88,7 @@ public class JournalActionTest {
     @Test
     void testReviewJournalDoesNotRemoveEntries() {
 
-        journal.addEntry(new JournalEntry(
-            "Cafe Owner",
-            "A discovered memory."
-        ));
+        journal.addEntry(new JournalEntry("A discovered memory."));
 
         Command command = parser.parse("journal");
         Action action = actionFactory.create(command);
