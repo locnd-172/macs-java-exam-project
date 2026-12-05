@@ -69,7 +69,6 @@ public class Journal {
         }
 
         StringBuilder result = new StringBuilder();
-
         result.append(GameConstants.Journal.HEADER);
 
         for (JournalEntry entry : entries) {

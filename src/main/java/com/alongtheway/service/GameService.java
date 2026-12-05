@@ -42,7 +42,7 @@ public class GameService {
     private final WorldRepository worldRepository;
     private final List<Archetype> archetypes;
     private final ObservationRepository observationRepository;
-    private final Map<String, Map<String, JournalEntry>> journalEntries;
+    private final Map<String, JournalEntry> journalEntries;
     private final NarrativeContent content;
     private final SessionRepository sessionRepository;
 

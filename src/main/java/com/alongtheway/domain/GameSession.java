@@ -1,6 +1,7 @@
 package com.alongtheway.domain;
 
 import com.alongtheway.config.GameConstants;
+import com.alongtheway.domain.narrative.Journal;
 import com.alongtheway.domain.narrative.JournalEntry;
 import com.alongtheway.domain.narrative.NarrativeContent;
 import com.alongtheway.domain.player.Player;
@@ -20,7 +21,7 @@ public class GameSession {
     private World world;
     private Player player;
     private AssessmentEngine assessmentEngine;
-    private Map<String, Map<String, JournalEntry>> journalEntries;
+    private Map<String, JournalEntry> journalEntries;
     private LocalDateTime startedAt;
     private LocalDateTime savedAt;
 
@@ -32,13 +33,13 @@ public class GameSession {
      * @param world            the world
      * @param player           the player
      * @param assessmentEngine records the observations and builds the report
-     * @param journalEntries   the entry of each answer, by action and target ID
+     * @param journalEntries   the journal line of each clue, by key
      */
     public GameSession(
         World world,
         Player player,
         AssessmentEngine assessmentEngine,
-        Map<String, Map<String, JournalEntry>> journalEntries
+        Map<String, JournalEntry> journalEntries
     ) {
         this.sessionId = UUID.randomUUID();
         this.world = world;
@@ -88,6 +89,7 @@ public class GameSession {
      * Records an action the player did on a target in the current location.
      * A location has one answer.
      * After it, a later action that could have been an answer only shows a neutral line.
+     * Whatever the answer, the journal line of the target is added once.
      *
      * @param action   the action
      * @param targetId the ID of the target (a character or an item)
@@ -97,8 +99,9 @@ public class GameSession {
         Location location = this.player.getLocation();
         String locationId = location.getLocationId();
 
+        addJournalEntry(locationId, action, targetId);
+
         if (this.assessmentEngine.observe(locationId, action, targetId)) {
-            addJournalEntry(action, targetId);
             return;
         }
 
@@ -114,18 +117,21 @@ public class GameSession {
     }
 
     /**
-     * Adds the journal entry of an answer, if it has one.
+     * Adds the journal line of a clue.
      *
-     * @param action   the action
-     * @param targetId the ID of the target (a character or an item)
+     * @param locationId the ID of the current location
+     * @param action     the action
+     * @param targetId   the ID of the target (a character or an item)
      */
-    private void addJournalEntry(String action, String targetId) {
-        JournalEntry entry = this.journalEntries
-            .getOrDefault(action, Map.of())
-            .get(targetId);
+    private void addJournalEntry(String locationId, String action, String targetId) {
+        // find entry based on its key
+        String entryKey = JournalEntry.key(locationId, action, targetId);
+        JournalEntry entry = this.journalEntries.get(entryKey);
 
-        if (entry != null) {
-            this.player.getJournal().addEntry(entry);
+        // add entry to player's journal
+        Journal journal = this.player.getJournal();
+        if (entry != null && !journal.listEntries().contains(entry)) {
+            journal.addEntry(entry);
         }
     }
 

@@ -18,6 +18,18 @@ public class JournalEntry {
     }
 
     /**
+     * Builds the key for entry of a clue.
+     *
+     * @param locationId the ID of the location
+     * @param action     the action
+     * @param targetId   the ID of the target (a character or an item)
+     * @return the key - `location/action/target`
+     */
+    public static String key(String locationId, String action, String targetId) {
+        return locationId + "/" + action + "/" + targetId;
+    }
+
+    /**
      * Returns the content of this entry.
      *
      * @return the entry content
