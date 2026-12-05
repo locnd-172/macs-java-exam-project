@@ -14,7 +14,7 @@
         "north": "crossroads"
       },
       "responses": {
-        "arrival": "Daniel stacks crates beside the old van.\nA few things lie on the bench: a water bottle, a first-aid kit, a coil of rope, a pair of binoculars.\nA path climbs north behind the shed."
+        "arrival": "Daniel stacks crates beside the old van.\nA few things lie on the bench: a water bottle, a first-aid kit, a coil of rope, a pair of binoculars.\nA notice board hangs on the shed, and a path climbs north behind it."
       },
       "observations": {
         "take": {
@@ -167,6 +167,64 @@
             "examine": "A handwritten report from the weather station: clear above 2,000 m, about zero degrees at the top.\nIt is signed A. and numbered, like every morning before it."
           },
           "fixed": true
+        },
+        {
+          "id": "crates",
+          "name": "Crates",
+          "aliases": [
+            "crates",
+            "crate"
+          ],
+          "fixed": true,
+          "responses": {
+            "examine": "Wooden crates tied down with old straps.\nEach has a house name chalked on it."
+          }
+        },
+        {
+          "id": "van",
+          "name": "Van",
+          "aliases": [
+            "van",
+            "old van"
+          ],
+          "fixed": true,
+          "responses": {
+            "examine": "An old van with a dented door.\nIt has climbed this road many times."
+          }
+        },
+        {
+          "id": "bench",
+          "name": "Bench",
+          "aliases": [
+            "bench"
+          ],
+          "fixed": true,
+          "responses": {
+            "examine": "A plain wooden bench, worn smooth.\nA few things lie on it."
+          }
+        },
+        {
+          "id": "shed",
+          "name": "Shed",
+          "aliases": [
+            "shed"
+          ],
+          "fixed": true,
+          "responses": {
+            "examine": "A small shed with a tin roof.\nThe path starts behind it."
+          }
+        },
+        {
+          "id": "path",
+          "name": "Path",
+          "aliases": [
+            "path",
+            "dirt path"
+          ],
+          "fixed": true,
+          "responses": {
+            "examine": "A narrow dirt path, packed hard by many boots.\nIt climbs north."
+          }
         }
       ]
     },
@@ -182,58 +240,12 @@
         "northeast": "rocks"
       },
       "responses": {
-        "arrival": "The path splits in two: dark trees to the northwest, a stone stairway to the northeast.\nEmma sits on a rock between them, tying up a bundle.\nPast the fork, both ways lead up.",
+        "arrival": "The path splits in two: dark trees to the northwest, a stone stairway to the northeast.\nEmma sits on a rock between them, tying up a bundle.\nA signpost stands at the fork, and boot prints mark the ground.",
         "use/binoculars": "Far above, a small figure bends over the stairs.\nIn the forest, a narrow bridge hangs over a dark stream.",
         "use/rope": "You pull her torn strap tight with your rope.\nEmma says Alex mends the stairs most mornings."
       },
       "observations": {
-        "examine": {
-          "tracks": [
-            {
-              "dimension": "CURIOSITY",
-              "value": 4
-            },
-            {
-              "dimension": "INDEPENDENCE",
-              "value": 2
-            }
-          ],
-          "signpost": [
-            {
-              "dimension": "CAUTION",
-              "value": 3
-            },
-            {
-              "dimension": "RESPONSIBILITY",
-              "value": 2
-            }
-          ],
-          "bundle": [
-            {
-              "dimension": "CURIOSITY",
-              "value": 3
-            },
-            {
-              "dimension": "OPENNESS",
-              "value": 3
-            },
-            {
-              "dimension": "EMPATHY",
-              "value": 2
-            }
-          ]
-        },
         "use": {
-          "binoculars": [
-            {
-              "dimension": "CURIOSITY",
-              "value": 4
-            },
-            {
-              "dimension": "INDEPENDENCE",
-              "value": 3
-            }
-          ],
           "rope": [
             {
               "dimension": "SOCIABILITY",
@@ -288,7 +300,8 @@
           "aliases": [
             "tracks",
             "prints",
-            "footprints"
+            "footprints",
+            "boot prints"
           ],
           "responses": {
             "examine": "Boot prints climb the stairs, still sharp in the frost.\nNone lead into the forest."
@@ -318,6 +331,43 @@
             "examine": "A tag reads: For Andy, tea, bread and letters.\nBelow, in pencil: frost on the upper stairs since Tuesday."
           },
           "fixed": true
+        },
+        {
+          "id": "trees",
+          "name": "Trees",
+          "aliases": [
+            "trees",
+            "tree"
+          ],
+          "fixed": true,
+          "responses": {
+            "examine": "Dark trees close over the path.\nIt is quiet in there."
+          }
+        },
+        {
+          "id": "stairway",
+          "name": "Stairway",
+          "aliases": [
+            "stairway",
+            "stairs",
+            "steps",
+            "stone stairway"
+          ],
+          "fixed": true,
+          "responses": {
+            "examine": "Worn stone steps climb the slope.\nThey look old and well used."
+          }
+        },
+        {
+          "id": "rock",
+          "name": "Rock",
+          "aliases": [
+            "rock"
+          ],
+          "fixed": true,
+          "responses": {
+            "examine": "A flat gray rock at the fork.\nEmma uses it as a seat."
+          }
         }
       ]
     },
@@ -332,9 +382,9 @@
         "northeast": "station"
       },
       "responses": {
-        "arrival": "The log bridge is cracked through the middle.\nThree broken logs lie in the water below.\nPlanks and a heap of flat stones lie on the bank.",
-        "use/rope": "You throw a loop over a stump on the far bank and pull it tight.\nHand over hand, you cross with dry boots.",
-        "use/binoculars": "Upstream, flat stones lie in a shallow row.\nThe far bank looks firm there.",
+        "arrival": "The log bridge is cracked through the middle.\nThree broken logs lie in the stream below.\nPlanks and a heap of flat stones lie on the bank.",
+        "use/rope": "You throw a loop over a stump on the far bank and pull it tight.\nHand over hand, you cross with dry boots, and the path leads on to the weather station.",
+        "use/binoculars": "Upstream, flat stones lie in a shallow row.\nThe far bank looks firm there, and the path leads on to the weather station.",
         "use/firstaid": "You clean a small scrape on your hand and wrap it.\nIt is nothing, but it feels better.",
         "use/water": "You drink slowly and rinse the mud from your hands.\nYour breathing steadies."
       },
@@ -364,20 +414,6 @@
               "value": 2
             }
           ],
-          "binoculars": [
-            {
-              "dimension": "CURIOSITY",
-              "value": 3
-            },
-            {
-              "dimension": "OPENNESS",
-              "value": 2
-            },
-            {
-              "dimension": "CAUTION",
-              "value": 2
-            }
-          ],
           "firstaid": [
             {
               "dimension": "RESPONSIBILITY",
@@ -398,32 +434,6 @@
               "value": 2
             }
           ]
-        },
-        "examine": {
-          "logs": [
-            {
-              "dimension": "CURIOSITY",
-              "value": 3
-            },
-            {
-              "dimension": "OPENNESS",
-              "value": 4
-            }
-          ],
-          "stream": [
-            {
-              "dimension": "CURIOSITY",
-              "value": 4
-            },
-            {
-              "dimension": "CAUTION",
-              "value": 3
-            },
-            {
-              "dimension": "INDEPENDENCE",
-              "value": 2
-            }
-          ]
         }
       },
       "items": [
@@ -433,7 +443,8 @@
           "aliases": [
             "plank",
             "board",
-            "wood"
+            "wood",
+            "planks"
           ],
           "responses": {
             "examine": "A short plank, cracked at one end.",
@@ -473,7 +484,7 @@
             "creek"
           ],
           "responses": {
-            "examine": "The water is fast and cold at the bridge.\nUpstream it spreads out, shallow over flat stones."
+            "examine": "The water is fast and cold at the bridge.\nUpstream it spreads out, shallow over flat stones, and the path leads on to the weather station."
           },
           "fixed": true
         },
@@ -488,6 +499,17 @@
             "examine": "Flat gray stones, smooth with frost.\nThey look slippery to stand on."
           },
           "fixed": true
+        },
+        {
+          "id": "bank",
+          "name": "Bank",
+          "aliases": [
+            "bank"
+          ],
+          "fixed": true,
+          "responses": {
+            "examine": "The bank is muddy and cold.\nThe planks and stones lie on it."
+          }
         }
       ]
     },
@@ -503,8 +525,8 @@
         "northwest": "station"
       },
       "responses": {
-        "arrival": "One step of the stone stairs has slid away.\nAlex, the district path worker, is trying to hold a new stone and the lever at once.\nA loose stone lies nearby.",
-        "use/rope": "You loop the rope around the new stone and haul as Alex guides it with the lever.\nIt drops into place.",
+        "arrival": "One step of the stone stairs has slid away, leaving a gap.\nAlex, the district path worker, is trying to hold a new stone and the lever at once.\nA loose stone lies nearby, and Alex's hammer rests on the stairs.",
+        "use/rope": "You loop the rope around the new stone and haul as Alex guides it with the lever.\nIt drops into place, and the stairs lead on to the weather station.",
         "use/binoculars": "You study the slope below the gap.\nThe gravel looks loose and ready to slide.",
         "use/firstaid": "You wrap a bandage around Alex's split knuckle.\nHe looks at it as if he had not noticed.",
         "use/water": "You hold out your bottle, and Alex drinks without a word.\nHe hands it back with a nod."
@@ -551,20 +573,6 @@
               "value": 3
             }
           ],
-          "binoculars": [
-            {
-              "dimension": "CURIOSITY",
-              "value": 3
-            },
-            {
-              "dimension": "OPENNESS",
-              "value": 2
-            },
-            {
-              "dimension": "CAUTION",
-              "value": 2
-            }
-          ],
           "firstaid": [
             {
               "dimension": "EMPATHY",
@@ -589,32 +597,6 @@
               "value": 3
             }
           ]
-        },
-        "examine": {
-          "hammer": [
-            {
-              "dimension": "CURIOSITY",
-              "value": 3
-            },
-            {
-              "dimension": "OPENNESS",
-              "value": 4
-            },
-            {
-              "dimension": "EMPATHY",
-              "value": 2
-            }
-          ],
-          "gap": [
-            {
-              "dimension": "CURIOSITY",
-              "value": 4
-            },
-            {
-              "dimension": "CAUTION",
-              "value": 2
-            }
-          ]
         }
       },
       "characters": [
@@ -629,7 +611,7 @@
           "responses": {
             "encounter": "Alex grunts and wedges the lever under the stone.",
             "default": "Alex wipes his forehead and keeps working.",
-            "help": "You grip the stone while Alex works the lever.\nIt settles into place with a soft thud, and he nods."
+            "help": "You grip the stone while Alex works the lever.\nIt settles into place with a soft thud, and the stairs lead on to the weather station."
           }
         }
       ],
@@ -669,6 +651,31 @@
             "examine": "Notches are cut into the handle, each with a year and a word.\nThe words are: fell, cracked, slipped, held."
           },
           "fixed": true
+        },
+        {
+          "id": "stairs",
+          "name": "Stairs",
+          "aliases": [
+            "stairs",
+            "stone stairs",
+            "steps"
+          ],
+          "fixed": true,
+          "responses": {
+            "examine": "Worn stone stairs climb the hillside.\nOne step is missing."
+          }
+        },
+        {
+          "id": "lever",
+          "name": "Lever",
+          "aliases": [
+            "lever",
+            "bar"
+          ],
+          "fixed": true,
+          "responses": {
+            "examine": "A long iron lever.\nIts end is wedged under the new stone."
+          }
         }
       ]
     },
@@ -681,28 +688,12 @@
       ],
       "is_exit": true,
       "responses": {
-        "arrival": "Frost whitens every instrument.\nAndy brushes it off a gauge with a sleeve and leans close to read.\nA logbook lies open on the table, waiting for the number.",
+        "arrival": "Frost whitens every instrument.\nAndy brushes it off a gauge with a sleeve and leans close to read.\nA logbook lies open on the table, waiting for the number, and a hand lamp stands beside it.",
         "use/rope": "You tie the lamp to the post so it hangs over the gauge.\nAndy's hands are free for the first time this morning.",
         "use/firstaid": "You wrap a bandage around Andy's cracked fingers.\nAndy laughs and says it happens every winter.",
         "use/binoculars": "Far below, the village is a gray smudge.\nAt its edge, a tiny white square: the board."
       },
       "observations": {
-        "examine": {
-          "gauge": [
-            {
-              "dimension": "CURIOSITY",
-              "value": 3
-            },
-            {
-              "dimension": "RESPONSIBILITY",
-              "value": 3
-            },
-            {
-              "dimension": "INDEPENDENCE",
-              "value": 2
-            }
-          ]
-        },
         "assist": {
           "andy": [
             {
@@ -745,20 +736,6 @@
             },
             {
               "dimension": "OPENNESS",
-              "value": 2
-            }
-          ],
-          "binoculars": [
-            {
-              "dimension": "OPENNESS",
-              "value": 4
-            },
-            {
-              "dimension": "SOCIABILITY",
-              "value": 3
-            },
-            {
-              "dimension": "CURIOSITY",
               "value": 2
             }
           ]
@@ -816,6 +793,40 @@
             "examine": "Pages of numbers in one careful hand, year after year.\nNo day is left blank."
           },
           "fixed": true
+        },
+        {
+          "id": "table",
+          "name": "Table",
+          "aliases": [
+            "table"
+          ],
+          "fixed": true,
+          "responses": {
+            "examine": "A plain wooden table covered with notes.\nThe logbook lies in the middle, beside a small radio."
+          }
+        },
+        {
+          "id": "frost",
+          "name": "Frost",
+          "aliases": [
+            "frost"
+          ],
+          "fixed": true,
+          "responses": {
+            "examine": "A thin white frost covers every surface.\nIt melts slowly in the morning light."
+          }
+        },
+        {
+          "id": "lamp",
+          "name": "Lamp",
+          "aliases": [
+            "lamp",
+            "hand lamp"
+          ],
+          "fixed": true,
+          "responses": {
+            "examine": "A small hand lamp with a worn handle.\nIt lights the gauge in the early dark."
+          }
         }
       ]
     }
