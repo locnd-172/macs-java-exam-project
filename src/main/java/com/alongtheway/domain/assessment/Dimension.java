@@ -7,7 +7,9 @@ import com.alongtheway.config.enums.AssessmentDimension;
  */
 public class Dimension {
 
+    // Assessment dimension associated with this observation.
     private final AssessmentDimension dimension;
+    // Observed value for the assessment dimension.
     private final int value;
 
     /**

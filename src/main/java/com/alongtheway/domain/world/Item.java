@@ -11,10 +11,19 @@ import java.util.UUID;
  */
 public class Item {
 
+    // Unique identifier of the item.
     private final String itemId;
+
+    // Name of the item.
     private String name;
+
+    // Description of the item.
     private String description;
+
+    // Alternative names used to identify the item.
     private List<String> aliases = new ArrayList<>();
+
+    // Indicates whether the item stays in its location and cannot be picked up.
     private boolean fixed;
 
     /**

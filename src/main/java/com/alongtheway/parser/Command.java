@@ -5,7 +5,11 @@ package com.alongtheway.parser;
  * Stores the command verb and its target text.
  */
 public class Command {
+
+    // Verb that determines the action requested by the player.
     private final CommandVerb verb;
+
+    // Target text supplied after the command verb.
     private final String target;
 
     /**

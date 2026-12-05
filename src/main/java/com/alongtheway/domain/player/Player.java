@@ -11,10 +11,15 @@ import com.alongtheway.domain.world.Location;
  */
 public class Player {
 
+    // Unique identifier of the player.
     private String playerId;
+    // Name of the player.
     private String name;
+    // Location where the player is currently present.
     private Location location;
+    // Items currently carried by the player.
     private Inventory inventory;
+    // Journal containing entries discovered by the player.
     private Journal journal;
 
     /**

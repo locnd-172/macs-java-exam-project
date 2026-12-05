@@ -9,7 +9,7 @@ import com.alongtheway.parser.Command;
  * Displays the entries discovered by the player.
  */
 public class JournalAction implements Action {
-
+    // Command entered by the player.
     private final Command command;
 
     /**

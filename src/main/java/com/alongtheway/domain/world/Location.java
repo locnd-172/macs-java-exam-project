@@ -13,14 +13,31 @@ import java.util.Map;
  */
 public class Location {
 
+    // Unique identifier of the location.
     private final String locationId;
+
+    // Name of the location.
     private String name;
+
+    // Description of the location.
     private String description;
+
+    // Alternative names used to identify the location.
     private List<String> aliases = new ArrayList<>();
+
+    // Connections to other locations in each direction.
     private Map<Direction, Location> links = new EnumMap<>(Direction.class);
+
+    // Characters currently present at this location.
     private List<Character> characters = new ArrayList<>();
+
+    // Items currently available at this location.
     private List<Item> items = new ArrayList<>();
+
+    // Indicates whether this is the starting location of the game.
     private boolean isStart;
+
+    // Indicates whether this location is an exit from the game.
     private boolean isExit;
 
     /**

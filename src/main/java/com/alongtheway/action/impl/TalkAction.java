@@ -12,9 +12,12 @@ import com.alongtheway.parser.Command;
  * Handles talking to characters in the current location.
  */
 public class TalkAction implements Action {
+    // Name of the action recorded in the player's observations.
     private static final String OBSERVED_ACTION = "talk";
 
+    // Command entered by the player containing the character and topic.
     private final Command command;
+    // Narrative content used to generate the character's response.
     private final NarrativeContent content;
 
     /**

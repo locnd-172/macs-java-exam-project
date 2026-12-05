@@ -10,8 +10,11 @@ import java.util.Map;
  */
 public class Archetype {
 
+    // Name of the player archetype.
     private String name;
+    // Description of the player archetype.
     private String description;
+    // Weights assigned to each assessment dimension.
     private Map<AssessmentDimension, Double> weights;
 
     /**
@@ -76,7 +79,6 @@ public class Archetype {
         }
 
         return sumDimensionWeights == 0
-
                ? midScore
                : sumDimensionScores / sumDimensionWeights;
     }

@@ -18,12 +18,22 @@ import static com.alongtheway.repository.JsonUtils.text;
  */
 public class ObservationRepository {
 
+    // JSON key for the list of locations.
     private static final String LOCATIONS = "locations";
+
+    // JSON key for a location's unique identifier.
     private static final String ID = "id";
+
+    // JSON key containing the observation definitions.
     private static final String OBSERVATIONS = "observations";
+
+    // JSON key identifying the assessment dimension.
     private static final String DIMENSION = "dimension";
+
+    // JSON key containing the value assigned to a dimension.
     private static final String VALUE = "value";
 
+    // Root node containing the world data loaded from JSON.
     private final JsonNode root;
 
     /**

@@ -12,8 +12,10 @@ import com.alongtheway.parser.Command;
  * Handles picking up items from the current location.
  */
 public class TakeAction implements Action {
+    // Name of the action recorded in the player's observations.
     private static final String OBSERVED_ACTION = "take";
 
+    // Command entered by the player containing the item to pick up.
     private final Command command;
 
     /**

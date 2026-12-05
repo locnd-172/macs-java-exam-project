@@ -15,11 +15,19 @@ import static com.alongtheway.repository.JsonUtils.text;
  */
 public class JournalRepository {
 
+    // JSON key for the location where an entry is discovered.
     private static final String LOCATION = "location";
+
+    // JSON key for the action associated with an entry.
     private static final String ACTION = "action";
+
+    // JSON key for the target associated with an entry.
     private static final String TARGET = "target";
+
+    // JSON key containing the journal entry text.
     private static final String CONTENT = "content";
 
+    // Root node containing the journal data loaded from JSON.
     private final JsonNode root;
 
     /**

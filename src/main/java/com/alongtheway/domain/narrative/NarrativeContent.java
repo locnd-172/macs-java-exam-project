@@ -13,16 +13,26 @@ import java.util.Map;
  * Stores the narrative responses for locations, characters, and items.
  */
 public class NarrativeContent {
+    // Key used to identify responses shown after an event.
     public static final String AFTER = "after";
+    // Key used for location arrival responses.
     private static final String ARRIVAL = "arrival";
+    // Key used for item examination responses.
     private static final String EXAMINE = "examine";
+    // Key used for character encounter responses.
     private static final String ENCOUNTER = "encounter";
+    // Key used for default character responses.
     private static final String DEFAULT = "default";
 
+    // Text displayed when the game starts.
     private final String intro;
+    // Text displayed when the game ends.
     private final String ending;
+    // Narrative responses associated with each location.
     private final Map<String, Map<String, String>> locationResponses;
+    // Narrative responses associated with each character.
     private final Map<String, Map<String, String>> characterResponses;
+    // Narrative responses associated with each item.
     private final Map<String, Map<String, String>> itemResponses;
 
     /**

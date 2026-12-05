@@ -18,10 +18,16 @@ import static com.alongtheway.repository.JsonUtils.text;
  */
 public class ArchetypeRepository {
 
+    // JSON key for the archetype's name.
     private static final String NAME = "name";
+
+    // JSON key for the archetype's description.
     private static final String DESCRIPTION = "description";
+
+    // JSON key for the archetype's assessment weights.
     private static final String WEIGHTS = "weights";
 
+    // Root node containing the archetype data loaded from the JSON file.
     private final JsonNode root;
 
     /**

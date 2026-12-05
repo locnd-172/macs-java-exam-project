@@ -17,8 +17,13 @@ import java.util.Map;
  */
 public class AssessmentEngine {
 
+    // Archetypes used to determine the player's assessment result.
     private final List<Archetype> archetypes;
+
+    // Observation definitions organised by location, action, and target.
     private final Map<String, Map<String, Map<String, List<Dimension>>>> observations;
+
+    // Observations recorded from the player's actions.
     private final List<ObservationRecord> records = new ArrayList<>();
 
     /**
