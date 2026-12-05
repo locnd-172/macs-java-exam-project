@@ -333,8 +333,8 @@
       },
       "responses": {
         "arrival": "The log bridge is cracked through the middle.\nThree broken logs lie in the water below.\nPlanks and a heap of flat stones lie on the bank.",
-        "use/rope": "You throw a loop over a stump on the far bank and pull it tight.\nHand over hand, you cross with dry boots.",
-        "use/binoculars": "Upstream, flat stones lie in a shallow row.\nThe far bank looks firm there.",
+        "use/rope": "You throw a loop over a stump on the far bank and pull it tight.\nHand over hand, you cross with dry boots, and the path leads on to the weather station.",
+        "use/binoculars": "Upstream, flat stones lie in a shallow row.\nThe far bank looks firm there, and the path leads on to the weather station.",
         "use/firstaid": "You clean a small scrape on your hand and wrap it.\nIt is nothing, but it feels better.",
         "use/water": "You drink slowly and rinse the mud from your hands.\nYour breathing steadies."
       },
@@ -473,7 +473,7 @@
             "creek"
           ],
           "responses": {
-            "examine": "The water is fast and cold at the bridge.\nUpstream it spreads out, shallow over flat stones."
+            "examine": "The water is fast and cold at the bridge.\nUpstream it spreads out, shallow over flat stones, and the path leads on to the weather station."
           },
           "fixed": true
         },
@@ -504,7 +504,7 @@
       },
       "responses": {
         "arrival": "One step of the stone stairs has slid away.\nAlex, the district path worker, is trying to hold a new stone and the lever at once.\nA loose stone lies nearby.",
-        "use/rope": "You loop the rope around the new stone and haul as Alex guides it with the lever.\nIt drops into place.",
+        "use/rope": "You loop the rope around the new stone and haul as Alex guides it with the lever.\nIt drops into place, and the stairs lead on to the weather station.",
         "use/binoculars": "You study the slope below the gap.\nThe gravel looks loose and ready to slide.",
         "use/firstaid": "You wrap a bandage around Alex's split knuckle.\nHe looks at it as if he had not noticed.",
         "use/water": "You hold out your bottle, and Alex drinks without a word.\nHe hands it back with a nod."
@@ -629,7 +629,7 @@
           "responses": {
             "encounter": "Alex grunts and wedges the lever under the stone.",
             "default": "Alex wipes his forehead and keeps working.",
-            "help": "You grip the stone while Alex works the lever.\nIt settles into place with a soft thud, and he nods."
+            "help": "You grip the stone while Alex works the lever.\nIt settles into place with a soft thud, and the stairs lead on to the weather station."
           }
         }
       ],
