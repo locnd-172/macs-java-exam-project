@@ -40,15 +40,15 @@ public abstract class MessageConstants {
 
     public static final String HELP_COMMANDS = """
         You can try commands such as:
-          go to <place>               e.g. go to the cafe
+          go to <place>               e.g. go to the crossroads
           go <direction>              e.g. go north, go south-east
           look                        e.g. look, look around
-          examine <thing or person>   e.g. examine notice board
-          talk to <person>            e.g. talk to Emma about the journal
-          help <person>               e.g. help the gardener
-          take <item>                 e.g. take journal
-          drop <item>                 e.g. drop journal
-          use <item>                  e.g. use old key
+          examine <thing or person>   e.g. examine rope
+          talk to <person>            e.g. talk to Daniel
+          help <person>               e.g. help Daniel
+          take <item>                 e.g. take rope
+          drop <item>                 e.g. drop rope
+          use <item>                  e.g. use binoculars
           journal                     e.g. journal
           inventory                   e.g. inventory, i
           quit                        leaves the game for the main menu, e.g. quit, exit
