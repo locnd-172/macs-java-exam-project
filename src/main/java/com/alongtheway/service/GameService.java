@@ -37,37 +37,59 @@ public class GameService {
         FINISHED
     }
 
-    // Parses the commands entered by the player.
+    /**
+     * Parses the commands entered by the player.
+     */
     private final CommandParser parser = new CommandParser();
 
-    // Creates the actions corresponding to player commands.
+    /**
+     * Creates the actions corresponding to player commands.
+     */
     private final ActionFactory actionFactory;
 
-    // Loads the game world and its locations.
+    /**
+     * Loads the game world and its locations.
+     */
     private final WorldRepository worldRepository;
 
-    // Contains the available assessment archetypes.
+    /**
+     * Contains the available assessment archetypes.
+     */
     private final List<Archetype> archetypes;
 
-    // Loads the assessment observation definitions.
+    /**
+     * Loads the assessment observation definitions.
+     */
     private final ObservationRepository observationRepository;
 
-    // Contains the journal entries available in the game.
+    /**
+     * Contains the journal entries available in the game.
+     */
     private final Map<String, JournalEntry> journalEntries;
 
-    // Provides the introduction, ending, and narrative responses.
+    /**
+     * Provides the introduction, ending, and narrative responses.
+     */
     private final NarrativeContent content;
 
-    // Handles saving and retrieving game sessions.
+    /**
+     * Handles saving and retrieving game sessions.
+     */
     private final SessionRepository sessionRepository;
 
-    // Tracks the current state of the game.
+    /**
+     * Tracks the current state of the game.
+     */
     private State state = State.NO_GAME;
 
-    // Stores the name entered by the player.
+    /**
+     * Stores the name entered by the player.
+     */
     private String playerName;
 
-    // Holds the current game session.
+    /**
+     * Holds the current game session.
+     */
     private GameSession session;
 
     /**

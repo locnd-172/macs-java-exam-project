@@ -10,9 +10,14 @@ import java.util.Map;
  */
 public class AssessmentReport {
 
-    // Archetype assigned to the player based on the assessment.
+    /**
+     * Archetype assigned to the player based on the assessment.
+     */
     private final Archetype archetype;
-    // Scores recorded for each assessment dimension.
+
+    /**
+     * Scores recorded for each assessment dimension.
+     */
     private final Map<AssessmentDimension, Double> scores;
 
     /**

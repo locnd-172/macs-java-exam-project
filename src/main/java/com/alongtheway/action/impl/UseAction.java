@@ -13,14 +13,17 @@ import com.alongtheway.parser.Command;
  * Handles using an item from the player's inventory.
  */
 public class UseAction implements Action {
-    // Topic used when generating the item's response.
     private static final String USE_TOPIC = "use";
-    // Name of the action recorded in the player's observations.
     private static final String OBSERVED_ACTION = "use";
 
-    // Command entered by the player containing the item to use.
+    /**
+     * Command entered by the player containing the item to use.
+     */
     private final Command command;
-    // Narrative content used to generate the item's response.
+
+    /**
+     * Narrative content used to generate the item's response.
+     */
     private final NarrativeContent content;
 
     /**

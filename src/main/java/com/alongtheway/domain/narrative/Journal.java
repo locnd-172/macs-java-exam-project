@@ -10,7 +10,10 @@ import java.util.List;
  * The player can add entries and review them later.
  */
 public class Journal {
-    // Journal entries discovered and collected by the player.
+
+    /**
+     * Journal entries discovered and collected by the player.
+     */
     private List<JournalEntry> entries;
 
     /**

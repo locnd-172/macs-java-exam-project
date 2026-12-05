@@ -6,10 +6,14 @@ package com.alongtheway.parser;
  */
 public class Command {
 
-    // Verb that determines the action requested by the player.
+    /**
+     * Verb that determines the action requested by the player.
+     */
     private final CommandVerb verb;
 
-    // Target text supplied after the command verb.
+    /**
+     * Target text supplied after the command verb.
+     */
     private final String target;
 
     /**

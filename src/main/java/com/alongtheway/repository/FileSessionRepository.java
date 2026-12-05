@@ -11,7 +11,9 @@ import java.util.List;
  */
 public class FileSessionRepository implements SessionRepository {
 
-    // Directory where game session save files are stored.
+    /**
+     * Directory where game session save files are stored.
+     */
     private Path directory;
 
     /**

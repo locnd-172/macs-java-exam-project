@@ -14,37 +14,29 @@ import static com.alongtheway.repository.JsonUtils.*;
  */
 public class WorldRepository {
 
-    // Root node containing the world data loaded from JSON.
+    /**
+     * Root node containing the world data loaded from JSON.
+     */
     private final JsonNode root;
 
-    // JSON key for the list of locations.
     private static final String LOCATIONS = "locations";
 
-    // JSON key for the characters inside a location.
     private static final String CHARACTERS = "characters";
 
-    // JSON key for the items inside a location.
     private static final String ITEMS = "items";
 
-    // JSON key for an entity's unique identifier.
     private static final String ID = "id";
 
-    // JSON key for an entity's name.
     private static final String NAME = "name";
 
-    // JSON key containing the links between locations.
     private static final String LINKS = "links";
 
-    // JSON key containing alternative names for an entity.
     private static final String ALIASES = "aliases";
 
-    // JSON key indicating whether a location is the starting location.
     private static final String IS_START = "is_start";
 
-    // JSON key indicating whether a location is an exit.
     private static final String IS_EXIT = "is_exit";
 
-    // JSON key indicating whether an item is fixed in its location.
     private static final String FIXED = "fixed";
 
     /**

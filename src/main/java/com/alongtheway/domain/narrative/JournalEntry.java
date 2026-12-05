@@ -5,7 +5,10 @@ package com.alongtheway.domain.narrative;
  * Each entry contains some content.
  */
 public class JournalEntry {
-    // Text content stored in this journal entry.
+
+    /**
+     * Text content stored in this journal entry.
+     */
     private String content;
 
     /**

@@ -15,12 +15,16 @@ import com.alongtheway.util.TextUtils;
  * Handles the examine command.
  */
 public class ExamineAction implements Action {
-    // Name of the action recorded in the player's observations.
     private static final String OBSERVED_ACTION = "examine";
 
-    // Command received from the player containing the target to examine.
+    /**
+     * Command received from the player containing the target to examine.
+     */
     private final Command command;
-    // Narrative content used to generate descriptions.
+
+    /**
+     * Narrative content used to generate descriptions.
+     */
     private final NarrativeContent content;
 
     /**

@@ -18,7 +18,9 @@ public enum Direction {
     SOUTHEAST("southeast", "south east", "se"),
     SOUTHWEST("southwest", "south west", "sw");
 
-    // Names and abbreviations used to identify this direction.
+    /**
+     * Names and abbreviations used to identify this direction.
+     */
     private final Set<String> names;
 
     Direction(String... names) {

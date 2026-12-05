@@ -12,14 +12,17 @@ import com.alongtheway.parser.Command;
  * Handles the assist command.
  */
 public class AssistAction implements Action {
-    // Topic used when requesting help from a character.
     private static final String HELP_TOPIC = "help";
-    // Action name recorded in the player's observations.
     private static final String OBSERVED_ACTION = "assist";
 
-    // Command received from the player.
+    /**
+     * Command received from the player.
+     */
     private final Command command;
-    // Narrative content used to generate character responses.
+
+    /**
+     * Narrative content used to generate character responses.
+     */
     private final NarrativeContent content;
 
     /**

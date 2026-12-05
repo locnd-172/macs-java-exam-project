@@ -16,7 +16,6 @@ import java.util.Map;
  */
 final class JsonUtils {
 
-    // ObjectMapper used to read and process JSON data.
     private static final ObjectMapper MAPPER = new ObjectMapper();
 
     /**

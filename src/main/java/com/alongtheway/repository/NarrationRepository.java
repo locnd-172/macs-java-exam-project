@@ -16,28 +16,23 @@ import static com.alongtheway.repository.JsonUtils.textMap;
  */
 public class NarrationRepository {
 
-    // JSON key for the introduction text.
     private static final String INTRO = "intro";
 
-    // JSON key for the ending text.
     private static final String ENDING = "ending";
 
-    // JSON key for the list of locations.
     private static final String LOCATIONS = "locations";
 
-    // JSON key for the characters inside a location.
     private static final String CHARACTERS = "characters";
 
-    // JSON key for the items inside a location.
     private static final String ITEMS = "items";
 
-    // JSON key for an entry's unique identifier.
     private static final String ID = "id";
 
-    // JSON key containing the narrative responses.
     private static final String RESPONSES = "responses";
 
-    // Root node containing the world data loaded from JSON.
+    /**
+     * Root node containing the world data loaded from JSON.
+     */
     private final JsonNode root;
 
     /**

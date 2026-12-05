@@ -13,9 +13,15 @@ import com.alongtheway.parser.Command;
  * Handles moving the player to another location.
  */
 public class MoveAction implements Action {
-    // Command entered by the player containing the destination.
+
+    /**
+     * Command entered by the player containing the destination.
+     */
     private final Command command;
-    // Narrative content used to display the arrival message.
+
+    /**
+     * Narrative content used to display the arrival message.
+     */
     private final NarrativeContent content;
 
     /**

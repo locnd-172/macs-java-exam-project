@@ -9,10 +9,14 @@ import java.util.Map;
  */
 public class World {
 
-    // All locations in the world, stored using their unique IDs.
+    /**
+     * All locations in the world, stored using their unique IDs.
+     */
     private final Map<String, Location> locations = new LinkedHashMap<>();
 
-    // Location where a new game session begins.
+    /**
+     * Location where a new game session begins.
+     */
     private Location startingLocation;
 
     /**

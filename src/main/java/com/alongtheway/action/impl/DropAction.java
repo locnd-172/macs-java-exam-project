@@ -12,10 +12,11 @@ import com.alongtheway.parser.Command;
  * Handles dropping an item from the player's inventory.
  */
 public class DropAction implements Action {
-    // Name of the action recorded in the player's observations.
     private static final String OBSERVED_ACTION = "drop";
 
-    // Command received from the player containing the item to drop.
+    /**
+     * Command received from the player containing the item to drop.
+     */
     private final Command command;
 
     /**

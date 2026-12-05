@@ -8,10 +8,14 @@ import com.alongtheway.parser.MenuOption;
  */
 public class GameMenu {
 
-    // Service responsible for starting, loading, and running games.
+    /**
+     * Service responsible for starting, loading, and running games.
+     */
     private final GameService gameService;
 
-    // Tracks whether the program should continue running.
+    /**
+     * Tracks whether the program should continue running.
+     */
     private boolean running = true;
 
     /**
