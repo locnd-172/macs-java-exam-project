@@ -8,9 +8,24 @@ import java.util.UUID;
 
 public class Character {
 
+    /**
+     * Unique identifier of the character.
+     */
     private final String characterId;
+
+    /**
+     * Name of the character.
+     */
     private String name;
+
+    /**
+     * Description of the character.
+     */
     private String description;
+
+    /**
+     * Alternative names used to identify the character.
+     */
     private List<String> aliases = new ArrayList<>();
 
     /**

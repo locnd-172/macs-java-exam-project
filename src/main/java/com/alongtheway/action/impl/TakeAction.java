@@ -14,6 +14,9 @@ import com.alongtheway.parser.Command;
 public class TakeAction implements Action {
     private static final String OBSERVED_ACTION = "take";
 
+    /**
+     * Command entered by the player containing the item to pick up.
+     */
     private final Command command;
 
     /**

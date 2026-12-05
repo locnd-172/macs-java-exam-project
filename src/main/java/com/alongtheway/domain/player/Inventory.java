@@ -11,6 +11,9 @@ import java.util.List;
  */
 public class Inventory {
 
+    /**
+     * Items currently held by the player.
+     */
     private List<Item> items;
 
     /**

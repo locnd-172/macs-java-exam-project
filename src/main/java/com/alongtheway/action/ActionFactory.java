@@ -8,6 +8,10 @@ import com.alongtheway.parser.Command;
  * Creates actions based on the command entered by the player.
  */
 public class ActionFactory {
+
+    /**
+     * Narrative content passed to actions that display story responses.
+     */
     private final NarrativeContent content;
 
     /**

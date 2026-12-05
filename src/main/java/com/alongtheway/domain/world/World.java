@@ -8,7 +8,15 @@ import java.util.Map;
  * Represents the game world and manages its locations.
  */
 public class World {
+
+    /**
+     * All locations in the world, stored using their unique IDs.
+     */
     private final Map<String, Location> locations = new LinkedHashMap<>();
+
+    /**
+     * Location where a new game session begins.
+     */
     private Location startingLocation;
 
     /**

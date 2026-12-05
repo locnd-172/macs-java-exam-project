@@ -16,7 +16,14 @@ public class UseAction implements Action {
     private static final String USE_TOPIC = "use";
     private static final String OBSERVED_ACTION = "use";
 
+    /**
+     * Command entered by the player containing the item to use.
+     */
     private final Command command;
+
+    /**
+     * Narrative content used to generate the item's response.
+     */
     private final NarrativeContent content;
 
     /**

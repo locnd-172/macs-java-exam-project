@@ -23,7 +23,9 @@ public class ObservationRepository {
     private static final String OBSERVATIONS = "observations";
     private static final String DIMENSION = "dimension";
     private static final String VALUE = "value";
-
+    /**
+     * Root node containing the world data loaded from JSON.
+     */
     private final JsonNode root;
 
     /**

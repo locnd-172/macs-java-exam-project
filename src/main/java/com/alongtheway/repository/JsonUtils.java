@@ -17,7 +17,6 @@ import java.util.Map;
 final class JsonUtils {
 
     private static final ObjectMapper MAPPER = new ObjectMapper();
-
     /**
      * Prevents creating instances of this utility class.
      */

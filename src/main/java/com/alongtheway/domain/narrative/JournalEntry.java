@@ -8,6 +8,9 @@ import com.alongtheway.config.GameConstants;
  */
 public class JournalEntry {
 
+    /**
+     * Text content stored in this journal entry.
+     */
     private String content;
 
     /**

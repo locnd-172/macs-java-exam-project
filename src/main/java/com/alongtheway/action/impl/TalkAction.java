@@ -14,7 +14,14 @@ import com.alongtheway.parser.Command;
 public class TalkAction implements Action {
     private static final String OBSERVED_ACTION = "talk";
 
+    /**
+     * Command entered by the player containing the character and topic.
+     */
     private final Command command;
+
+    /**
+     * Narrative content used to generate the character's response.
+     */
     private final NarrativeContent content;
 
     /**

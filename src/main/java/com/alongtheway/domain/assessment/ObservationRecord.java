@@ -7,9 +7,24 @@ import java.util.List;
  */
 public class ObservationRecord {
 
+    /**
+     * ID of the location where the action was performed.
+     */
     private final String locationId;
+
+    /**
+     * Action performed by the player.
+     */
     private final String action;
+
+    /**
+     * ID of the character or item involved in the action.
+     */
     private final String targetId;
+
+    /**
+     * Assessment dimensions recorded for the action.
+     */
     private final List<Dimension> dimensions;
 
     /**

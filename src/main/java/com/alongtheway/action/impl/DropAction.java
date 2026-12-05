@@ -14,6 +14,9 @@ import com.alongtheway.parser.Command;
 public class DropAction implements Action {
     private static final String OBSERVED_ACTION = "drop";
 
+    /**
+     * Command received from the player containing the item to drop.
+     */
     private final Command command;
 
     /**

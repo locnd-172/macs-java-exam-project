@@ -15,7 +15,14 @@ public class AssistAction implements Action {
     private static final String HELP_TOPIC = "help";
     private static final String OBSERVED_ACTION = "assist";
 
+    /**
+     * Command received from the player.
+     */
     private final Command command;
+
+    /**
+     * Narrative content used to generate character responses.
+     */
     private final NarrativeContent content;
 
     /**

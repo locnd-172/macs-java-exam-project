@@ -17,14 +17,44 @@ import com.alongtheway.domain.world.World;
  */
 public class GameSession {
 
+    /**
+     * Unique identifier of the game session.
+     */
     private UUID sessionId;
+
+    /**
+     * World containing all locations and their connections.
+     */
     private World world;
+
+    /**
+     * Player participating in this game session.
+     */
     private Player player;
+
+    /**
+     * Engine responsible for recording actions and generating assessment reports.
+     */
     private AssessmentEngine assessmentEngine;
+
+    /**
+     * Journal entries indexed by their unique keys.
+     */
     private Map<String, JournalEntry> journalEntries;
+
+    /**
+     * Date and time when the game session started.
+     */
     private LocalDateTime startedAt;
+
+    /**
+     * Date and time when the game session was last saved.
+     */
     private LocalDateTime savedAt;
 
+    /**
+     * Message waiting to be displayed to the player.
+     */
     private String message = GameConstants.Text.EMPTY;
 
     /**

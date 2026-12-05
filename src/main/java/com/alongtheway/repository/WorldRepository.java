@@ -14,8 +14,10 @@ import static com.alongtheway.repository.JsonUtils.*;
  */
 public class WorldRepository {
 
+    /**
+     * Root node containing the world data loaded from JSON.
+     */
     private final JsonNode root;
-
     private static final String LOCATIONS = "locations";
     private static final String CHARACTERS = "characters";
     private static final String ITEMS = "items";

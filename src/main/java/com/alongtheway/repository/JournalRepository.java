@@ -14,12 +14,13 @@ import static com.alongtheway.repository.JsonUtils.text;
  * Loads journal entries from a JSON file.
  */
 public class JournalRepository {
-
     private static final String LOCATION = "location";
     private static final String ACTION = "action";
     private static final String TARGET = "target";
     private static final String CONTENT = "content";
-
+    /**
+     * Root node containing the journal data loaded from JSON.
+     */
     private final JsonNode root;
 
     /**

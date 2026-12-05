@@ -17,11 +17,12 @@ import static com.alongtheway.repository.JsonUtils.text;
  * Loads player archetypes and their assessment weights from a JSON file.
  */
 public class ArchetypeRepository {
-
     private static final String NAME = "name";
     private static final String DESCRIPTION = "description";
     private static final String WEIGHTS = "weights";
-
+    /**
+     * Root node containing the archetype data loaded from the JSON file.
+     */
     private final JsonNode root;
 
     /**

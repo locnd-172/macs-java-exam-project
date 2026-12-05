@@ -12,8 +12,19 @@ import java.util.Scanner;
  */
 public class GameConsole {
 
+    /**
+     * Reads the input entered by the player.
+     */
     private final Scanner input;
+
+    /**
+     * Prints game messages and prompts to the console.
+     */
     private final PrintStream output;
+
+    /**
+     * Handles menu options and directs input to the game service.
+     */
     private final GameMenu gameMenu;
 
     /**

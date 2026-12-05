@@ -11,6 +11,9 @@ import java.util.List;
  */
 public class Journal {
 
+    /**
+     * Journal entries discovered and collected by the player.
+     */
     private List<JournalEntry> entries;
 
     /**

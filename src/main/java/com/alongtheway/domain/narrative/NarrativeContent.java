@@ -18,11 +18,29 @@ public class NarrativeContent {
     private static final String EXAMINE = "examine";
     private static final String ENCOUNTER = "encounter";
     private static final String DEFAULT = "default";
-
+    /**
+     * Text displayed when the game starts.
+     */
     private final String intro;
+
+    /**
+     * Text displayed when the game ends.
+     */
     private final String ending;
+
+    /**
+     * Narrative responses associated with each location.
+     */
     private final Map<String, Map<String, String>> locationResponses;
+
+    /**
+     * Narrative responses associated with each character.
+     */
     private final Map<String, Map<String, String>> characterResponses;
+
+    /**
+     * Narrative responses associated with each item.
+     */
     private final Map<String, Map<String, String>> itemResponses;
 
     /**
