@@ -245,53 +245,7 @@
         "use/rope": "You pull her torn strap tight with your rope.\nEmma says Alex mends the stairs most mornings."
       },
       "observations": {
-        "examine": {
-          "tracks": [
-            {
-              "dimension": "CURIOSITY",
-              "value": 4
-            },
-            {
-              "dimension": "INDEPENDENCE",
-              "value": 2
-            }
-          ],
-          "signpost": [
-            {
-              "dimension": "CAUTION",
-              "value": 3
-            },
-            {
-              "dimension": "RESPONSIBILITY",
-              "value": 2
-            }
-          ],
-          "bundle": [
-            {
-              "dimension": "CURIOSITY",
-              "value": 3
-            },
-            {
-              "dimension": "OPENNESS",
-              "value": 3
-            },
-            {
-              "dimension": "EMPATHY",
-              "value": 2
-            }
-          ]
-        },
         "use": {
-          "binoculars": [
-            {
-              "dimension": "CURIOSITY",
-              "value": 4
-            },
-            {
-              "dimension": "INDEPENDENCE",
-              "value": 3
-            }
-          ],
           "rope": [
             {
               "dimension": "SOCIABILITY",
@@ -460,20 +414,6 @@
               "value": 2
             }
           ],
-          "binoculars": [
-            {
-              "dimension": "CURIOSITY",
-              "value": 3
-            },
-            {
-              "dimension": "OPENNESS",
-              "value": 2
-            },
-            {
-              "dimension": "CAUTION",
-              "value": 2
-            }
-          ],
           "firstaid": [
             {
               "dimension": "RESPONSIBILITY",
@@ -488,32 +428,6 @@
             {
               "dimension": "CAUTION",
               "value": 2
-            },
-            {
-              "dimension": "INDEPENDENCE",
-              "value": 2
-            }
-          ]
-        },
-        "examine": {
-          "logs": [
-            {
-              "dimension": "CURIOSITY",
-              "value": 3
-            },
-            {
-              "dimension": "OPENNESS",
-              "value": 4
-            }
-          ],
-          "stream": [
-            {
-              "dimension": "CURIOSITY",
-              "value": 4
-            },
-            {
-              "dimension": "CAUTION",
-              "value": 3
             },
             {
               "dimension": "INDEPENDENCE",
@@ -659,20 +573,6 @@
               "value": 3
             }
           ],
-          "binoculars": [
-            {
-              "dimension": "CURIOSITY",
-              "value": 3
-            },
-            {
-              "dimension": "OPENNESS",
-              "value": 2
-            },
-            {
-              "dimension": "CAUTION",
-              "value": 2
-            }
-          ],
           "firstaid": [
             {
               "dimension": "EMPATHY",
@@ -695,32 +595,6 @@
             {
               "dimension": "SOCIABILITY",
               "value": 3
-            }
-          ]
-        },
-        "examine": {
-          "hammer": [
-            {
-              "dimension": "CURIOSITY",
-              "value": 3
-            },
-            {
-              "dimension": "OPENNESS",
-              "value": 4
-            },
-            {
-              "dimension": "EMPATHY",
-              "value": 2
-            }
-          ],
-          "gap": [
-            {
-              "dimension": "CURIOSITY",
-              "value": 4
-            },
-            {
-              "dimension": "CAUTION",
-              "value": 2
             }
           ]
         }
@@ -814,7 +688,7 @@
       ],
       "is_exit": true,
       "responses": {
-        "arrival": "Frost whitens every instrument.\nAndy brushes it off a gauge with a sleeve and leans close to read.\nA logbook lies open on the table, waiting for the number.",
+        "arrival": "Frost whitens every instrument.\nAndy brushes it off a gauge with a sleeve and leans close to read.\nA logbook lies open on the table, waiting for the number, and a hand lamp stands beside it.",
         "use/rope": "You tie the lamp to the post so it hangs over the gauge.\nAndy's hands are free for the first time this morning.",
         "use/firstaid": "You wrap a bandage around Andy's cracked fingers.\nAndy laughs and says it happens every winter.",
         "use/binoculars": "Far below, the village is a gray smudge.\nAt its edge, a tiny white square: the board."
@@ -940,6 +814,18 @@
           "fixed": true,
           "responses": {
             "examine": "A thin white frost covers every surface.\nIt melts slowly in the morning light."
+          }
+        },
+        {
+          "id": "lamp",
+          "name": "Lamp",
+          "aliases": [
+            "lamp",
+            "hand lamp"
+          ],
+          "fixed": true,
+          "responses": {
+            "examine": "A small hand lamp with a worn handle.\nIt lights the gauge in the early dark."
           }
         }
       ]
