@@ -1,5 +1,7 @@
 package com.alongtheway.domain.narrative;
 
+import com.alongtheway.config.GameConstants;
+
 /**
  * Represents one entry in the player's journal.
  * Each entry contains some content.
@@ -26,7 +28,8 @@ public class JournalEntry {
      * @return the key - `location/action/target`
      */
     public static String key(String locationId, String action, String targetId) {
-        return locationId + "/" + action + "/" + targetId;
+        String separator = GameConstants.Text.KEY_SEPARATOR;
+        return locationId + separator + action + separator + targetId;
     }
 
     /**

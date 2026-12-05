@@ -74,6 +74,16 @@ public class NarrativeContent {
     }
 
     /**
+     * Checks whether a location has message after location's task is done.
+     *
+     * @param location the location
+     * @return true if the location has an after text
+     */
+    public boolean hasAfter(Location location) {
+        return find(this.locationResponses, location.getLocationId(), AFTER) != null;
+    }
+
+    /**
      * Picks the text for the character, else the item, else the location.
      *
      * @param location  the location, or null
@@ -89,13 +99,40 @@ public class NarrativeContent {
             text = characterMessage(character.getCharacterId(), topic);
         } else if (item != null) {
             String key = topic == null || topic.isBlank() ? EXAMINE : topic;
-            text = find(this.itemResponses, item.getItemId(), key);
+            text = itemMessage(location, item, key);
         } else if (location != null) {
             String key = topic == null || topic.isBlank() ? ARRIVAL : topic;
             text = find(this.locationResponses, location.getLocationId(), key);
         }
 
         return text != null ? text : GameConstants.Messages.GENERIC_NARRATION;
+    }
+
+    /**
+     * Picks an item's text by topic:
+     * 1) based on the location ("location: topic item", e.g. "forest: use rope")
+     * 2) the item's response.
+     *
+     * @param location the location, or null
+     * @param item     the item
+     * @param topic    what is done with the item
+     * @return the text, or null if the item has none
+     */
+    private String itemMessage(Location location, Item item, String topic) {
+        String itemId = item.getItemId();
+
+        if (location != null) {
+            String text = find(
+                this.locationResponses,
+                location.getLocationId(),
+                topic + GameConstants.Text.KEY_SEPARATOR + itemId
+            );
+            if (text != null) {
+                return text;
+            }
+        }
+
+        return find(this.itemResponses, itemId, topic);
     }
 
     /**

@@ -1,5 +1,9 @@
 package com.alongtheway.domain;
 
+import java.time.LocalDateTime;
+import java.util.Map;
+import java.util.UUID;
+
 import com.alongtheway.config.GameConstants;
 import com.alongtheway.domain.narrative.Journal;
 import com.alongtheway.domain.narrative.JournalEntry;
@@ -7,10 +11,6 @@ import com.alongtheway.domain.narrative.NarrativeContent;
 import com.alongtheway.domain.player.Player;
 import com.alongtheway.domain.world.Location;
 import com.alongtheway.domain.world.World;
-
-import java.time.LocalDateTime;
-import java.util.Map;
-import java.util.UUID;
 
 /**
  * One play session of the game: the world, the player, the assessment engine, and the response message.
@@ -88,7 +88,7 @@ public class GameSession {
     /**
      * Records an action the player did on a target in the current location.
      * A location has one answer.
-     * After it, a later action that could have been an answer only shows a neutral line.
+     * After it, a later action that could have been an answer only shows a neutral line, if the location has one.
      * Whatever the answer, the journal line of the target is added once.
      *
      * @param action   the action
@@ -110,8 +110,11 @@ public class GameSession {
             return;
         }
 
+        // a location without an after text keeps result of the scoring action
         if (this.assessmentEngine.hasRecord(locationId)
-            && this.assessmentEngine.hasObservations(locationId, action, targetId)) {
+            && this.assessmentEngine.hasObservations(locationId, action, targetId)
+            && content.hasAfter(location)
+        ) {
             respond(content.message(location, null, null, NarrativeContent.AFTER));
         }
     }
