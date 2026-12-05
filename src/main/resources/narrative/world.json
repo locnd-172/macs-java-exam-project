@@ -437,7 +437,7 @@
           ],
           "responses": {
             "examine": "A short plank, cracked at one end.",
-            "use": "You lay the plank across the gap, but it is too short and slides off the far edge.\nYour boot goes into the stream, and the cold climbs up your leg."
+            "use": "The plank is too short.\nIt would slide off the far edge."
           }
         },
         {
@@ -643,7 +643,7 @@
           ],
           "responses": {
             "examine": "A loose stone, about the size of a loaf of bread.",
-            "use": "You push the loose stone into the gap and step on it.\nIt rolls, you slide down three steps, and you scrape your hand."
+            "use": "The loose stone would roll.\nIt needs a firm base."
           }
         },
         {
