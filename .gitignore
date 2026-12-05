@@ -38,3 +38,31 @@ build/
 
 ### Mac OS ###
 .DS_Store
+
+### LaTeX ###
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.synctex(busy)
+*.toc
+*.lof
+*.lot
+*.bbl
+*.blg
+*.bcf
+*.run.xml
+*.idx
+*.ind
+*.ilg
+*.glo
+*.gls
+*.glg
+*.nav
+*.snm
+*.vrb
+*.xdv
+*.dvi
+_minted*/

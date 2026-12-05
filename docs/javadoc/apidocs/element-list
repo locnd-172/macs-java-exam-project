@@ -1,0 +1,15 @@
+com.alongtheway
+com.alongtheway.action
+com.alongtheway.action.impl
+com.alongtheway.config
+com.alongtheway.config.constants
+com.alongtheway.config.enums
+com.alongtheway.domain
+com.alongtheway.domain.assessment
+com.alongtheway.domain.narrative
+com.alongtheway.domain.player
+com.alongtheway.domain.world
+com.alongtheway.parser
+com.alongtheway.repository
+com.alongtheway.service
+com.alongtheway.util
