@@ -31,12 +31,12 @@ class TalkActionTest {
     void setUp() throws IOException {
         World world = new World();
 
-        Location bookshop = new Location("old-bookshop", "The Bookshop", "quiet shop", List.of());
-        Location cafe = new Location("cafe", "cafe", "small cafe", List.of());
-        bookshop.addCharacter(new Character("alex", "Alex", "bookseller", List.of("bookseller", "bookshop owner")));
-        bookshop.addCharacter(new Character("Jules", "visitor", List.of("local")));
-        bookshop.addCharacter(new Character("Tom", "visitor", List.of()));
-        cafe.addCharacter(new Character("emma", "Emma", "cafe owner", List.of("cafe owner")));
+        Location bookshop = new Location("old-bookshop", "The Bookshop", List.of());
+        Location cafe = new Location("cafe", "cafe", List.of());
+        bookshop.addCharacter(new Character("alex", "Alex", List.of("bookseller", "bookshop owner")));
+        bookshop.addCharacter(new Character("Jules", List.of("local")));
+        bookshop.addCharacter(new Character("Tom", List.of()));
+        cafe.addCharacter(new Character("emma", "Emma", List.of("cafe owner")));
 
         world.addLocations(List.of(bookshop, cafe));
 

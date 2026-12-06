@@ -37,7 +37,6 @@ public class JournalActionTest {
         Location location = new Location(
             "entrance",
             "village entrance",
-            "village entrance description",
             List.of()
         );
 

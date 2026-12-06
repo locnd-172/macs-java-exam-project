@@ -33,7 +33,7 @@ public class InventoryActionTest {
     void setUp() {
         World world = new World();
 
-        Location square = new Location("village-square", "village square", "village square description", List.of());
+        Location square = new Location("village-square", "village square", List.of());
         world.addLocations(List.of(square));
 
         key = new Item("old key", List.of("key"));

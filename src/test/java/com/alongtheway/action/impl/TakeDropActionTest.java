@@ -45,14 +45,12 @@ public class TakeDropActionTest {
         square = new Location(
             "village-square",
             "village square",
-            "village square description",
             List.of("square")
         );
 
         cafe = new Location(
             "cafe",
             "café",
-            "café description",
             List.of()
         );
 
@@ -62,10 +60,8 @@ public class TakeDropActionTest {
 
         // Create items.
         key = new Item("Old Key", List.of("rusty key", "small key"));
-        key.setDescription("An old rusty key.");
 
         book = new Item("Old Book", List.of("book"));
-        book.setDescription("An old book.");
 
         // Place items in the village square.
         square.addItem(key);

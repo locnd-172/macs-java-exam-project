@@ -41,13 +41,13 @@ class AssistActionTest {
     void setUp() throws IOException {
         world = new World();
 
-        garden = new Location("garden", "garden", "garden", List.of());
-        cafe = new Location("cafe", "cafe", "cafe", List.of());
+        garden = new Location("garden", "garden", List.of());
+        cafe = new Location("cafe", "cafe", List.of());
 
-        thomas = new Character("liam", "Liam", "gardener", List.of("gardener"));
+        thomas = new Character("liam", "Liam", List.of("gardener"));
 
         garden.addCharacter(thomas);
-        cafe.addCharacter(new Character("Mara", "cafe owner", List.of("barista")));
+        cafe.addCharacter(new Character("Mara", List.of("barista")));
 
         world.addLocations(List.of(garden, cafe));
         player = new Player("player01", "Test Player", garden, new Journal());

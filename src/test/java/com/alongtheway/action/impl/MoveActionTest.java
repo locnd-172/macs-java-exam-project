@@ -42,11 +42,11 @@ public class MoveActionTest {
     void setUp() throws IOException {
         world = new World();
 
-        entrance = new Location("village-entrance", "village entrance", "village entrance description", List.of());
-        square = new Location("village-square", "village square", "village square description", List.of("square"));
-        cafe = new Location("cafe", "café", "café description", List.of());
-        bookshop = new Location("old-bookshop", "old bookshop", "old bookshop description", List.of());
-        garden = new Location("garden", "garden", "garden description", List.of());
+        entrance = new Location("village-entrance", "village entrance", List.of());
+        square = new Location("village-square", "village square", List.of("square"));
+        cafe = new Location("cafe", "café", List.of());
+        bookshop = new Location("old-bookshop", "old bookshop", List.of());
+        garden = new Location("garden", "garden", List.of());
 
         entrance.addLink(Direction.NORTH, square);
         square.addLink(Direction.EAST, cafe);

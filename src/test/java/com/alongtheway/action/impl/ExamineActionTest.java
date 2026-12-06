@@ -41,14 +41,14 @@ public class ExamineActionTest {
     void setUp() throws IOException {
         world = new World();
 
-        bookshop = new Location("old-bookshop", "The Bookshop", null, List.of());
+        bookshop = new Location("old-bookshop", "The Bookshop", List.of());
         world.addLocations(List.of(bookshop));
 
         journal = new Item("old-journal", "The Mysterious Journal", List.of("journal", "old journal"));
         photo = new Item("photo", List.of("picture"));
         board = new Item("notice-board", "Notice Board", List.of("board"));
 
-        alex = new Character("alex", "Alex", null, List.of("bookseller"));
+        alex = new Character("alex", "Alex", List.of("bookseller"));
 
         bookshop.addItem(journal);
         bookshop.addItem(photo);
@@ -92,7 +92,7 @@ public class ExamineActionTest {
         assertEquals("The Bookshop - arrival.", session.takeMessage());
 
         // a location without text
-        player.setLocation(new Location("field", "field", null, List.of()));
+        player.setLocation(new Location("field", "field", List.of()));
         factory.create(parser.parse("look")).execute(session);
         assertEquals(GameConstants.Messages.GENERIC_NARRATION, session.takeMessage());
     }

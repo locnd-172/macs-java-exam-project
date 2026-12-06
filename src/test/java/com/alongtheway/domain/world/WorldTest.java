@@ -19,10 +19,10 @@ class WorldTest {
     void setUp() {
         world = new World();
 
-        square = new Location("village-square", "village square", "square description", List.of("town centre"));
-        cafe = new Location("cafe", "café", "café description", List.of());
-        outsideWorld = new Location("outside", "outside the village", "outside description", List.of());
-        entrance = new Location("entrance", "village entrance", "village entrance description", List.of());
+        square = new Location("village-square", "village square", List.of("town centre"));
+        cafe = new Location("cafe", "café", List.of());
+        outsideWorld = new Location("outside", "outside the village", List.of());
+        entrance = new Location("entrance", "village entrance", List.of());
     }
 
     @Test
@@ -30,7 +30,7 @@ class WorldTest {
         world.addLocation(null);
         world.addLocation(square);
         world.addLocation(square);
-        world.addLocation(new Location("village-square", "another square", "", List.of()));
+        world.addLocation(new Location("village-square", "another square", List.of()));
 
         Map<String, Location> locations = world.getLocations();
 

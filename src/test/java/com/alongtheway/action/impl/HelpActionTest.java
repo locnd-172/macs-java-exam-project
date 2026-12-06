@@ -21,7 +21,7 @@ class HelpActionTest {
 
     @Test
     void testListsCommands() {
-        Location square = new Location("square", "village square", null, List.of());
+        Location square = new Location("square", "village square", List.of());
         World world = new World();
         world.addLocation(square);
         GameSession session = new GameSession(

@@ -33,7 +33,7 @@ class UseActionTest {
     @BeforeEach
     void setUp() throws IOException {
         World world = new World();
-        Location bridge = new Location("bridge", "bridge", "old bridge", List.of());
+        Location bridge = new Location("bridge", "bridge", List.of());
         world.addLocations(List.of(bridge));
 
         Player player = new Player("player01", "Test Player", bridge, new Journal());
