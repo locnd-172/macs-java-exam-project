@@ -13,10 +13,18 @@ import java.util.Map;
 
 /**
  * Provides helper methods for reading JSON files and their values.
+ *
+ * <p>JSON is parsed with the external library Jackson (jackson-databind,
+ * https://github.com/FasterXML/jackson), which is not our own work. Only the
+ * {@code repository} package uses it.
  */
 final class JsonUtils {
 
+    /**
+     * Jackson object that parses JSON text (external library).
+     */
     private static final ObjectMapper MAPPER = new ObjectMapper();
+
     /**
      * Prevents creating instances of this utility class.
      */

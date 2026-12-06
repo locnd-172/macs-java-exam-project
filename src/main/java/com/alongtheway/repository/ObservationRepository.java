@@ -1,20 +1,21 @@
 package com.alongtheway.repository;
 
-import com.alongtheway.config.GameConstants;
-import com.alongtheway.config.enums.AssessmentDimension;
-import com.alongtheway.domain.assessment.Dimension;
-import com.fasterxml.jackson.databind.JsonNode;
-
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
+import com.alongtheway.config.GameConstants;
+import com.alongtheway.config.enums.AssessmentDimension;
+import com.alongtheway.domain.assessment.Dimension;
 import static com.alongtheway.repository.JsonUtils.text;
+import com.fasterxml.jackson.databind.JsonNode;
 
 /**
  * Loads assessment observation definitions from the world JSON file.
+ *
+ * <p>Reads the JSON with the external library Jackson.
  */
 public class ObservationRepository {
 
