@@ -1,0 +1,12 @@
+[
+  {
+    "name": "The Barometer",
+    "description": "You sense the pressure change before the storm arrives.",
+    "weights": { "CURIOSITY": 5.0, "CAUTION": 4.0, "INDEPENDENCE": 4.0 }
+  },
+  {
+    "name": "The Kite",
+    "description": "You go where your own wind takes you.",
+    "weights": { "INDEPENDENCE": 5.0, "OPENNESS": 4.0, "ASSERTIVENESS": 4.0 }
+  }
+]

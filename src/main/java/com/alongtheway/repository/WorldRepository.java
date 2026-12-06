@@ -35,7 +35,17 @@ public class WorldRepository {
      * @throws IOException if the file is missing or is not valid JSON
      */
     public WorldRepository() throws IOException {
-        this.root = JsonUtils.read(GameConstants.Resources.WORLD);
+        this(GameConstants.Resources.WORLD);
+    }
+
+    /**
+     * Reads a file from a path.
+     *
+     * @param resource the path of the JSON file
+     * @throws IOException if the file is missing or is not valid JSON
+     */
+    public WorldRepository(String resource) throws IOException {
+        this.root = JsonUtils.read(resource);
     }
 
     /**

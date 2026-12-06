@@ -10,7 +10,7 @@ import java.util.List;
 import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class ArchetypeRepositoryTest {
 
@@ -18,31 +18,46 @@ class ArchetypeRepositoryTest {
 
     @BeforeEach
     void setUp() throws IOException {
-        archetypes = new ArchetypeRepository().load();
+        archetypes = new ArchetypeRepository("/com/alongtheway/fixture/archetypes.json").load();
+    }
+
+    @Test
+    void missingFileFails() {
+        assertThrows(IOException.class, () -> new ArchetypeRepository("/com/alongtheway/fixture/missing.json"));
     }
 
     @Test
     void loadsArchetypes() {
-        assertEquals(3, archetypes.size());
-
-        Archetype explorer = archetypes.getFirst();
-        assertEquals("The Thoughtful Explorer", explorer.getName());
-        assertFalse(explorer.getDescription().isBlank());
+        assertEquals(2, archetypes.size());
+        assertEquals("The Barometer", archetypes.get(0).getName());
+        assertEquals(
+            "You sense the pressure change before the storm arrives.",
+            archetypes.get(0).getDescription()
+        );
+        assertEquals("The Kite", archetypes.get(1).getName());
     }
 
     @Test
     void loadsWeights() {
-        Map<AssessmentDimension, Double> explorerWeights = archetypes.getFirst().getWeights();
+        Map<AssessmentDimension, Double> barometer = archetypes.get(0).getWeights();
 
         assertEquals(
             List.of(
                 AssessmentDimension.CURIOSITY,
-                AssessmentDimension.OPENNESS,
-                AssessmentDimension.EMPATHY
+                AssessmentDimension.CAUTION,
+                AssessmentDimension.INDEPENDENCE
             ),
-            List.copyOf(explorerWeights.keySet())
+            List.copyOf(barometer.keySet())
         );
-        assertEquals(1.0, explorerWeights.get(AssessmentDimension.CURIOSITY));
-        assertEquals(0.8, explorerWeights.get(AssessmentDimension.OPENNESS));
+        assertEquals(5.0, barometer.get(AssessmentDimension.CURIOSITY));
+        assertEquals(4.0, barometer.get(AssessmentDimension.CAUTION));
+        assertEquals(
+            Map.of(
+                AssessmentDimension.INDEPENDENCE, 5.0,
+                AssessmentDimension.OPENNESS, 4.0,
+                AssessmentDimension.ASSERTIVENESS, 4.0
+            ),
+            archetypes.get(1).getWeights()
+        );
     }
 }

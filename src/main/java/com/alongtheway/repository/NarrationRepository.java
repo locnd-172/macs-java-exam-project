@@ -34,7 +34,17 @@ public class NarrationRepository {
      * @throws IOException if the file is missing or is not valid JSON
      */
     public NarrationRepository() throws IOException {
-        this.root = JsonUtils.read(GameConstants.Resources.WORLD);
+        this(GameConstants.Resources.WORLD);
+    }
+
+    /**
+     * Reads a file from a path.
+     *
+     * @param resource the path of the JSON file
+     * @throws IOException if the file is missing or is not valid JSON
+     */
+    public NarrationRepository(String resource) throws IOException {
+        this.root = JsonUtils.read(resource);
     }
 
     /**
