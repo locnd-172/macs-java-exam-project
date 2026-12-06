@@ -5,6 +5,9 @@ package com.alongtheway.config.constants;
  */
 public abstract class ReportConstants {
 
+    /**
+     * Prevents creating instances of this class.
+     */
     protected ReportConstants() {
     }
     public static final String HEADER = "===== YOUR REPORT =====\n";

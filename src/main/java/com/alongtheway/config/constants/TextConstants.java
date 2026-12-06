@@ -1,7 +1,13 @@
 package com.alongtheway.config.constants;
 
+/**
+ * Contains general text constants.
+ */
 public abstract class TextConstants {
 
+    /**
+     * Prevents creating instances of this class.
+     */
     protected TextConstants() {
     }
 
