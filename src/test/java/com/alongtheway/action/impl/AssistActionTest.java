@@ -5,14 +5,14 @@ import com.alongtheway.config.GameConstants;
 import com.alongtheway.config.enums.AssessmentDimension;
 import com.alongtheway.domain.AssessmentEngine;
 import com.alongtheway.domain.GameSession;
-import com.alongtheway.domain.assessment.ObservationDefinition;
+import com.alongtheway.domain.assessment.Dimension;
 import com.alongtheway.domain.narrative.Journal;
 import com.alongtheway.domain.player.Player;
 import com.alongtheway.domain.world.Character;
 import com.alongtheway.domain.world.Location;
 import com.alongtheway.domain.world.World;
 import com.alongtheway.parser.CommandParser;
-import com.alongtheway.repository.NarrationRepository;
+import com.alongtheway.fixture.TestNarration;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -52,10 +52,10 @@ class AssistActionTest {
         world.addLocations(List.of(garden, cafe));
         player = new Player("player01", "Test Player", garden, new Journal());
 
-        factory = new ActionFactory(new NarrationRepository().load());
+        factory = new ActionFactory(TestNarration.content());
         parser = new CommandParser();
 
-        session = new GameSession(world, player);
+        session = new GameSession(world, player, new AssessmentEngine(List.of(), Map.of()), Map.of());
     }
 
     @Test
@@ -78,13 +78,13 @@ class AssistActionTest {
 
     @Test
     void testObserve() {
-        ObservationDefinition definition = new ObservationDefinition(AssessmentDimension.EMPATHY, 1, 1.0);
+        Dimension definition = new Dimension(AssessmentDimension.EMPATHY, 1);
 
         AssessmentEngine engine = new AssessmentEngine(
             List.of(),
-            Map.of("garden", Map.of("assist", List.of(definition)))
+            Map.of("garden", Map.of("assist", Map.of("liam", List.of(definition))))
         );
-        GameSession observed = new GameSession(world, player, engine);
+        GameSession observed = new GameSession(world, player, engine, Map.of());
 
         // unknown character
         factory.create(parser.parse("help Mara")).execute(observed);

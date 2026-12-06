@@ -4,6 +4,7 @@ package com.alongtheway.action.impl;
 import com.alongtheway.action.Action;
 import com.alongtheway.action.ActionFactory;
 import com.alongtheway.config.GameConstants;
+import com.alongtheway.domain.AssessmentEngine;
 import com.alongtheway.domain.GameSession;
 import com.alongtheway.domain.narrative.Journal;
 import com.alongtheway.domain.narrative.NarrativeContent;
@@ -17,6 +18,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
+import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -81,7 +83,7 @@ public class TakeDropActionTest {
         actionFactory = new ActionFactory(new NarrativeContent());
         parser = new CommandParser();
 
-        session = new GameSession(world, player);
+        session = new GameSession(world, player, new AssessmentEngine(List.of(), Map.of()), Map.of());
     }
 
     // ---------------- TAKE ACTION TESTS ----------------
