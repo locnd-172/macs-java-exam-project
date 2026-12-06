@@ -44,12 +44,9 @@ class ItemTest {
     }
 
     @Test
-    void testNameAndDescription() {
+    void testName() {
         Item item = new Item("Old Photograph", List.of("picture"));
-        item.setDescription("Two children stand on the bridge.");
         item.setName("Bridge Photograph");
         assertEquals("Bridge Photograph", item.getName());
-        assertEquals("Two children stand on the bridge.", item.getDescription());
-        assertEquals("Two children stand on the bridge.", item.examine());
     }
 }

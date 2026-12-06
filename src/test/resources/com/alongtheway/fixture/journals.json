@@ -1,0 +1,14 @@
+[
+  {
+    "location": "pickup",
+    "action": "examine",
+    "target": "board",
+    "content": "The station reports every morning, from the top of the mountain."
+  },
+  {
+    "location": "crossroads",
+    "action": "assist",
+    "target": "emma",
+    "content": "Emma says the forest bridge shook last week. No one has fixed it."
+  }
+]

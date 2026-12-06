@@ -5,30 +5,40 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
-import java.util.List;
+import java.util.Map;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.*;
 
 class JournalRepositoryTest {
 
-    private List<JournalEntry> entries;
+    private Map<String, JournalEntry> entries;
 
     @BeforeEach
     void setUp() throws IOException {
-        entries = new JournalRepository().load();
+        entries = new JournalRepository("/com/alongtheway/fixture/journals.json").load();
     }
 
     @Test
-    void loadsEntries() {
-        assertEquals(3, entries.size());
+    void missingFileFails() {
+        assertThrows(IOException.class, () -> new JournalRepository("/com/alongtheway/fixture/missing.json"));
+    }
 
-        JournalEntry first = entries.getFirst();
+    @Test
+    void loadsEntriesByKey() {
+        assertEquals(2, entries.size());
 
-        assertEquals("Liam", first.getAuthor());
-        assertFalse(first.getContent().isBlank());
+        JournalEntry board = entries.get(JournalEntry.key("pickup", "examine", "board"));
+        assertNotNull(board);
+        assertEquals("The station reports every morning, from the top of the mountain.", board.getContent());
 
-        assertEquals("Emma", entries.get(1).getAuthor());
-        assertEquals("Anh", entries.get(2).getAuthor());
+        assertEquals(
+            "Emma says the forest bridge shook last week. No one has fixed it.",
+            entries.get(JournalEntry.key("crossroads", "assist", "emma")).getContent()
+        );
+    }
+
+    @Test
+    void unknownKeyHasNoEntry() {
+        assertNull(entries.get(JournalEntry.key("pickup", "take", "board")));
     }
 }

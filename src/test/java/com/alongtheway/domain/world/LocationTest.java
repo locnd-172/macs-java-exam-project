@@ -14,9 +14,9 @@ class LocationTest {
 
     @BeforeEach
     void setUp() {
-        square = new Location("village-square", "village square", "village square description", List.of());
-        cafe = new Location("cafe", "café", "café description", List.of());
-        bookshop = new Location("old-bookshop", "old bookshop", "old bookshop description", List.of());
+        square = new Location("village-square", "village square", List.of());
+        cafe = new Location("cafe", "café", List.of());
+        bookshop = new Location("old-bookshop", "old bookshop", List.of());
     }
 
     @Test
@@ -72,7 +72,7 @@ class LocationTest {
 
     @Test
     void testCharacterAndItemLookup() {
-        Character ada = new Character("Ada", "bookshop owner", List.of("bookseller"));
+        Character ada = new Character("Ada", List.of("bookseller"));
         Item journal = new Item("village journal", List.of("shared journal"));
 
         bookshop.addCharacter(ada);

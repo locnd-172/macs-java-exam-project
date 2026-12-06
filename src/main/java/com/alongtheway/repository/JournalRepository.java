@@ -29,7 +29,17 @@ public class JournalRepository {
      * @throws IOException if the file is missing or is not valid JSON
      */
     public JournalRepository() throws IOException {
-        this.root = JsonUtils.read(GameConstants.Resources.JOURNALS);
+        this(GameConstants.Resources.JOURNALS);
+    }
+
+    /**
+     * Reads a file from a path.
+     *
+     * @param resource the path of the JSON file
+     * @throws IOException if the file is missing or is not valid JSON
+     */
+    public JournalRepository(String resource) throws IOException {
+        this.root = JsonUtils.read(resource);
     }
 
     /**

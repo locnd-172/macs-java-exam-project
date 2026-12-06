@@ -4,6 +4,7 @@ package com.alongtheway.action.impl;
 import com.alongtheway.action.Action;
 import com.alongtheway.action.ActionFactory;
 import com.alongtheway.config.GameConstants;
+import com.alongtheway.domain.AssessmentEngine;
 import com.alongtheway.domain.GameSession;
 import com.alongtheway.domain.narrative.Journal;
 import com.alongtheway.domain.narrative.NarrativeContent;
@@ -17,6 +18,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
+import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -43,14 +45,12 @@ public class TakeDropActionTest {
         square = new Location(
             "village-square",
             "village square",
-            "village square description",
             List.of("square")
         );
 
         cafe = new Location(
             "cafe",
             "café",
-            "café description",
             List.of()
         );
 
@@ -60,10 +60,8 @@ public class TakeDropActionTest {
 
         // Create items.
         key = new Item("Old Key", List.of("rusty key", "small key"));
-        key.setDescription("An old rusty key.");
 
         book = new Item("Old Book", List.of("book"));
-        book.setDescription("An old book.");
 
         // Place items in the village square.
         square.addItem(key);
@@ -81,7 +79,7 @@ public class TakeDropActionTest {
         actionFactory = new ActionFactory(new NarrativeContent());
         parser = new CommandParser();
 
-        session = new GameSession(world, player);
+        session = new GameSession(world, player, new AssessmentEngine(List.of(), Map.of()), Map.of());
     }
 
     // ---------------- TAKE ACTION TESTS ----------------

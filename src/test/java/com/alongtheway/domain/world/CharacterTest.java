@@ -11,7 +11,7 @@ class CharacterTest {
 
     @Test
     void testNameMatch() {
-        Character character = new Character("Ada", "Bookshop owner", List.of("bookseller"));
+        Character character = new Character("Ada", List.of("bookseller"));
         assertTrue(character.match("  ADA!!!  "));
         assertTrue(character.match("talk to Ada"));
         assertFalse(character.match("ad"));
@@ -20,7 +20,7 @@ class CharacterTest {
 
     @Test
     void testAliasMatch() {
-        Character character = new Character("Ada", "Bookshop owner",
+        Character character = new Character("Ada",
                                             List.of("BookShop   Owner!", "BOOKSELLER", "Keeper of the old shop")
         );
         assertTrue(character.match("  THE bookshop-owner!! "));
@@ -32,7 +32,7 @@ class CharacterTest {
 
     @Test
     void testPartialAlias() {
-        Character character = new Character("Ada", "Bookshop owner", List.of("the shop owner"));
+        Character character = new Character("Ada", List.of("the shop owner"));
         assertTrue(character.match("shop owner"));
         assertTrue(character.match("talk to the shop owner"));
         assertFalse(character.match("shop own"));
@@ -40,7 +40,7 @@ class CharacterTest {
 
     @Test
     void testInvalidQuery() {
-        Character character = new Character("Ada", "Bookshop owner", List.of("bookseller"));
+        Character character = new Character("Ada", List.of("bookseller"));
         assertFalse(character.match("  "));
         assertFalse(character.match("!!!"));
         assertFalse(character.match("Thomas"));

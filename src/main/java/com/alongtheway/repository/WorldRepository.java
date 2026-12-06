@@ -35,7 +35,17 @@ public class WorldRepository {
      * @throws IOException if the file is missing or is not valid JSON
      */
     public WorldRepository() throws IOException {
-        this.root = JsonUtils.read(GameConstants.Resources.WORLD);
+        this(GameConstants.Resources.WORLD);
+    }
+
+    /**
+     * Reads a file from a path.
+     *
+     * @param resource the path of the JSON file
+     * @throws IOException if the file is missing or is not valid JSON
+     */
+    public WorldRepository(String resource) throws IOException {
+        this.root = JsonUtils.read(resource);
     }
 
     /**
@@ -77,7 +87,6 @@ public class WorldRepository {
             Location location = new Location(
                 text(node, ID),
                 text(node, NAME),
-                null,
                 texts(node.path(ALIASES))
             );
             location.setStart(bool(node, IS_START));
@@ -126,7 +135,6 @@ public class WorldRepository {
         return new Character(
             text(node, ID),
             text(node, NAME),
-            null,
             texts(node.path(ALIASES))
         );
     }

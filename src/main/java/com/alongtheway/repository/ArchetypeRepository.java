@@ -31,7 +31,17 @@ public class ArchetypeRepository {
      * @throws IOException if the file is missing or is not valid JSON
      */
     public ArchetypeRepository() throws IOException {
-        this.root = JsonUtils.read(GameConstants.Resources.ARCHETYPES);
+        this(GameConstants.Resources.ARCHETYPES);
+    }
+
+    /**
+     * Reads a file from a path.
+     *
+     * @param resource the path of the JSON file
+     * @throws IOException if the file is missing or is not valid JSON
+     */
+    public ArchetypeRepository(String resource) throws IOException {
+        this.root = JsonUtils.read(resource);
     }
 
     /**

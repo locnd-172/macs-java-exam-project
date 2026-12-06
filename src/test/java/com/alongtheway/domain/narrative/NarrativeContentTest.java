@@ -4,7 +4,7 @@ import com.alongtheway.config.GameConstants;
 import com.alongtheway.domain.world.Character;
 import com.alongtheway.domain.world.Item;
 import com.alongtheway.domain.world.Location;
-import com.alongtheway.repository.NarrationRepository;
+import com.alongtheway.fixture.TestNarration;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -24,12 +24,11 @@ public class NarrativeContentTest {
 
     @BeforeEach
     void setUp() throws IOException {
-        // entities in world.json
-        square = new Location("village-square", "village square", null, List.of());
-        emma = new Character("emma", "Emma", "The cafe owner.", List.of());
+        square = new Location("village-square", "village square", List.of());
+        emma = new Character("emma", "Emma", List.of());
         board = new Item("notice-board", "Notice Board", List.of());
 
-        content = new NarrationRepository().load();
+        content = TestNarration.content();
     }
 
     @Test
@@ -77,8 +76,8 @@ public class NarrativeContentTest {
         assertEquals("Notice Board - examine.", content.message(null, null, board, null));
 
         // unknown entities
-        Location lost = new Location("lost", "lost", null, List.of());
-        Character stranger = new Character("stranger", "Stranger", null, List.of());
+        Location lost = new Location("lost", "lost", List.of());
+        Character stranger = new Character("stranger", "Stranger", List.of());
         assertEquals(GENERIC, content.message(lost, null, null, null));
         assertEquals(GENERIC, content.message(lost, stranger, null, "journal"));
     }
