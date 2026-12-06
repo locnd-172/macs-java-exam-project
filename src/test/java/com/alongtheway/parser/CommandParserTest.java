@@ -18,8 +18,8 @@ class CommandParserTest {
         assertEquals(CommandVerb.MOVE, parser.parse("Walk to square").getVerb());
         assertEquals(CommandVerb.MOVE, parser.parse("travel square").getVerb());
 
-        assertEquals(CommandVerb.UNKNOWN, parser.parse("ask Ada").getVerb());
-        assertEquals(CommandVerb.UNKNOWN, parser.parse("help Ada").getVerb());
+        assertEquals(CommandVerb.TALK, parser.parse("ask Ada").getVerb());
+        assertEquals(CommandVerb.HELP, parser.parse("help Ada").getVerb());
     }
 
     @Test
