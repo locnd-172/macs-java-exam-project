@@ -26,16 +26,14 @@ class PlayerTaskTest {
      */
     @BeforeEach
     void setUp() {
-        cottage = new Location("cottage", "Cottage", "A small cottage in the village.", Arrays.asList("home"));
-        cafe = new Location("cafe", "Little Corner Cafe", "A small cafe in the village.", Arrays.asList("coffee " +
+        cottage = new Location("cottage", "Cottage", Arrays.asList("home"));
+        cafe = new Location("cafe", "Little Corner Cafe", Arrays.asList("coffee " +
                                                                                                             "shop")
         );
 
         journal = new Journal();
         player = new Player("player_01", "Test Player", cottage, journal);
         key = new Item("Old Key", Arrays.asList("rusty key", "small key"));
-
-        key.setDescription("An old rusty key.");
     }
 
     @Test
@@ -56,10 +54,8 @@ class PlayerTaskTest {
     }
 
     @Test
-    void itemStoresNameAndDescriptionCorrectly() {
+    void itemStoresNameCorrectly() {
         assertEquals("Old Key", key.getName());
-        assertEquals("An old rusty key.", key.getDescription());
-        assertEquals("An old rusty key.", key.examine());
     }
 
     @Test
