@@ -15,9 +15,12 @@
 \usepackage{booktabs}
 \usepackage{tabularx}
 \usepackage{array}
+% Space between table rows, in all tables
+\renewcommand{\arraystretch}{1.4}
 
 % Images and diagrams
 \usepackage{graphicx}
+\usepackage[export]{adjustbox}
 \usepackage{float}
 
 % Links
@@ -31,16 +34,20 @@
 \setlist{nosep, topsep=2pt, leftmargin=1.4em}
 \usepackage{amsmath}
 
-% Front page (VUB template)
-% Sans serif for the whole report, including code and formulas
-\usepackage[scaled=0.9]{DejaVuSans}
-\usepackage[scaled=0.9]{DejaVuSansMono}
-\renewcommand{\familydefault}{\sfdefault}
-\usepackage{sfmath}
-\usepackage{xcolor}
+% Front page (VUB template): DejaVu Sans on the front page only,
+% Latin Modern for the rest of the report
+\usepackage{DejaVuSans}
+\renewcommand{\familydefault}{\rmdefault}
+% Monospaced font for code
+\usepackage[scaled=0.84]{DejaVuSansMono}
+\usepackage[table]{xcolor}
 \usepackage{tikz}
 \definecolor{vuborange}{HTML}{FF6600}
 \definecolor{vubblue}{HTML}{003399}
+
+% Inline code: identifiers, file names, and typed commands
+\definecolor{codecolor}{HTML}{A3155A}
+\DeclareRobustCommand{\code}[1]{\textcolor{codecolor}{\texttt{#1}}}
 
 % Line spacing
 \setstretch{1.1}
@@ -51,7 +58,11 @@
     inner sep=5pt, font=\small}}
 
 % Code excerpts
-\lstset{basicstyle=\ttfamily\footnotesize, frame=single, columns=fullflexible}
+\lstset{basicstyle=\ttfamily\footnotesize, frame=single, columns=fullflexible,
+    keepspaces=true, breaklines=true}
+
+% Archetype weight cell, shaded by weight
+\newcommand{\wt}[1]{\cellcolor{vuborange!\the\numexpr#1*12\relax}#1}
 
 % Open points that must be removed before submission
 \newcommand{\todo}[1]{\textcolor{red}{\textbf{[TODO: #1]}}}
@@ -83,19 +94,16 @@
 
 % Report sections
 \input{sections/01-introduction}
-\input{sections/02-user-manual}
-\input{sections/03-design-choices}
-\input{sections/05-special-elements}
-\input{sections/08-limitations}
-\input{sections/04-division-of-workload}
-\input{sections/06-teamwork-experience}
-\input{sections/09-next-steps}
-\input{sections/07-conclusion}
-\input{sections/10-ai-disclaimer}
+\input{sections/02-game}
+\input{sections/03-implementation}
+\input{sections/04-project-management}
+\input{sections/05-limitations}
+\input{sections/06-conclusion}
+\input{sections/07-ai-disclaimer}
 
-% Appendices (optional)
-% \appendix
-% \input{appendices/appendix-a}
-% \input{appendices/appendix-b}
+% Appendices
+\newpage
+\appendix
+\input{appendices/appendix-a}
 
 \end{document}

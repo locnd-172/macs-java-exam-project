@@ -1,0 +1,331 @@
+\section{Game and Gameplay}
+
+\subsection{Setting and Story}
+
+\begin{itemize}
+    \item \textbf{Theme:} many young people hustle after different dreams, and
+    under the pressure they can lose their sense of direction. The game is a
+    quiet journey: noticing small moments and thinking about what matters.
+    \item \textbf{Premise:} the player books an ``escape from daily life'' tour.
+    All that arrives is a postcard:
+\end{itemize}
+
+\begin{quote}
+    \itshape
+    where the wind blows.\\
+    where we talk about what is coming.\\
+    where you meet yourself.
+\end{quote}
+
+\begin{itemize}
+    \item \textbf{Journey:} from a village, the player takes one of
+    two trails, through the forest or up the rocky stairs, to a weather station
+    on the summit.
+    \item \textbf{People:}
+    \begin{itemize}
+        \item Daniel, a van driver at the Pickup Point
+        \item Emma, a caf\'e owner at the Crossroads
+        \item Alex, who mends the stairs
+        \item Andy, who keeps the station.
+    \end{itemize}
+    \item \textbf{Ending:} at the weather station, the player receives an
+    objective assessment of their archetype, based on the choices they made
+    along the way.
+\end{itemize}
+
+\subsection{User Manual}
+\label{sec:user-manual}
+
+\subsubsection{Starting and Leaving}
+
+Run \code{com.alongtheway.Main} (Java 21, Maven project). The main menu
+accepts:
+
+\begin{itemize}
+    \item \code{new}, \code{start}: asks for name (\code{Traveler} by default), shows game intro, and starts at the Pickup Point.
+    \item \code{load}, \code{resume}: listed in the menu but
+    \textbf{not implemented yet}.
+    \item \code{quit}, \code{exit}, \code{stop}: quit the game and closes the program.
+\end{itemize}
+
+\subsubsection{Commands}
+
+\begin{itemize}
+    \item \textbf{Move}
+    \begin{itemize}
+        \item Go to a linked place by direction (\code{n}, \code{sw}, \ldots) or name, e.g.\ \code{go north}, \code{go to the crossroads}.
+        \item Tokens: \code{go}, \code{move}, \code{walk}, \code{head}, \code{enter}, \code{visit}, \code{travel}, \code{return}.
+    \end{itemize}
+    \item \textbf{Look}
+    \begin{itemize}
+        \item Describe the surroundings, an item, or a person, e.g.\ \code{look}, \code{examine board}.
+        \item Tokens: \code{look}, \code{examine}, \code{inspect}, \code{read}, \code{check}, \code{view}, \code{see}, \code{observe}.
+    \end{itemize}
+    \item \textbf{Take}
+    \begin{itemize}
+        \item Pick up a movable item, e.g.\ \code{take rope}.
+        \item Tokens: \code{take}, \code{get}, \code{pick}, \code{pickup}, \code{collect}.
+    \end{itemize}
+    \item \textbf{Drop}
+    \begin{itemize}
+        \item Put down a carried item, e.g.\ \code{drop rope}.
+        \item Tokens: \code{drop}, \code{put}, \code{throw}.
+    \end{itemize}
+    \item \textbf{Use}
+    \begin{itemize}
+        \item Use a carried item at the current place, e.g.\ \code{use rope}.
+        \item Tokens: \code{use}, \code{try}.
+    \end{itemize}
+    \item \textbf{Talk}
+    \begin{itemize}
+        \item Talk to a person who is here, e.g.\ \code{talk to Emma}.
+        \item Tokens: \code{talk}, \code{speak}, \code{chat}, \code{ask}.
+    \end{itemize}
+    \item \textbf{Help a person}
+    \begin{itemize}
+        \item Offer help to someone who is here, e.g.\ \code{help Alex}.
+        \item Tokens: \code{help}, \code{offer}, \code{support}, followed by the person.
+    \end{itemize}
+    \item \textbf{List commands}
+    \begin{itemize}
+        \item Show what can be typed.
+        \item Tokens: \code{help} on its own.
+    \end{itemize}
+    \item \textbf{Inventory}
+    \begin{itemize}
+        \item List the carried items.
+        \item Tokens: \code{inventory}, \code{i}.
+    \end{itemize}
+    \item \textbf{Journal}
+    \begin{itemize}
+        \item List the collected clues.
+        \item Tokens: \code{journal}, \code{review}.
+    \end{itemize}
+    \item \textbf{Leave}
+    \begin{itemize}
+        \item Return to the main menu.
+        \item Tokens: \code{quit}, \code{exit}, \code{stop}.
+    \end{itemize}
+\end{itemize}
+
+\subsubsection{World Map}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]
+        {images/macs-java-exam-project-g1-World.drawio.png}
+    \caption{World map. The opposite direction leads back.}
+\end{figure}
+
+\begin{table}[H]
+    \centering
+    \small
+    \caption{Details of the locations}
+    \begin{tabularx}{\textwidth}{@{}ll>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+        \toprule
+        \textbf{Location} & \textbf{Person} & \textbf{Items} & \textbf{Things to check} \\
+        \midrule
+        Pickup Point & Daniel & bottle, first-aid kit, rope, binoculars & notice board, sign, shelf, van \\
+        Crossroads & Emma & none & signpost, tracks, bundle \\
+        Forest Stream & none & plank & bridge, broken logs, stream, stones \\
+        Rocky Stairs & Alex & loose stone & gap, hammer, lever \\
+        Weather Station & Andy & none & gauge, radio, logbook, lamp \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\subsubsection{Bag and Finishing}
+
+\begin{itemize}
+    \item The bag holds \textbf{two items}; drop one before taking a third.
+    Fixed objects cannot be picked up.
+    \item \textbf{To finish}, reach the Weather Station and act there:
+    \code{help Andy}, \code{use rope}, or \code{use first-aid kit}.
+    \item \textbf{Sample run:} \code{new} $\to$ name $\to$
+    \code{take rope} $\to$ \code{go north} $\to$ \code{help Emma}
+    $\to$ \code{go northeast} $\to$ \code{help Alex} $\to$
+    \code{go northwest} $\to$ \code{help Andy}.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.75\textwidth}
+        \centering
+        \imagebox{images/gameplay.png}{4.5cm}
+            {Console screenshot: main menu, name prompt, introduction, and a few commands.}
+    \end{minipage}
+    \caption{A game session}
+\end{figure}
+
+\subsection{Game Concepts}
+
+Locations, characters, and items are what their names say. The other concepts:
+
+\begin{table}[H]
+    \centering
+    \small
+    \caption{Concepts behind the journal and the assessment}
+    \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.8cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{4.1cm}@{}}
+        \toprule
+        \textbf{Concept} & \textbf{Meaning} & \textbf{Class} \\
+        \midrule
+        Journal & The player's notebook; an entry (a clue) is added the first time its action succeeds at that place & \code{Journal}, \code{JournalEntry} \\
+        Assessment dimension & One of eight traits on which choices are measured & \code{AssessmentDimension} \\
+        Observation & What a location, action, and target count for: a value from 0 to 4 on some assessment dimensions; written in the content files & list of \code{Dimension} (trait and value) \\
+        Observation record & An observation that the player actually triggered & \code{ObservationRecord} \\
+        Archetype & A named profile with a description and weights on three dimensions & \code{Archetype} \\
+        Assessment engine & Keeps the records and calculates the result & \code{AssessmentEngine} \\
+        Assessment report & The matched archetype and the dimension scores shown at the end & \code{AssessmentReport} \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\subsection{Scoring Mechanism}
+
+\subsubsection{Recording Behaviour}
+
+\begin{itemize}
+    \item \textbf{Report:} after a successful \code{take}, \code{drop},
+    \code{use}, \code{talk}, \code{examine}, or help to a person, the action
+    calls \code{GameSession.observe(action, targetId, content)}.
+    \item \textbf{Score:} it counts only if the content defines values for that
+    location, action, and target. Currently \code{take}, \code{use}, and
+    helping a person (recorded as \code{assist}) do.
+    \item \textbf{Keep:} only the \textbf{first} observation triggered in each location
+    is stored, so a game has at most five records.
+    \item \textbf{Silent:} nothing on screen says which choice counted.
+\end{itemize}
+
+\subsubsection{Scale and Formulas}
+
+\begin{enumerate}
+    \item Each record gives values from \textbf{0 to 4} on some dimensions;
+    2 is neutral.
+    \item The \textbf{score of a dimension} $d$ is the mean of its recorded
+    values, scaled to 0--100:
+    \[ s_d = \frac{\mathrm{mean}_d - 0}{4 - 0} \times 100 \]
+    \item The \textbf{match of an archetype} $a$, with weights $w_{a,d}$, is a
+    weighted average. A dimension that was never observed counts as 50:
+    \[ M_a = \frac{\sum_d w_{a,d}\, s_d}{\sum_d w_{a,d}} \]
+\end{enumerate}
+
+\subsubsection{Choosing the Archetype and Showing the Result}
+
+\begin{itemize}
+    \item The highest $M_a$ \textbf{above 50} wins; on a tie, the first one in
+    the file wins.
+    \item If no archetype is above 50, the profile is ``not clear yet''.
+    \item The result shows the ending text, the archetype with its description,
+    and the scores of the observed dimensions.
+\end{itemize}
+
+\subsubsection{Worked Example (Sample Run)}
+
+\begin{table}[H]
+    \centering
+    \small
+    \caption{Records of the sample run}
+    \begin{tabular}{@{}lll@{}}
+        \toprule
+        \textbf{Location} & \textbf{Choice} & \textbf{Values} \\
+        \midrule
+        Pickup Point & \code{take rope} & independence 3, assertiveness 3 \\
+        Crossroads & \code{help Emma} & sociability 4, empathy 3, openness 3 \\
+        Rocky Stairs & \code{help Alex} & responsibility 4, sociability 3, empathy 3 \\
+        Weather Station & \code{help Andy} & responsibility 4, sociability 3, empathy 2 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{itemize}
+    \item \textbf{Scores:} responsibility 100; sociability
+    $\frac{(4+3+3)/3}{4} \times 100 = 83$; openness, independence, and
+    assertiveness 75; empathy 67. Curiosity and caution were not observed.
+    \item \textbf{Matches:} Compass 85.3, Lighthouse 80.0, Hearth 75.7,
+    Kite 75.0, Lightning Rod 63.3, Barometer 57.7.
+    \item \textbf{Winner:}
+    $M_{\mathrm{Compass}} = (5 \cdot 75 + 4 \cdot 100 + 4 \cdot 83.3) / 13 = 85.3$.
+\end{itemize}
+
+\begin{lstlisting}[title={Console output at the end of the sample run}]
+===== YOUR REPORT =====
+
+Your archetype: The Compass
+When the group is lost, you point, and others follow. You would rather be
+wrong and moving than right and still. But a needle that never wavers does
+not hear when the group says it is tired.
+
+Made up of:
+  OPENNESS: 75
+  INDEPENDENCE: 75
+  EMPATHY: 67
+  SOCIABILITY: 83
+  ASSERTIVENESS: 75
+  RESPONSIBILITY: 100
+\end{lstlisting}
+
+\subsection{Dimensions and Archetypes}
+
+\subsubsection{The Eight Dimensions}
+
+\begin{table}[H]
+    \centering
+    \small
+    \caption{Dimensions, with choices that record them (value)}
+    \begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+        \toprule
+        \textbf{Dimension} & \textbf{Meaning in this game} & \textbf{Example choices} \\
+        \midrule
+        Openness & Listens to other views, takes in new ones & help Emma (3), take binoculars (2) \\
+        Curiosity & Checks, looks closer, digs for information & take binoculars (4) \\
+        Independence & Acts alone, copes without help & take rope (3), use plank (3) \\
+        Empathy & Cares about others, gives something up for them & take first-aid kit (4) \\
+        Sociability & Seeks and shares company & help Emma (4) \\
+        Assertiveness & Takes the lead, pushes for an outcome & use plank (4), use loose stone (4) \\
+        Caution & Avoids risk, prepares, waits for the right moment & take water bottle (3) \\
+        Responsibility & Takes on duty for the outcome & help Alex (4), help Andy (4) \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\subsubsection{The Six Archetypes}
+
+\begin{table}[H]
+    \centering
+    \small
+    \caption{Strength and blind spot of each archetype}
+    \begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+        \toprule
+        \textbf{Archetype} & \textbf{Strength} & \textbf{Blind spot} \\
+        \midrule
+        The Barometer & Senses a change early and checks until it is understood & May watch so long that they never set out \\
+        The Kite & Goes their own way, open to every direction & Has no one to come home to \\
+        The Hearth & People drift toward them and stay & May keep no warmth for themselves \\
+        The Compass & Points the way when a group is lost & May not hear that the group is tired \\
+        The Lightning Rod & Asks the question nobody wants to ask & Brave, but tiring \\
+        The Lighthouse & Stays at the post so others find their way & Stands alone \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \small
+    \caption{Archetype weights (darker means heavier)}
+    \begin{tabular}{@{}lcccccccc@{}}
+        \toprule
+        \textbf{Archetype}
+        & \rotatebox{70}{Openness} & \rotatebox{70}{Curiosity}
+        & \rotatebox{70}{Independence} & \rotatebox{70}{Empathy}
+        & \rotatebox{70}{Sociability} & \rotatebox{70}{Assertiveness}
+        & \rotatebox{70}{Caution} & \rotatebox{70}{Responsibility} \\
+        \midrule
+        The Barometer     &       & \wt{5} & \wt{4} &       &       &       & \wt{4} &       \\
+        The Kite          & \wt{4} &       & \wt{5} &       &       & \wt{4} &       &       \\
+        The Hearth        & \wt{3} &       &       & \wt{4} & \wt{5} &       &       &       \\
+        The Compass       &       &       &       &       & \wt{4} & \wt{5} &       & \wt{4} \\
+        The Lightning Rod &       & \wt{3} &       & \wt{5} &       & \wt{2} &       &       \\
+        The Lighthouse    &       &       &       & \wt{3} &       &       & \wt{2} & \wt{5} \\
+        \bottomrule
+    \end{tabular}
+\end{table}
