@@ -1,0 +1,46 @@
+% Front page, replicated from the VUB Word template "Rapport basis.docx".
+% All positions are measured from the top-left corner of the A4 page.
+\begin{titlepage}
+\fontfamily{DejaVuSans-TLF}\selectfont % closest pdfLaTeX match for Verdana
+\setstretch{1}
+\begin{tikzpicture}[remember picture, overlay,
+    shift={(current page.north west)},
+    every node/.style={anchor=north west, inner sep=0pt, outer sep=0pt}]
+
+    % Logo
+    \node at (1.80cm,-2.00cm)
+        {\includegraphics[width=5.67cm]{images/vub-logo.png}};
+
+    % Orange triangle on the right edge
+    \fill[vuborange]
+        (21cm,-9.00cm) -- (15.35cm,-9.00cm) -- (21cm,-24.70cm) -- cycle;
+
+    % Title
+    \node[text width=12.5cm] at (2.5cm,-8.75cm)
+        {\raggedright\color{vubblue}\fontsize{27}{32}\selectfont\spaceskip=0.35em\relax
+         \MakeUppercase{Somewhere Along the Way}\par};
+
+    % Subtitle
+    \node[text width=12.5cm] at (2.5cm,-12.25cm)
+        {\raggedright\color{vuborange}\fontsize{14}{17}\selectfont
+         \MakeUppercase{Exam Project Report}\par
+         \vspace{0.35cm}
+         \color{black}\fontsize{12}{15}\selectfont
+         Programming in Java -- 011589\par
+         \vspace{0.2cm}
+         \today\par};
+
+    % Optional picture: add images/cover.png to fill the empty area
+    \IfFileExists{images/cover.png}{%
+        \node[anchor=center] at (10.5cm,-18.40cm)
+            {\includegraphics[width=12cm,height=8.5cm,keepaspectratio]
+             {images/cover.png}};
+    }{}
+
+    % Authors
+    \node[anchor=south west, text width=16cm] at (2.5cm,-25.05cm)
+        {\raggedright\fontsize{12}{15}\selectfont
+         Dang Loc Nguyen -- \href{mailto:Dang.Loc.Nguyen@vub.be}{Dang.Loc.Nguyen@vub.be}\\
+         Sufian Ahmad -- \href{mailto:Sufian.Ahmad@vub.be}{Sufian.Ahmad@vub.be}\par};
+\end{tikzpicture}
+\end{titlepage}

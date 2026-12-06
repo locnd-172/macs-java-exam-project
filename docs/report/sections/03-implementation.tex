@@ -1,0 +1,220 @@
+\section{Technical Implementation}
+
+\textbf{API documentation} (path from the
+project root): 
+\code{docs/javadoc/apidocs/index.html}
+
+\subsection{Technology and Build}
+
+\begin{itemize}
+    \item This project uses JDK 21, and additionally JUnit 5 for testing and Jackson for JSON processing.
+    \item \textbf{Maven} was used as project build tool. This is because it provides some convenient features like managing dependencies (Jackson, JUnit) declared in
+    \code{pom.xml}, a standard project layout, and one build, test, and Javadoc
+    workflow in any IDE or terminal.
+\end{itemize}
+
+\subsection{Design Choices}
+
+\subsubsection{Layered Architecture}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.62\linewidth]{images/architecture.png}
+    \caption{Packages and dependency direction.}
+\end{figure}
+
+The layered architecture was used for this project partly because its familiarity and ease of application. It also has elements that make class development clear and straightforward, for example:
+\begin{itemize}
+    \item \textbf{One-way dependencies:} the domain never calls the upper
+    layers and never reads files.
+    \item \textbf{Isolated technology:} Jackson is used only in \code{repository}, and console input and output go through
+    \code{GameConsole}.
+\end{itemize}
+
+However, there are still some aspects that aren't entirely correct, for example the domain still builds some screen text, in the \code{toDisplayString()} methods of \code{Journal} and \code{AssessmentReport}. We accept this for now to keep the code short.
+
+\code{util} and \code{config} are shared helpers which are used across packages and layers.
+
+The UML class diagram of these packages is in Appendix~\ref{app:uml}.
+
+\subsubsection{Design Patterns}
+
+\begin{itemize}
+    \item \textbf{Command:} the \code{Action} interface, implemented by concrete
+    classes in \code{action.impl}. One class per behaviour, so there is no
+    large \code{switch}.
+    \item \textbf{Simple factory:} \code{ActionFactory.create(command)} is the
+    one place that maps verbs to actions.
+    \item \textbf{Repository:} the \code{repository} package hides the data storage method and format, so upper layers don't need to know about the implementation details.
+\end{itemize}
+
+\subsubsection{Object-Oriented Design}
+
+Several OOP elements are demonstrated in the project, such as:
+\begin{itemize}
+    \item \textbf{Encapsulation:} getters such as
+    \code{Inventory.getItems()} and \code{Journal.listEntries()}
+    return copies.
+    \item \textbf{Polymorphism:} \code{GameService} runs every command
+    through the same \code{Action} interface.
+\end{itemize}
+
+\subsubsection{Code Design Discussion}
+
+Layered architectures usually include DTOs and DAOs, but this project uses
+neither:
+
+\begin{itemize}
+    \item \textbf{DTO:} there is one process and a string-only UI, so DTOs
+    would only duplicate the domain classes.
+    \item \textbf{DAO:} the data is read-only JSON, read with a single call,
+    and three repositories share \code{world.json}, so a DAO would only pass
+    the data through.
+\end{itemize}
+
+They would be needed for save files or a web API (DTO), and for a database or
+much larger content (DAO).
+
+\textbf{What this design enables:} the project is easy to extend, and the
+same structure could grow beyond a console game.
+
+\begin{itemize}
+    \item \textbf{New content:} locations, items, characters, texts, and
+    observations are added by editing JSON only, since story and scores are
+    kept apart from the rules in Java.
+    \item \textbf{New command:} add a verb with its words, one \code{Action}
+    class, and one factory case.
+    \item \textbf{Another interface:} string in, string out, so a GUI or web can replace the console.
+    \item \textbf{Another storage:} changes stay mainly in \code{repository}
+    and its wiring.
+\end{itemize}
+
+\subsection{Data Storage}
+
+\subsubsection{Why JSON}
+
+\begin{itemize}
+    \item The content is nested (location $\to$ characters, items, texts,
+    observations), which JSON expresses directly, unlike flat formats such as CSV or properties files.
+    \item It is readable plain text, so changes can be reviewed in Git.
+    setup work.
+\end{itemize}
+
+\subsubsection{Content Files}
+
+\begin{table}[H]
+    \centering
+    \small
+    \caption{Content files in \code{resources/narrative}}
+    \begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{4.4cm}@{}}
+        \toprule
+        \textbf{File} & \textbf{Content} & \textbf{Loaded by} \\
+        \midrule
+        \code{world.json} & Intro, ending, locations, links, start/exit flags, characters, items, texts, observations & \code{WorldRepository}, \code{NarrationRepository}, \code{ObservationRepository} \\
+        \code{journals.json} & Clues, with location, action, and target & \code{JournalRepository} \\
+        \code{archetypes.json} & Name, description, dimension weights & \code{ArchetypeRepository} \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\subsection{Special Elements}
+
+\subsubsection{Responsibilities of main Classes}
+
+\begin{table}[H]
+    \centering
+    \small
+    \caption{Who does what}
+    \begin{tabularx}{\textwidth}{@{}ll>{\raggedright\arraybackslash}X@{}}
+        \toprule
+        \textbf{Class} & \textbf{Layer} & \textbf{Responsibility} \\
+        \midrule
+        \code{GameConsole} & UI & Reads input and prints output \\
+        \code{GameMenu} & Application & Routes input to the menu or the game \\
+        \code{GameService} & Application & Runs a game from start to ending \\
+        \code{GameSession} & Domain & Holds the state of one play \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\subsubsection{Repositories and Message Lookup}
+
+\textbf{Loading content:} each repository reads one JSON file.
+
+\begin{table}[H]
+    \centering
+    \small
+    \caption{Which repository loads which file}
+    \begin{tabularx}{\textwidth}{@{}ll>{\raggedright\arraybackslash}X@{}}
+        \toprule
+        \textbf{Repository} & \textbf{File} & \textbf{Result} \\
+        \midrule
+        \code{WorldRepository} & \code{world.json} & \code{World} with linked locations \\
+        \code{ObservationRepository} & \code{world.json} & observations by location, action, target \\
+        \code{NarrationRepository} & \code{world.json} & \code{NarrativeContent} \\
+        \code{JournalRepository} & \code{journals.json} & clues by key \\
+        \code{ArchetypeRepository} & \code{archetypes.json} & list of \code{Archetype} \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+Each new game gets a fresh \code{World}, so games never share changed state.
+
+\textbf{Changing the storage} (e.g.\ to a database) only means changing the
+repositories: the layers above keep calling the same \code{load()} methods and
+receive the same domain objects.
+
+\textbf{Finding the message:} a response is identified by
+\textbf{location / action / target} (a character or an item).
+\code{NarrativeContent.message} resolves it:
+
+\begin{lstlisting}[title={The three parts of a response key, with examples}]
+location   / action / target       stored as
+crossroads / use    / rope (item)  location "crossroads", key "use/rope"
+(any)      / use    / rope (item)  item "rope",           key "use"
+(any)      / help   / emma (char)  character "emma",      key "help"
+\end{lstlisting}
+
+Targets match by name or alias. The first match wins.
+
+\subsubsection{Use of \texorpdfstring{\code{static}}{static}}
+
+\begin{table}[H]
+    \centering
+    \small
+    \caption{Where \code{static} is used}
+    \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}X@{}}
+        \toprule
+        \textbf{Use} & \textbf{Examples} \\
+        \midrule
+        Constants & \code{GameConstants}, action names, JSON field \\
+        Stateless helpers & \code{TextUtils}, \code{JsonUtils} \\
+        Look-up methods & \code{CommandVerb.fromInputToken}, \code{MenuOption.fromInput} \\
+        Shared reader & \code{JsonUtils.MAPPER} \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\subsubsection{Defining and Exposing Constants}
+
+\begin{itemize}
+    \item \textbf{Define:} topic classes in \code{config.constants}, e.g.\
+    \code{MessageConstants}.
+    \item \textbf{Expose:} through \code{GameConstants}, e.g.\
+    \code{GameConstants.Messages.TAKE\_FIXED}.
+    \item \textbf{Keep local:} e.g.\ \code{OBSERVED\_ACTION} in the actions.
+    \item \textbf{Enums:} e.g.\ \code{Direction}, \code{CommandVerb}.
+\end{itemize}
+
+\begin{lstlisting}[title={Exposing a group of constants}]
+public final class GameConstants {
+    private GameConstants() { }
+
+    public static final class Messages extends MessageConstants {
+        private Messages() { }
+    }
+}
+
+// usage
+session.respond(GameConstants.Messages.TAKE_FIXED);
+\end{lstlisting}

@@ -15,9 +15,12 @@
 \usepackage{booktabs}
 \usepackage{tabularx}
 \usepackage{array}
+% Space between table rows, in all tables
+\renewcommand{\arraystretch}{1.4}
 
 % Images and diagrams
 \usepackage{graphicx}
+\usepackage[export]{adjustbox}
 \usepackage{float}
 
 % Links
@@ -26,41 +29,83 @@
 \usepackage{listings}
 \usepackage{longtable}
 
-% Line spacing
-\onehalfspacing
+% Compact lists and formulas
+\usepackage{enumitem}
+\setlist{nosep, topsep=2pt, leftmargin=1.4em}
+\usepackage{amsmath}
 
-% Report information
-\title{\textbf{Somewhere Along the Way}\\
-Project Report}
-\author{
-    Dang Loc Nguyen\\
-    Sufian Ahmad
+% Front page (VUB template): DejaVu Sans on the front page only,
+% Latin Modern for the rest of the report
+\usepackage{DejaVuSans}
+\renewcommand{\familydefault}{\rmdefault}
+% Monospaced font for code
+\usepackage[scaled=0.84]{DejaVuSansMono}
+\usepackage[table]{xcolor}
+\usepackage{tikz}
+\definecolor{vuborange}{HTML}{FF6600}
+\definecolor{vubblue}{HTML}{003399}
+
+% Inline code: identifiers, file names, and typed commands
+\definecolor{codecolor}{HTML}{A3155A}
+\DeclareRobustCommand{\code}[1]{\textcolor{codecolor}{\texttt{#1}}}
+
+% Line spacing
+\setstretch{1.1}
+
+% Diagrams
+\usetikzlibrary{positioning}
+\tikzset{box/.style={draw=vubblue, rounded corners=2pt, align=center,
+    inner sep=5pt, font=\small}}
+
+% Code excerpts
+\lstset{basicstyle=\ttfamily\footnotesize, frame=single, columns=fullflexible,
+    keepspaces=true, breaklines=true}
+
+% Archetype weight cell, shaded by weight
+\newcommand{\wt}[1]{\cellcolor{vuborange!\the\numexpr#1*12\relax}#1}
+
+% Open points that must be removed before submission
+\newcommand{\todo}[1]{\textcolor{red}{\textbf{[TODO: #1]}}}
+
+% Image slot: shows a red placeholder until the image file exists
+% \imagebox{file}{height}{what to put there}
+\newcommand{\imagebox}[3]{%
+    \IfFileExists{#1}{%
+        \includegraphics[width=\linewidth,height=#2,keepaspectratio]{#1}%
+    }{%
+        \fbox{\begin{minipage}[c][#2][c]{0.92\linewidth}
+            \centering\small\color{red}
+            \textbf{Image needed:}\\\texttt{\detokenize{#1}}\\[4pt]
+            #3
+        \end{minipage}}%
+    }%
 }
-\date{\today}
 
 \begin{document}
 
 % Title page
-\maketitle
-\thispagestyle{empty}
-\newpage
+\input{sections/00-frontpage}
+\setcounter{page}{2}
 
 % Table of contents
+\setcounter{tocdepth}{2}
 \tableofcontents
 \newpage
 
 % Report sections
 \input{sections/01-introduction}
-\input{sections/02-user-manual}
-\input{sections/03-design-choices}
-\input{sections/04-division-of-workload}
-\input{sections/05-special-elements}
-\input{sections/06-teamwork-experience}
-\input{sections/07-conclusion}
+\input{sections/02-game}
+\input{sections/03-implementation}
+\input{sections/04-project-management}
+\input{sections/05-limitations}
+% Hidden for now: \input{sections/06-conclusion}
+\input{sections/07-ai-disclaimer}
 
-% Appendices (optional)
-% \appendix
-% \input{appendices/appendix-a}
-% \input{appendices/appendix-b}
+% Appendices
+\newpage
+\appendix
+\input{appendices/appendix-a}
+\newpage
+\input{appendices/appendix-b}
 
 \end{document}

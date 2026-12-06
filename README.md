@@ -4,7 +4,7 @@
 
 A console-based text adventure.
 
-- **Story:** Looking for a break, you book an "escape from reality" tour and arrive at a highland village, climbing mountain trails toward a summit.
+- **Story:** Looking for a break, you book an "escape from daily life" tour and arrive at a highland village, climbing mountain trails toward a summit.
 - **Gameplay:** Explore places, collect clues in your journal, and interact with people.
 - **Assessment:** Your actions are recorded across and matched to an archetypes at the end of the journey.
 
