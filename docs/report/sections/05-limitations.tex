@@ -5,18 +5,17 @@
 \subsubsection{Gameplay}
 
 \begin{itemize}
-    \item \textbf{Simple parser:} one command per line; the first word must be
+    \item \textbf{Simple parser:} one command per line. The first word must be
     a listed token, and the rest is read as one target.
     \item \textbf{Extra words are ignored:} \code{use rope on bridge} only
     uses the rope.
     \item \textbf{Use needs the inventory:} a thing that has not been picked up
     cannot be used, so fixed objects such as the lever are never usable.
-    \item \textbf{Name prompt:} even \code{quit} is taken as the name.
 \end{itemize}
 
 \subsubsection{Opening a Path (North, South, \ldots)}
 
-Movement only checks that a link exists; no condition opens or closes a
+Movement only checks that a link exists. No condition opens or closes a
 direction. The player can therefore reach the station without dealing with any
 obstacle.
 

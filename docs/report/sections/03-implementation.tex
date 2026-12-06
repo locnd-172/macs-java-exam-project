@@ -7,20 +7,10 @@ project root):
 \subsection{Technology and Build}
 
 \begin{itemize}
-    \item \textbf{Java 21} console application; \textbf{Jackson} reads JSON;
-    \textbf{JUnit 5} for unit tests.
-    \item \textbf{Why Maven:}
-    \begin{itemize}
-        \item libraries and versions are declared in \code{pom.xml} and
-        downloaded automatically, so no jar files are kept in the repository;
-        \item the standard layout separates code, resources (the JSON files, on
-        the classpath), and tests;
-        \item compiling and testing work the same way in an IDE and in a
-        terminal;
-        \item the Javadoc plugin writes the documentation into \code{docs/}.
-    \end{itemize}
-    \item For one small module, Maven's declarative configuration is enough;
-    no build scripting is needed.
+    \item This project uses JDK 21, and additionally JUnit 5 for testing and Jackson for JSON processing.
+    \item \textbf{Maven} was used as project build tool. This is because it provides some convenient features like managing dependencies (Jackson, JUnit) declared in
+    \code{pom.xml}, a standard project layout, and one build, test, and Javadoc
+    workflow in any IDE or terminal.
 \end{itemize}
 
 \subsection{Design Choices}
@@ -29,112 +19,74 @@ project root):
 
 \begin{figure}[H]
     \centering
-    \begin{tikzpicture}[node distance=0.7cm]
-        \node[box, minimum width=8cm] (ui)
-            {\textbf{UI}\\\code{Main}, \code{GameConsole}};
-        \node[box, minimum width=8cm, below=of ui] (app)
-            {\textbf{Application}\\packages \code{service}, \code{parser}, \code{action}};
-        \node[box, minimum width=3.6cm, below=of app, xshift=-2.7cm] (domain)
-            {\textbf{Domain}\\package \code{domain}};
-        \node[box, minimum width=3.6cm, below=of app, xshift=2.7cm] (repo)
-            {\textbf{Data access}\\package \code{repository}};
-        \node[box, minimum width=3.6cm, below=of repo] (json)
-            {\textbf{Resources}\\JSON files};
-        \node[box, minimum width=3.6cm, below=of domain] (util)
-            {\textbf{Utilities}\\package \code{util}};
-        \draw[->, thick] (ui) -- (app);
-        \draw[->, thick] (app.south -| domain) -- (domain);
-        \draw[->, thick] (app.south -| repo) -- (repo);
-        \draw[->, thick] (repo) -- (domain);
-        \draw[->, thick] (repo) -- (json);
-    \end{tikzpicture}
+    \includegraphics[width=0.62\linewidth]{images/architecture.png}
     \caption{Packages and dependency direction.}
 \end{figure}
 
+The layered architecture was used for this project partly because its familiarity and ease of application. It also has elements that make class development clear and straightforward, for example:
 \begin{itemize}
     \item \textbf{One-way dependencies:} the domain never calls the upper
     layers and never reads files.
-    \item \textbf{Isolated technology:} Jackson is used only in
-    \code{repository}; console input and output go through
+    \item \textbf{Isolated technology:} Jackson is used only in \code{repository}, and console input and output go through
     \code{GameConsole}.
-    \item \textbf{Not fully clean yet:} the domain still builds some screen
-    text, in the \code{toDisplayString()} methods of \code{Journal} and
-    \code{AssessmentReport}. We accept this for now to keep the code short.
-    \item \code{util} and \code{config} are shared helpers
 \end{itemize}
+
+However, there are still some aspects that aren't entirely correct, for example the domain still builds some screen text, in the \code{toDisplayString()} methods of \code{Journal} and \code{AssessmentReport}. We accept this for now to keep the code short.
+
+\code{util} and \code{config} are shared helpers which are used across packages and layers.
+
+The UML class diagram of these packages is in Appendix~\ref{app:uml}.
 
 \subsubsection{Design Patterns}
 
 \begin{itemize}
-    \item \textbf{Command:} the \code{Action} interface, implemented by ten
+    \item \textbf{Command:} the \code{Action} interface, implemented by concrete
     classes in \code{action.impl}. One class per behaviour, so there is no
-    large game-loop \code{switch}.
+    large \code{switch}.
     \item \textbf{Simple factory:} \code{ActionFactory.create(command)} is the
     one place that maps verbs to actions.
-    \item \textbf{Repository:} the \code{repository} package hides the file
-    format; \code{SessionRepository} is an interface so that storage can be
-    replaced.
-    \item \textbf{Constructor injection:} \code{GameConsole}, \code{GameMenu},
-    and the actions receive what they need, which keeps dependencies explicit
-    and eases testing.
+    \item \textbf{Repository:} the \code{repository} package hides the data storage method and format, so upper layers don't need to know about the implementation details.
 \end{itemize}
 
-\subsubsection{Object-Oriented Design and Extensibility}
+\subsubsection{Object-Oriented Design}
 
+Several OOP elements are demonstrated in the project, such as:
 \begin{itemize}
     \item \textbf{Encapsulation:} getters such as
     \code{Inventory.getItems()} and \code{Journal.listEntries()}
     return copies.
     \item \textbf{Polymorphism:} \code{GameService} runs every command
     through the same \code{Action} interface.
-    \item \textbf{New content} (locations, items, characters, texts, observations): edit JSON only.
-    \item \textbf{New command:} add a verb and its words, one \code{Action}
-    class, and one factory case.
-    \item \textbf{Main trade-off:} \code{GameService} wires repositories,
-    parser, factory, and session, so changes in these can affect it. In
-    return, actions load nothing themselves.
 \end{itemize}
-
-\begin{figure}[H]
-    \centering
-    \imagebox{images/class-diagram.png}{8cm}
-        {Up-to-date UML class diagram. The preliminary v5 diagram is outdated
-        (it still has \code{Scenario}, \code{Narrator}, and \code{Game}).}
-    \caption{UML class diagram}
-\end{figure}
 
 \subsubsection{Code Design Discussion}
 
-\textbf{No DTO layer} (data carriers between boundaries):
+Layered architectures usually include DTOs and DAOs, but this project uses
+neither:
 
 \begin{itemize}
-    \item \textbf{Why:} one process, string-only UI; DTOs would duplicate the
-    domain.
-    \item \textbf{Cost:} repositories depend on JSON fields and domain
-    constructors.
-    \item \textbf{Needed for:} save files or a web API.
+    \item \textbf{DTO:} there is one process and a string-only UI, so DTOs
+    would only duplicate the domain classes.
+    \item \textbf{DAO:} the data is read-only JSON, read with a single call,
+    and three repositories share \code{world.json}, so a DAO would only pass
+    the data through.
 \end{itemize}
 
-\textbf{No DAO layer} (raw data access):
+They would be needed for save files or a web API (DTO), and for a database or
+much larger content (DAO).
+
+\textbf{What this design enables:} the project is easy to extend, and the
+same structure could grow beyond a console game.
 
 \begin{itemize}
-    \item \textbf{Why:} read-only JSON, one call (\code{JsonUtils.read}); three
-    repositories share \code{world.json}.
-    \item \textbf{Cost:} the file is parsed three times; field names repeat.
-    \item \textbf{Needed for:} a database or much larger content.
-\end{itemize}
-
-\textbf{What this design enables:}
-
-\begin{itemize}
-    \item \textbf{Another interface:} string in, string out; GUI, web, or chat
-    bot can replace the console.
+    \item \textbf{New content:} locations, items, characters, texts, and
+    observations are added by editing JSON only, since story and scores are
+    kept apart from the rules in Java.
+    \item \textbf{New command:} add a verb with its words, one \code{Action}
+    class, and one factory case.
+    \item \textbf{Another interface:} string in, string out, so a GUI or web can replace the console.
     \item \textbf{Another storage:} changes stay mainly in \code{repository}
     and its wiring.
-    \item \textbf{Content apart from mechanism:} story and scores in JSON,
-    rules in Java.
-    \item \textbf{Constructor injection and layers:} easier testing; a good fit
-    for frameworks such as Spring.
 \end{itemize}
 
 \subsection{Data Storage}
@@ -143,11 +95,8 @@ project root):
 
 \begin{itemize}
     \item The content is nested (location $\to$ characters, items, texts,
-    observations), which JSON expresses directly; flat formats such as CSV or
-    properties files do not.
-    \item It separates story from code: text changes need no Java changes.
+    observations), which JSON expresses directly, unlike flat formats such as CSV or properties files.
     \item It is readable plain text, so changes can be reviewed in Git.
-    \item The content is small and read-only, so a database would only add
     setup work.
 \end{itemize}
 
@@ -168,49 +117,22 @@ project root):
     \end{tabularx}
 \end{table}
 
-\begin{lstlisting}[title={Shortened excerpt of a location in \texttt{world.json}}]
-{ "id": "crossroads", "name": "Crossroads",
-  "aliases": ["crossroads", "fork"],
-  "links": { "northwest": "forest", "northeast": "rocks" },
-  "responses": { "arrival": "The path splits in two: ..." },
-  "observations": {
-    "assist": { "emma": [ { "dimension": "SOCIABILITY", "value": 4 }, ... ] }
-  },
-  "characters": [ { "id": "emma", "name": "Emma", ... } ],
-  "items": [ ... ] }
-\end{lstlisting}
-
-\subsubsection{Identifiers}
-
-\begin{itemize}
-    \item \textbf{Content} (location, item, character): predefined one-word
-    \code{String}s (\code{rope}, \code{alex}), stable for cross-references in
-    JSON.
-    \item \textbf{Runtime} (player, session): random UUIDs, unique without a
-    counter.
-    \item \textbf{Players} never type IDs; names and aliases are matched.
-\end{itemize}
-
 \subsection{Special Elements}
 
-\subsubsection{Responsibilities of the Main Classes}
+\subsubsection{Responsibilities of main Classes}
 
 \begin{table}[H]
     \centering
     \small
     \caption{Who does what}
-    \begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}X@{}}
+    \begin{tabularx}{\textwidth}{@{}ll>{\raggedright\arraybackslash}X@{}}
         \toprule
-        \textbf{Class} & \textbf{Layer (package)} & \textbf{Responsibility} \\
+        \textbf{Class} & \textbf{Layer} & \textbf{Responsibility} \\
         \midrule
-        \code{GameConsole} & UI (root package) &
-        Reads lines, prints replies and the menu; handles only strings and knows no game rules \\
-        \code{GameMenu} & Application (\code{service}) &
-        Routes each line to the game or to a menu option; knows whether the program keeps running \\
-        \code{GameService} & Application (\code{service}) &
-        Runs the life cycle of a game: creates the session, parses and executes commands, produces the ending \\
-        \code{GameSession} & Domain (\code{domain}) &
-        State of one playthrough (world, player, assessment, clues) and its rules: \code{observe}, \code{canFinish} \\
+        \code{GameConsole} & UI & Reads input and prints output \\
+        \code{GameMenu} & Application & Routes input to the menu or the game \\
+        \code{GameService} & Application & Runs a game from start to ending \\
+        \code{GameSession} & Domain & Holds the state of one play \\
         \bottomrule
     \end{tabularx}
 \end{table}
@@ -236,12 +158,7 @@ project root):
     \end{tabularx}
 \end{table}
 
-\begin{itemize}
-    \item Each new game gets a fresh \code{World}, so games never share changed
-    state.
-    \item A link is declared once; the reverse direction is added
-    automatically.
-\end{itemize}
+Each new game gets a fresh \code{World}, so games never share changed state.
 
 \textbf{Changing the storage} (e.g.\ to a database) only means changing the
 repositories: the layers above keep calling the same \code{load()} methods and
@@ -258,7 +175,7 @@ crossroads / use    / rope (item)  location "crossroads", key "use/rope"
 (any)      / help   / emma (char)  character "emma",      key "help"
 \end{lstlisting}
 
-Targets match by name or alias; the first match wins.
+Targets match by name or alias. The first match wins.
 
 \subsubsection{Use of \texorpdfstring{\code{static}}{static}}
 

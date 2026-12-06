@@ -4,8 +4,7 @@
 
 \begin{itemize}
     \item \textbf{Theme:} many young people hustle after different dreams, and
-    under the pressure they can lose their sense of direction. The game is a
-    quiet journey: noticing small moments and thinking about what matters.
+    under the pressure they can lose their sense of direction.
     \item \textbf{Premise:} the player books an ``escape from daily life'' tour.
     All that arrives is a postcard:
 \end{itemize}
@@ -38,8 +37,7 @@
 
 \subsubsection{Starting and Leaving}
 
-Run \code{com.alongtheway.Main} (Java 21, Maven project). The main menu
-accepts:
+Run \code{com.alongtheway.Main}. The main menu accepts:
 
 \begin{itemize}
     \item \code{new}, \code{start}: asks for name (\code{Traveler} by default), shows game intro, and starts at the Pickup Point.
@@ -53,7 +51,7 @@ accepts:
 \begin{itemize}
     \item \textbf{Move}
     \begin{itemize}
-        \item Go to a linked place by direction (\code{n}, \code{sw}, \ldots) or name, e.g.\ \code{go north}, \code{go to the crossroads}.
+        \item Go to a linked place by direction or name, e.g.\ \code{go north}, \code{go to the crossroads}.
         \item Tokens: \code{go}, \code{move}, \code{walk}, \code{head}, \code{enter}, \code{visit}, \code{travel}, \code{return}.
     \end{itemize}
     \item \textbf{Look}
@@ -137,7 +135,7 @@ accepts:
 \subsubsection{Bag and Finishing}
 
 \begin{itemize}
-    \item The bag holds \textbf{two items}; drop one before taking a third.
+    \item The bag holds \textbf{two items}. Drop one before taking a third.
     Fixed objects cannot be picked up.
     \item \textbf{To finish}, reach the Weather Station and act there:
     \code{help Andy}, \code{use rope}, or \code{use first-aid kit}.
@@ -149,11 +147,9 @@ accepts:
 
 \begin{figure}[H]
     \centering
-    \begin{minipage}{0.75\textwidth}
-        \centering
-        \imagebox{images/gameplay.png}{4.5cm}
-            {Console screenshot: main menu, name prompt, introduction, and a few commands.}
-    \end{minipage}
+    % The first line, the typed player name, is cropped off
+    \adjincludegraphics[trim={0 0 0 {.036\height}}, clip, width=0.8\linewidth]
+        {images/sample-game-play.png}
     \caption{A game session}
 \end{figure}
 
@@ -161,157 +157,128 @@ accepts:
 
 Locations, characters, and items are what their names say. The other concepts:
 
-\begin{table}[H]
-    \centering
-    \small
-    \caption{Concepts behind the journal and the assessment}
-    \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.8cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{4.1cm}@{}}
-        \toprule
-        \textbf{Concept} & \textbf{Meaning} & \textbf{Class} \\
-        \midrule
-        Journal & The player's notebook; an entry (a clue) is added the first time its action succeeds at that place & \code{Journal}, \code{JournalEntry} \\
-        Assessment dimension & One of eight traits on which choices are measured & \code{AssessmentDimension} \\
-        Observation & What a location, action, and target count for: a value from 0 to 4 on some assessment dimensions; written in the content files & list of \code{Dimension} (trait and value) \\
-        Observation record & An observation that the player actually triggered & \code{ObservationRecord} \\
-        Archetype & A named profile with a description and weights on three dimensions & \code{Archetype} \\
-        Assessment engine & Keeps the records and calculates the result & \code{AssessmentEngine} \\
-        Assessment report & The matched archetype and the dimension scores shown at the end & \code{AssessmentReport} \\
-        \bottomrule
-    \end{tabularx}
-\end{table}
+\begin{itemize}
+    \item \textbf{Journal:} the player's notebook of clues. A clue is added the
+    first time its action succeeds at that place.
+    \item \textbf{Dimension:} one of eight traits on which choices are
+    measured.
+    \item \textbf{Observation:} a choice (location, action, target) that counts
+    toward the assessment, with a value from 0 to 4 on some dimensions.
+    \item \textbf{Archetype:} a named profile with a description and weights on
+    three dimensions.
+    \item \textbf{Assessment:} the result shown at the end: dimension scores
+    calculated from the observations, and the matching archetype.
+\end{itemize}
 
 \subsection{Scoring Mechanism}
 
 \subsubsection{Recording Behaviour}
 
 \begin{itemize}
-    \item \textbf{Report:} after a successful \code{take}, \code{drop},
-    \code{use}, \code{talk}, \code{examine}, or help to a person, the action
-    calls \code{GameSession.observe(action, targetId, content)}.
-    \item \textbf{Score:} it counts only if the content defines values for that
-    location, action, and target. Currently \code{take}, \code{use}, and
-    helping a person (recorded as \code{assist}) do.
-    \item \textbf{Keep:} only the \textbf{first} observation triggered in each location
-    is stored, so a game has at most five records.
-    \item \textbf{Silent:} nothing on screen says which choice counted.
+    \item During gameplay, for each situation, the player's actions and choices are silently recorded by the game through a pre-defined framework.
+    \item This framework defines which actions in which situations will have which dimensions and weights.
+    \item Only the key actions that resolve the situation at the location are recorded. Other trivial actions are not counted.
 \end{itemize}
 
 \subsubsection{Scale and Formulas}
 
 \begin{enumerate}
-    \item Each record gives values from \textbf{0 to 4} on some dimensions;
-    2 is neutral.
-    \item The \textbf{score of a dimension} $d$ is the mean of its recorded
-    values, scaled to 0--100:
-    \[ s_d = \frac{\mathrm{mean}_d - 0}{4 - 0} \times 100 \]
-    \item The \textbf{match of an archetype} $a$, with weights $w_{a,d}$, is a
-    weighted average. A dimension that was never observed counts as 50:
+    \item \textbf{Values:} an observation gives each of its dimensions a value
+    from 0 (low) to 4 (high). 2 is neutral.
+    \item \textbf{Dimension score:} the mean of all values recorded
+    for that dimension, scaled to the range from 0 to 100:
+    \[ s_d = \frac{\mathrm{mean}_d}{4} \times 100 \]
+    Example: sociability was recorded as 1, 4, and 3. The mean is 2.67, so
+    $s = 2.67 / 4 \times 100 = 67$. A dimension with no values has no score.
+    \item \textbf{Archetype match:} the weighted average of the scores on the
+    dimensions that the archetype weighs ($w_{a,d}$). A dimension without a
+    score counts as 50, the neutral value:
     \[ M_a = \frac{\sum_d w_{a,d}\, s_d}{\sum_d w_{a,d}} \]
+    Example: The Lighthouse weighs responsibility 5, empathy 3, and caution 2.
+    With scores 100, 62.5, and 75 respectively, the match is:
+    \begin{align*}
+        M_{\mathrm{Lighthouse}}
+            &= \frac{5 \times 100 + 3 \times 62.5 + 2 \times 75}{5 + 3 + 2} \\
+            &= \frac{500 + 187.5 + 150}{10} \\
+            &= 83.75
+    \end{align*}
 \end{enumerate}
 
 \subsubsection{Choosing the Archetype and Showing the Result}
 
 \begin{itemize}
-    \item The highest $M_a$ \textbf{above 50} wins; on a tie, the first one in
-    the file wins.
+    \item The highest $M_a$ \textbf{above 50} wins.
     \item If no archetype is above 50, the profile is ``not clear yet''.
-    \item The result shows the ending text, the archetype with its description,
-    and the scores of the observed dimensions.
+    \item The report shows the ending text, the archetype with its   description,
+    and the scores of the recorded dimensions.
 \end{itemize}
 
-\subsubsection{Worked Example (Sample Run)}
+\subsubsection{Worked Example}
 
-\begin{table}[H]
+Route: \code{take water}, \code{go north}, \code{help Emma},
+\code{go northwest}, \code{go northeast}, \code{help Andy}.
+
+\begin{enumerate}
+    \item \textbf{Observations:}
+    \begin{itemize}
+        \item \code{take water}: caution 3, independence 2, sociability 1.
+        \item \code{help Emma}: sociability 4, empathy 3, openness 3.
+        \item \code{help Andy}: responsibility 4, sociability 3, empathy 2.
+    \end{itemize}
+    \item \textbf{Dimension scores:}
+    \begin{itemize}
+        \item Responsibility: 4 $\to$ 100.
+        \item Caution and openness: 3 $\to$ 75.
+        \item Sociability: mean of 1, 4, 3 is 2.67 $\to$ 67.
+        \item Empathy: mean of 3, 2 is 2.5 $\to$ 63.
+        \item Independence: 2 $\to$ 50.
+    \end{itemize}
+    \item \textbf{Archetype matches:}
+    \begin{itemize}
+        \item The Lighthouse: 83.8 (highest).
+        \item Others: Compass 70.5, Hearth 67.4, Barometer 57.7, Kite 57.7,
+        Lightning Rod 56.2.
+    \end{itemize}
+\end{enumerate}
+
+The Lighthouse has the highest match, so the player receives it:
+
+\begin{figure}[H]
     \centering
-    \small
-    \caption{Records of the sample run}
-    \begin{tabular}{@{}lll@{}}
-        \toprule
-        \textbf{Location} & \textbf{Choice} & \textbf{Values} \\
-        \midrule
-        Pickup Point & \code{take rope} & independence 3, assertiveness 3 \\
-        Crossroads & \code{help Emma} & sociability 4, empathy 3, openness 3 \\
-        Rocky Stairs & \code{help Alex} & responsibility 4, sociability 3, empathy 3 \\
-        Weather Station & \code{help Andy} & responsibility 4, sociability 3, empathy 2 \\
-        \bottomrule
-    \end{tabular}
-\end{table}
-
-\begin{itemize}
-    \item \textbf{Scores:} responsibility 100; sociability
-    $\frac{(4+3+3)/3}{4} \times 100 = 83$; openness, independence, and
-    assertiveness 75; empathy 67. Curiosity and caution were not observed.
-    \item \textbf{Matches:} Compass 85.3, Lighthouse 80.0, Hearth 75.7,
-    Kite 75.0, Lightning Rod 63.3, Barometer 57.7.
-    \item \textbf{Winner:}
-    $M_{\mathrm{Compass}} = (5 \cdot 75 + 4 \cdot 100 + 4 \cdot 83.3) / 13 = 85.3$.
-\end{itemize}
-
-\begin{lstlisting}[title={Console output at the end of the sample run}]
-===== YOUR REPORT =====
-
-Your archetype: The Compass
-When the group is lost, you point, and others follow. You would rather be
-wrong and moving than right and still. But a needle that never wavers does
-not hear when the group says it is tired.
-
-Made up of:
-  OPENNESS: 75
-  INDEPENDENCE: 75
-  EMPATHY: 67
-  SOCIABILITY: 83
-  ASSERTIVENESS: 75
-  RESPONSIBILITY: 100
-\end{lstlisting}
+    \includegraphics[width=0.7\linewidth]{images/archetype-report.png}
+    \caption{Report at the end of the example run}
+\end{figure}
 
 \subsection{Dimensions and Archetypes}
 
-\subsubsection{The Eight Dimensions}
+\subsubsection{The Dimensions}
+
+\begin{itemize}
+    \item \textbf{Openness:} listens to other views, takes in new ones.
+    \item \textbf{Curiosity:} checks, looks closer, digs for information.
+    \item \textbf{Independence:} acts alone, copes without help.
+    \item \textbf{Empathy:} cares about others, gives something up for them.
+    \item \textbf{Sociability:} seeks and shares company.
+    \item \textbf{Assertiveness:} takes the lead, pushes for an outcome.
+    \item \textbf{Caution:} avoids risk, prepares, waits for the right moment.
+    \item \textbf{Responsibility:} takes on duty for the outcome.
+\end{itemize}
+
+\subsubsection{The Archetypes}
+
+\begin{itemize}
+    \item \textbf{The Barometer:} You sense the pressure change before the storm arrives.
+    \item \textbf{The Kite:} You go where your own wind takes you, and you are curious about every direction.
+    \item \textbf{The Hearth:} People drift toward you and stay longer than they planned.
+    \item \textbf{The Compass:} When the group is lost, you point, and others follow.
+    \item \textbf{The Lightning Rod:} You ask the question nobody wants to ask, because someone is hurt by the silence.
+    \item \textbf{The Lighthouse:} You stay at your post so that others can find their way in the dark.
+\end{itemize}
 
 \begin{table}[H]
     \centering
     \small
-    \caption{Dimensions, with choices that record them (value)}
-    \begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
-        \toprule
-        \textbf{Dimension} & \textbf{Meaning in this game} & \textbf{Example choices} \\
-        \midrule
-        Openness & Listens to other views, takes in new ones & help Emma (3), take binoculars (2) \\
-        Curiosity & Checks, looks closer, digs for information & take binoculars (4) \\
-        Independence & Acts alone, copes without help & take rope (3), use plank (3) \\
-        Empathy & Cares about others, gives something up for them & take first-aid kit (4) \\
-        Sociability & Seeks and shares company & help Emma (4) \\
-        Assertiveness & Takes the lead, pushes for an outcome & use plank (4), use loose stone (4) \\
-        Caution & Avoids risk, prepares, waits for the right moment & take water bottle (3) \\
-        Responsibility & Takes on duty for the outcome & help Alex (4), help Andy (4) \\
-        \bottomrule
-    \end{tabularx}
-\end{table}
-
-\subsubsection{The Six Archetypes}
-
-\begin{table}[H]
-    \centering
-    \small
-    \caption{Strength and blind spot of each archetype}
-    \begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
-        \toprule
-        \textbf{Archetype} & \textbf{Strength} & \textbf{Blind spot} \\
-        \midrule
-        The Barometer & Senses a change early and checks until it is understood & May watch so long that they never set out \\
-        The Kite & Goes their own way, open to every direction & Has no one to come home to \\
-        The Hearth & People drift toward them and stay & May keep no warmth for themselves \\
-        The Compass & Points the way when a group is lost & May not hear that the group is tired \\
-        The Lightning Rod & Asks the question nobody wants to ask & Brave, but tiring \\
-        The Lighthouse & Stays at the post so others find their way & Stands alone \\
-        \bottomrule
-    \end{tabularx}
-\end{table}
-
-\begin{table}[H]
-    \centering
-    \small
-    \caption{Archetype weights (darker means heavier)}
+    \caption{Archetype weights}
     \begin{tabular}{@{}lcccccccc@{}}
         \toprule
         \textbf{Archetype}

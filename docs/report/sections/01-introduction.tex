@@ -1,15 +1,13 @@
-\section{Introduction}
+\section{Executive Introduction}
 
 \begin{itemize}
-    \item \textbf{Game:} \textit{Somewhere Along the Way}, a console text
-    adventure written in Java 21.
-    \item \textbf{Story:} the player books an ``escape from reality'' tour,
-    receives only a postcard, and climbs from a highland village to a
-    weather station.
-    \item \textbf{Play:} typed commands to move, look around, handle items,
-    and talk to or help people.
-    \item \textbf{Assessment:} some choices are scored silently; the ending
-    shows a player archetype.
-    \item \textbf{Project goal:} apply object-oriented design: clear
-    responsibilities, data-driven content, and unit tests (JUnit 5).
+    \item \textbf{Game:} \textit{Somewhere Along the Way} is a console text
+    adventure. The player travels from a village to a weather station,
+    exploring places and handling situations. Some actions are measured, and the ending shows a player archetype.
+    \item \textbf{Technology:} Java with JDK 21, Maven, Jackson for
+    JSON, JUnit 5, and Javadoc for documentation.
+    \item \textbf{Architecture:} layered (UI, application, domain, data
+    access), with the command pattern for player commands.
+    \item \textbf{Narration:} world, story, and scoring data live in JSON files,
+    separate from the code.
 \end{itemize}
