@@ -19,11 +19,6 @@ public class Character {
     private String name;
 
     /**
-     * Description of the character.
-     */
-    private String description;
-
-    /**
      * Alternative names used to identify the character.
      */
     private List<String> aliases = new ArrayList<>();
@@ -32,15 +27,14 @@ public class Character {
      * Creates a character with UUID as ID.
      *
      * @param name        the character's name
-     * @param description the character's description
      * @param aliases     alternate names used to identify the character
      */
     /**
      * Represents a character in the game.
-     * Stores the character's name, description, ID, and aliases.
+     * Stores the character's name, ID, and aliases.
      */
-    public Character(String name, String description, List<String> aliases) {
-        this(UUID.randomUUID().toString(), name, description, aliases);
+    public Character(String name, List<String> aliases) {
+        this(UUID.randomUUID().toString(), name, aliases);
     }
 
     /**
@@ -48,13 +42,11 @@ public class Character {
      *
      * @param characterId the character's stable ID
      * @param name        the character's name
-     * @param description the character's description
      * @param aliases     alternate names used to identify the character
      */
-    public Character(String characterId, String name, String description, List<String> aliases) {
+    public Character(String characterId, String name, List<String> aliases) {
         this.characterId = characterId;
         this.name = name;
-        this.description = description;
         if (aliases != null) {
             this.aliases.addAll(aliases);
         }
@@ -76,15 +68,6 @@ public class Character {
      */
     public String getName() {
         return name;
-    }
-
-    /**
-     * Gets the character's description.
-     *
-     * @return the character's description
-     */
-    public String getDescription() {
-        return description;
     }
 
     /**

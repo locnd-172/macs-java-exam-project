@@ -22,11 +22,6 @@ public class Item {
     private String name;
 
     /**
-     * Description of the item.
-     */
-    private String description;
-
-    /**
      * Alternative names used to identify the item.
      */
     private List<String> aliases = new ArrayList<>();
@@ -70,15 +65,6 @@ public class Item {
     }
 
     /**
-     * Gets the item's description.
-     *
-     * @return the description, or null if none has been assigned
-     */
-    public String examine() {
-        return this.description;
-    }
-
-    /**
      * Gets the item's name.
      *
      * @return the item's name
@@ -94,24 +80,6 @@ public class Item {
      */
     public void setName(String name) {
         this.name = name;
-    }
-
-    /**
-     * Gets the item's description.
-     *
-     * @return the description, or null if none has been assigned
-     */
-    public String getDescription() {
-        return description;
-    }
-
-    /**
-     * Sets the item's description.
-     *
-     * @param description the new description
-     */
-    public void setDescription(String description) {
-        this.description = description;
     }
 
     /**

@@ -24,11 +24,6 @@ public class Location {
     private String name;
 
     /**
-     * Description of the location.
-     */
-    private String description;
-
-    /**
      * Alternative names used to identify the location.
      */
     private List<String> aliases = new ArrayList<>();
@@ -59,17 +54,15 @@ public class Location {
     private boolean isExit;
 
     /**
-     * Creates a location with the supplied descriptive data.
+     * Creates a location.
      *
      * @param locationId  the location's stable ID
      * @param name        the location's name
-     * @param description the location's description
      * @param aliases     alternate names used to identify the location
      */
-    public Location(String locationId, String name, String description, List<String> aliases) {
+    public Location(String locationId, String name, List<String> aliases) {
         this.locationId = locationId;
         this.name = name;
-        this.description = description;
         if (aliases != null)
             this.aliases.addAll(aliases);
     }
@@ -90,15 +83,6 @@ public class Location {
      */
     public String getName() {
         return name;
-    }
-
-    /**
-     * Returns the location's description.
-     *
-     * @return the location's description
-     */
-    public String getDescription() {
-        return description;
     }
 
     /**

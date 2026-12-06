@@ -87,7 +87,6 @@ public class WorldRepository {
             Location location = new Location(
                 text(node, ID),
                 text(node, NAME),
-                null,
                 texts(node.path(ALIASES))
             );
             location.setStart(bool(node, IS_START));
@@ -136,7 +135,6 @@ public class WorldRepository {
         return new Character(
             text(node, ID),
             text(node, NAME),
-            null,
             texts(node.path(ALIASES))
         );
     }
