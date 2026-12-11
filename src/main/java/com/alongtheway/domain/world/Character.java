@@ -6,6 +6,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
+/**
+ * An NPC in the game world whom the player can interact with.
+ */
 public class Character {
 
     /**

@@ -1,17 +1,18 @@
 package com.alongtheway.repository;
 
-import com.alongtheway.config.GameConstants;
-import com.alongtheway.domain.narrative.JournalEntry;
-import com.fasterxml.jackson.databind.JsonNode;
-
 import java.io.IOException;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
+import com.alongtheway.config.GameConstants;
+import com.alongtheway.domain.narrative.JournalEntry;
 import static com.alongtheway.repository.JsonUtils.text;
+import com.fasterxml.jackson.databind.JsonNode;
 
 /**
  * Loads journal entries from a JSON file.
+ *
+ * <p> Reads the JSON with the external library Jackson.
  */
 public class JournalRepository {
     private static final String LOCATION = "location";

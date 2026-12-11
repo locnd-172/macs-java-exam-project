@@ -1,7 +1,13 @@
 package com.alongtheway.config.constants;
 
+/**
+ * Contains the file path of the JSON content files.
+ */
 public abstract class ResourceConstants {
 
+    /**
+     * Prevents creating instances of this class.
+     */
     protected ResourceConstants() {
     }
 

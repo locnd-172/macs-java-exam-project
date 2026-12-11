@@ -1,7 +1,13 @@
 package com.alongtheway.config.constants;
 
+/**
+ * Contains the texts used by the player's journal.
+ */
 public class JournalConstants {
 
+    /**
+     * Prevents creating instances of this class.
+     */
     protected JournalConstants() {
     }
 

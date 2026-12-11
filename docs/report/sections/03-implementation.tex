@@ -8,6 +8,10 @@ project root):
 
 \begin{itemize}
     \item This project uses JDK 21, and additionally JUnit 5 for testing and Jackson for JSON processing.
+    \item \textbf{External libraries:} \textbf{Jackson} (jackson-databind) parses
+    the JSON content files into a tree of nodes and is used only in the
+    \code{repository} package. \textbf{JUnit 5} is used only for tests. Both are
+    third-party libraries, not our own work.
     \item \textbf{Maven} was used as project build tool. This is because it provides some convenient features like managing dependencies (Jackson, JUnit) declared in
     \code{pom.xml}, a standard project layout, and one build, test, and Javadoc
     workflow in any IDE or terminal.

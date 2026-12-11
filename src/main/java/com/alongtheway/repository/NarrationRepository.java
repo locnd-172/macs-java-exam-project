@@ -1,18 +1,19 @@
 package com.alongtheway.repository;
 
-import com.alongtheway.config.GameConstants;
-import com.alongtheway.domain.narrative.NarrativeContent;
-import com.fasterxml.jackson.databind.JsonNode;
-
 import java.io.IOException;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
+import com.alongtheway.config.GameConstants;
+import com.alongtheway.domain.narrative.NarrativeContent;
 import static com.alongtheway.repository.JsonUtils.text;
 import static com.alongtheway.repository.JsonUtils.textMap;
+import com.fasterxml.jackson.databind.JsonNode;
 
 /**
  * Loads the introduction and narrative responses from the world JSON file.
+ *
+ * <p>Reads the JSON with the external library Jackson.
  */
 public class NarrationRepository {
 

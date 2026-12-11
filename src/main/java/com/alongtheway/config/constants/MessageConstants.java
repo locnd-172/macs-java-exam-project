@@ -1,7 +1,13 @@
 package com.alongtheway.config.constants;
 
+/**
+ * Contains the messages shown to the player.
+ */
 public abstract class MessageConstants {
 
+    /**
+     * Prevents creating instances of this class.
+     */
     protected MessageConstants() {
     }
 
