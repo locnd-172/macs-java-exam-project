@@ -54,9 +54,7 @@ public final class TextUtils {
         }
 
         return candidates.stream()
-                         .anyMatch(candidate
-                                       -> matchNormalized(normalizedQuery, candidate)
-                         );
+                         .anyMatch(candidate -> matchNormalized(normalizedQuery, candidate));
     }
 
     /**
