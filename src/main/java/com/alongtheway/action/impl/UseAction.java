@@ -73,6 +73,6 @@ public class UseAction implements Action {
         }
 
         session.respond(content.message(location, null, item, USE_TOPIC));
-        session.observe(OBSERVED_ACTION, item.getItemId(), content);
+        session.observe(OBSERVED_ACTION, item.getItemId());
     }
 }

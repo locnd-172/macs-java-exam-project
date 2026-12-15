@@ -82,6 +82,6 @@ public class TakeAction implements Action {
         );
 
         session.respond(response);
-        session.observe(OBSERVED_ACTION, item.getItemId(), null);
+        session.observe(OBSERVED_ACTION, item.getItemId());
     }
 }

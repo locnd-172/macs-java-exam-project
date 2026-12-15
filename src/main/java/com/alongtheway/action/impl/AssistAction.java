@@ -59,6 +59,6 @@ public class AssistAction implements Action {
         }
 
         session.respond(content.message(location, character, null, HELP_TOPIC));
-        session.observe(OBSERVED_ACTION, character.getCharacterId(), content);
+        session.observe(OBSERVED_ACTION, character.getCharacterId());
     }
 }

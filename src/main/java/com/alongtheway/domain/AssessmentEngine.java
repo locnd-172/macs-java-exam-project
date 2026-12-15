@@ -77,34 +77,20 @@ public class AssessmentEngine {
     }
 
     /**
-     * Checks if an action on a target has observations in a location.
-     *
-     * @param locationId the location where the action is done
-     * @param action     the action
-     * @param targetId   the ID of the character or item the action is done on
-     * @return true if there are observations for it
-     */
-    public boolean hasObservations(String locationId, String action, String targetId) {
-        return !observationFor(locationId, action, targetId).isEmpty();
-    }
-
-    /**
      * Records an action on a target in a location.
      *
      * @param locationId the location where the action is done
      * @param action     the player action
      * @param targetId   the ID of the character or item the action is done on
-     * @return true if a new record was made
      */
-    public boolean observe(String locationId, String action, String targetId) {
+    public void observe(String locationId, String action, String targetId) {
         List<Dimension> applicable = observationFor(locationId, action, targetId);
 
         if (applicable.isEmpty() || hasRecord(locationId)) {
-            return false;
+            return;
         }
 
         this.records.add(new ObservationRecord(locationId, action, targetId, applicable));
-        return true;
     }
 
     /**

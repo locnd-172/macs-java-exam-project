@@ -70,6 +70,6 @@ public class TalkAction implements Action {
         }
 
         session.respond(content.message(location, character, null, topic));
-        session.observe(OBSERVED_ACTION, character.getCharacterId(), content);
+        session.observe(OBSERVED_ACTION, character.getCharacterId());
     }
 }
