@@ -5,9 +5,12 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 import com.alongtheway.config.GameConstants;
+import com.alongtheway.domain.narrative.JournalEntry;
 import com.alongtheway.domain.narrative.NarrativeContent;
+
 import static com.alongtheway.repository.JsonUtils.text;
 import static com.alongtheway.repository.JsonUtils.textMap;
+
 import com.fasterxml.jackson.databind.JsonNode;
 
 /**
@@ -59,14 +62,16 @@ public class NarrationRepository {
         Map<String, Map<String, String>> items = new LinkedHashMap<>();
 
         for (JsonNode locationNode : root.path(LOCATIONS)) {
-            readResponses(locationNode, locations);
+            String locationId = text(locationNode, ID);
+            readResponses(locationNode, locationId, locations);
 
             for (JsonNode characterNode : locationNode.path(CHARACTERS)) {
-                readResponses(characterNode, characters);
+                String key = JournalEntry.key(locationId, text(characterNode, ID));
+                readResponses(characterNode, key, characters);
             }
 
             for (JsonNode itemNode : locationNode.path(ITEMS)) {
-                readResponses(itemNode, items);
+                readResponses(itemNode, text(itemNode, ID), items);
             }
         }
 
@@ -76,12 +81,17 @@ public class NarrationRepository {
     }
 
     /**
-     * Stores the responses of an entry with its ID.
+     * Stores the responses of an entry under a key.
      *
      * @param node   the entry of a location, character or item
+     * @param key    the key of the entry
      * @param target response object of the entry
      */
-    private void readResponses(JsonNode node, Map<String, Map<String, String>> target) {
-        target.put(text(node, ID), textMap(node.path(RESPONSES)));
+    private void readResponses(
+        JsonNode node,
+        String key,
+        Map<String, Map<String, String>> target
+    ) {
+        target.put(key, textMap(node.path(RESPONSES)));
     }
 }

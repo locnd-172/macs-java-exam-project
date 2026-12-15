@@ -6,6 +6,7 @@ import com.alongtheway.config.enums.AssessmentDimension;
 import com.alongtheway.domain.AssessmentEngine;
 import com.alongtheway.domain.GameSession;
 import com.alongtheway.domain.assessment.Dimension;
+import com.alongtheway.domain.narrative.JournalEntry;
 import com.alongtheway.domain.narrative.Journal;
 import com.alongtheway.domain.player.Player;
 import com.alongtheway.domain.world.Character;
@@ -97,7 +98,7 @@ class TalkActionTest {
         Dimension definition = new Dimension(AssessmentDimension.SOCIABILITY, 1);
         AssessmentEngine engine = new AssessmentEngine(
             List.of(),
-            Map.of("old-bookshop", Map.of("talk", Map.of("alex", List.of(definition))))
+            Map.of(JournalEntry.key("old-bookshop", "talk", "alex"), List.of(definition))
         );
         GameSession observed = new GameSession(session.getWorld(), session.getPlayer(), engine, Map.of());
 

@@ -23,16 +23,26 @@ public class JournalEntry {
     }
 
     /**
-     * Builds the key for entry of a clue.
+     * Builds the key of a clue from its parts, joined by the key separator.
+     * A part that is null or blank is left out, so no empty segment is added.
      *
-     * @param locationId the ID of the location
-     * @param action     the action
-     * @param targetId   the ID of the target (a character or an item)
-     * @return the key - `location/action/target`
+     * @param parts the parts of the key, usually location, action and target (a character or an item)
+     * @return the key - `location/action/target`, or fewer segments when a part is missing
      */
-    public static String key(String locationId, String action, String targetId) {
-        String separator = GameConstants.Text.KEY_SEPARATOR;
-        return locationId + separator + action + separator + targetId;
+    public static String key(String... parts) {
+        StringBuilder key = new StringBuilder();
+
+        for (String part : parts) {
+            if (part == null || part.isBlank()) {
+                continue;
+            }
+            if (!key.isEmpty()) {
+                key.append(GameConstants.Text.KEY_SEPARATOR);
+            }
+            key.append(part);
+        }
+
+        return key.toString();
     }
 
     /**

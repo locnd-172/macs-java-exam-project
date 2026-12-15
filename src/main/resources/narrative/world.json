@@ -18,54 +18,24 @@
       },
       "observations": {
         "take": {
-          "water": [
-            {
-              "dimension": "CAUTION",
-              "value": 3
-            },
-            {
-              "dimension": "INDEPENDENCE",
-              "value": 2
-            },
-            {
-              "dimension": "SOCIABILITY",
-              "value": 1
-            }
-          ],
-          "firstaid": [
-            {
-              "dimension": "EMPATHY",
-              "value": 4
-            },
-            {
-              "dimension": "RESPONSIBILITY",
-              "value": 3
-            }
-          ],
-          "rope": [
-            {
-              "dimension": "INDEPENDENCE",
-              "value": 3
-            },
-            {
-              "dimension": "ASSERTIVENESS",
-              "value": 3
-            }
-          ],
-          "binoculars": [
-            {
-              "dimension": "CURIOSITY",
-              "value": 4
-            },
-            {
-              "dimension": "OPENNESS",
-              "value": 2
-            },
-            {
-              "dimension": "CAUTION",
-              "value": 2
-            }
-          ]
+          "water": {
+            "CAUTION": 3,
+            "INDEPENDENCE": 2,
+            "SOCIABILITY": 1
+          },
+          "firstaid": {
+            "EMPATHY": 4,
+            "RESPONSIBILITY": 3
+          },
+          "rope": {
+            "INDEPENDENCE": 3,
+            "ASSERTIVENESS": 3
+          },
+          "binoculars": {
+            "CURIOSITY": 4,
+            "OPENNESS": 2,
+            "CAUTION": 2
+          }
         }
       },
       "characters": [
@@ -246,36 +216,18 @@
       },
       "observations": {
         "use": {
-          "rope": [
-            {
-              "dimension": "SOCIABILITY",
-              "value": 3
-            },
-            {
-              "dimension": "ASSERTIVENESS",
-              "value": 2
-            },
-            {
-              "dimension": "RESPONSIBILITY",
-              "value": 2
-            }
-          ]
+          "rope": {
+            "SOCIABILITY": 3,
+            "ASSERTIVENESS": 2,
+            "RESPONSIBILITY": 2
+          }
         },
         "assist": {
-          "emma": [
-            {
-              "dimension": "SOCIABILITY",
-              "value": 4
-            },
-            {
-              "dimension": "EMPATHY",
-              "value": 3
-            },
-            {
-              "dimension": "OPENNESS",
-              "value": 3
-            }
-          ]
+          "emma": {
+            "SOCIABILITY": 4,
+            "EMPATHY": 3,
+            "OPENNESS": 3
+          }
         }
       },
       "characters": [
@@ -390,50 +342,23 @@
       },
       "observations": {
         "use": {
-          "plank": [
-            {
-              "dimension": "ASSERTIVENESS",
-              "value": 4
-            },
-            {
-              "dimension": "INDEPENDENCE",
-              "value": 3
-            }
-          ],
-          "rope": [
-            {
-              "dimension": "INDEPENDENCE",
-              "value": 3
-            },
-            {
-              "dimension": "ASSERTIVENESS",
-              "value": 2
-            },
-            {
-              "dimension": "CAUTION",
-              "value": 2
-            }
-          ],
-          "firstaid": [
-            {
-              "dimension": "RESPONSIBILITY",
-              "value": 3
-            },
-            {
-              "dimension": "INDEPENDENCE",
-              "value": 2
-            }
-          ],
-          "water": [
-            {
-              "dimension": "CAUTION",
-              "value": 2
-            },
-            {
-              "dimension": "INDEPENDENCE",
-              "value": 2
-            }
-          ]
+          "plank": {
+            "ASSERTIVENESS": 4,
+            "INDEPENDENCE": 3
+          },
+          "rope": {
+            "INDEPENDENCE": 3,
+            "ASSERTIVENESS": 2,
+            "CAUTION": 2
+          },
+          "firstaid": {
+            "RESPONSIBILITY": 3,
+            "INDEPENDENCE": 2
+          },
+          "water": {
+            "CAUTION": 2,
+            "INDEPENDENCE": 2
+          }
         }
       },
       "items": [
@@ -533,70 +458,31 @@
       },
       "observations": {
         "assist": {
-          "alex": [
-            {
-              "dimension": "RESPONSIBILITY",
-              "value": 4
-            },
-            {
-              "dimension": "SOCIABILITY",
-              "value": 3
-            },
-            {
-              "dimension": "EMPATHY",
-              "value": 3
-            }
-          ]
+          "alex": {
+            "RESPONSIBILITY": 4,
+            "SOCIABILITY": 3,
+            "EMPATHY": 3
+          }
         },
         "use": {
-          "rope": [
-            {
-              "dimension": "RESPONSIBILITY",
-              "value": 3
-            },
-            {
-              "dimension": "ASSERTIVENESS",
-              "value": 3
-            },
-            {
-              "dimension": "SOCIABILITY",
-              "value": 2
-            }
-          ],
-          "stone": [
-            {
-              "dimension": "ASSERTIVENESS",
-              "value": 4
-            },
-            {
-              "dimension": "INDEPENDENCE",
-              "value": 3
-            }
-          ],
-          "firstaid": [
-            {
-              "dimension": "EMPATHY",
-              "value": 4
-            },
-            {
-              "dimension": "SOCIABILITY",
-              "value": 2
-            },
-            {
-              "dimension": "RESPONSIBILITY",
-              "value": 2
-            }
-          ],
-          "water": [
-            {
-              "dimension": "EMPATHY",
-              "value": 3
-            },
-            {
-              "dimension": "SOCIABILITY",
-              "value": 3
-            }
-          ]
+          "rope": {
+            "RESPONSIBILITY": 3,
+            "ASSERTIVENESS": 3,
+            "SOCIABILITY": 2
+          },
+          "stone": {
+            "ASSERTIVENESS": 4,
+            "INDEPENDENCE": 3
+          },
+          "firstaid": {
+            "EMPATHY": 4,
+            "SOCIABILITY": 2,
+            "RESPONSIBILITY": 2
+          },
+          "water": {
+            "EMPATHY": 3,
+            "SOCIABILITY": 3
+          }
         }
       },
       "characters": [
@@ -695,50 +581,23 @@
       },
       "observations": {
         "assist": {
-          "andy": [
-            {
-              "dimension": "RESPONSIBILITY",
-              "value": 4
-            },
-            {
-              "dimension": "SOCIABILITY",
-              "value": 3
-            },
-            {
-              "dimension": "EMPATHY",
-              "value": 2
-            }
-          ]
+          "andy": {
+            "RESPONSIBILITY": 4,
+            "SOCIABILITY": 3,
+            "EMPATHY": 2
+          }
         },
         "use": {
-          "rope": [
-            {
-              "dimension": "INDEPENDENCE",
-              "value": 3
-            },
-            {
-              "dimension": "ASSERTIVENESS",
-              "value": 3
-            },
-            {
-              "dimension": "RESPONSIBILITY",
-              "value": 2
-            }
-          ],
-          "firstaid": [
-            {
-              "dimension": "EMPATHY",
-              "value": 4
-            },
-            {
-              "dimension": "SOCIABILITY",
-              "value": 3
-            },
-            {
-              "dimension": "OPENNESS",
-              "value": 2
-            }
-          ]
+          "rope": {
+            "INDEPENDENCE": 3,
+            "ASSERTIVENESS": 3,
+            "RESPONSIBILITY": 2
+          },
+          "firstaid": {
+            "EMPATHY": 4,
+            "SOCIABILITY": 3,
+            "OPENNESS": 2
+          }
         }
       },
       "characters": [

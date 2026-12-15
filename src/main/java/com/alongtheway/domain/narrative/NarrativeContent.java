@@ -34,7 +34,7 @@ public class NarrativeContent {
     private final Map<String, Map<String, String>> locationResponses;
 
     /**
-     * Narrative responses associated with each character.
+     * Narrative responses of each character, by the key `location/character`.
      */
     private final Map<String, Map<String, String>> characterResponses;
 
@@ -114,13 +114,11 @@ public class NarrativeContent {
         String text = null;
 
         if (character != null) {
-            text = characterMessage(character.getCharacterId(), topic);
+            text = characterMessage(location, character, topic);
         } else if (item != null) {
-            String key = topic == null || topic.isBlank() ? EXAMINE : topic;
-            text = itemMessage(location, item, key);
+            text = itemMessage(location, item, topic);
         } else if (location != null) {
-            String key = topic == null || topic.isBlank() ? ARRIVAL : topic;
-            text = find(this.locationResponses, location.getLocationId(), key);
+            text = locationMessage(location, topic);
         }
 
         return text != null ? text : GameConstants.Messages.GENERIC_NARRATION;
@@ -133,44 +131,60 @@ public class NarrativeContent {
      *
      * @param location the location, or null
      * @param item     the item
-     * @param topic    what is done with the item
+     * @param topic    what is done with the item, or null for examine
      * @return the text, or null if the item has none
      */
     private String itemMessage(Location location, Item item, String topic) {
         String itemId = item.getItemId();
+        String key = topicOrDefault(topic, EXAMINE);
 
         if (location != null) {
-            String text = find(
-                this.locationResponses,
-                location.getLocationId(),
-                topic + GameConstants.Text.KEY_SEPARATOR + itemId
-            );
+            String locationKey = key + GameConstants.Text.KEY_SEPARATOR + itemId;
+            String text = find(this.locationResponses, location.getLocationId(), locationKey);
             if (text != null) {
                 return text;
             }
         }
 
-        return find(this.itemResponses, itemId, topic);
+        return find(this.itemResponses, itemId, key);
+    }
+
+    /**
+     * Picks a location's text by topic.
+     *
+     * @param location the location
+     * @param topic    the response key of the location, or null for arrival
+     * @return the text, or null if the location has none
+     */
+    private String locationMessage(Location location, String topic) {
+        return find(this.locationResponses, location.getLocationId(), topicOrDefault(topic, ARRIVAL));
     }
 
     /**
      * Picks a character's text by topic: encounter if none, else the matching one, else default.
      *
-     * @param characterId the character's ID
-     * @param topic       what is asked, or null
+     * @param location  the location of the character, or null
+     * @param character the character
+     * @param topic     what is asked, or null
      * @return the text, or null if the character has none
      */
-    private String characterMessage(String characterId, String topic) {
+    private String characterMessage(Location location, Character character, String topic) {
+        String locationId = location == null ? null : location.getLocationId();
+        String characterId = character.getCharacterId();
+
+        Map<String, String> responses = this.characterResponses.getOrDefault(
+            JournalEntry.key(locationId, characterId),
+            Map.of()
+        );
+
         if (topic == null || topic.isBlank()) {
-            return find(characterResponses, characterId, ENCOUNTER);
+            return responses.get(ENCOUNTER);
         }
 
-        Map<String, String> responses = characterResponses.getOrDefault(characterId, Map.of());
-        for (Map.Entry<String, String> response : responses.entrySet()) {
-            String subject = response.getKey();
+        for (String subject : responses.keySet()) {
             boolean isTopic = !subject.equals(ENCOUNTER) && !subject.equals(DEFAULT);
             if (isTopic && TextUtils.match(topic, List.of(subject))) {
-                return response.getValue();
+                return responses.get(subject);
             }
         }
         return responses.get(DEFAULT);
@@ -190,5 +204,16 @@ public class NarrativeContent {
         String key
     ) {
         return responses.getOrDefault(id, Map.of()).get(key);
+    }
+
+    /**
+     * Returns the topic, or the default topic if it is null or blank.
+     *
+     * @param topic        the topic, or null
+     * @param defaultTopic the topic to use instead
+     * @return the topic to look up
+     */
+    private String topicOrDefault(String topic, String defaultTopic) {
+        return topic == null || topic.isBlank() ? defaultTopic : topic;
     }
 }

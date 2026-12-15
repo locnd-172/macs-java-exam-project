@@ -71,8 +71,8 @@ public class NarrativeContentTest {
     void testMissingContext() {
         assertEquals(GENERIC, content.message(null, null, null, null));
 
-        // character and item without a location
-        assertEquals("Emma - encounter.", content.message(null, emma, null, null));
+        // a character is found by its location, an item without a location by its ID
+        assertEquals(GENERIC, content.message(null, emma, null, null));
         assertEquals("Notice Board - examine.", content.message(null, null, board, null));
 
         // unknown entities
