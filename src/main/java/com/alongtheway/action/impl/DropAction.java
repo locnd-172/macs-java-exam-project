@@ -73,6 +73,6 @@ public class DropAction implements Action {
         );
 
         session.respond(response);
-        session.observe(OBSERVED_ACTION, droppedItem.getItemId(), null);
+        session.observe(OBSERVED_ACTION, droppedItem.getItemId());
     }
 }

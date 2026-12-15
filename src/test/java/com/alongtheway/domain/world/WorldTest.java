@@ -65,10 +65,11 @@ class WorldTest {
         world.addLocation(square);
         world.addLocation(cafe);
 
-        List<Location> squareLinks = world.getLinks(square);
+        List<Link> squareLinks = world.getLinks(square);
 
-        assertEquals(List.of(cafe), squareLinks);
-        assertEquals(List.of(cafe), square.getLinks());
+        assertEquals(1, squareLinks.size());
+        assertSame(cafe, squareLinks.get(0).getDestination());
+        assertEquals(squareLinks, square.getLinks());
         assertTrue(world.getLinks(null).isEmpty());
         assertTrue(world.getLinks(outsideWorld).isEmpty());
     }

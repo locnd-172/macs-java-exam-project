@@ -13,7 +13,7 @@ import java.util.Map;
  * Stores the narrative responses for locations, characters, and items.
  */
 public class NarrativeContent {
-    public static final String AFTER = "after";
+    public static final String BLOCKED = "blocked";
     private static final String ARRIVAL = "arrival";
     private static final String EXAMINE = "examine";
     private static final String ENCOUNTER = "encounter";
@@ -92,16 +92,6 @@ public class NarrativeContent {
     }
 
     /**
-     * Checks whether a location has message after location's task is done.
-     *
-     * @param location the location
-     * @return true if the location has an after text
-     */
-    public boolean hasAfter(Location location) {
-        return find(this.locationResponses, location.getLocationId(), AFTER) != null;
-    }
-
-    /**
      * Picks the text for the character, else the item, else the location.
      *
      * @param location  the location, or null
@@ -118,7 +108,7 @@ public class NarrativeContent {
         } else if (item != null) {
             text = itemMessage(location, item, topic);
         } else if (location != null) {
-            text = locationMessage(location, topic);
+            text = find(this.locationResponses, location.getLocationId(), topicOrDefault(topic, ARRIVAL));
         }
 
         return text != null ? text : GameConstants.Messages.GENERIC_NARRATION;
@@ -139,25 +129,13 @@ public class NarrativeContent {
         String key = topicOrDefault(topic, EXAMINE);
 
         if (location != null) {
-            String locationKey = key + GameConstants.Text.KEY_SEPARATOR + itemId;
-            String text = find(this.locationResponses, location.getLocationId(), locationKey);
+            String text = find(this.locationResponses, location.getLocationId(), JournalEntry.key(key, itemId));
             if (text != null) {
                 return text;
             }
         }
 
         return find(this.itemResponses, itemId, key);
-    }
-
-    /**
-     * Picks a location's text by topic.
-     *
-     * @param location the location
-     * @param topic    the response key of the location, or null for arrival
-     * @return the text, or null if the location has none
-     */
-    private String locationMessage(Location location, String topic) {
-        return find(this.locationResponses, location.getLocationId(), topicOrDefault(topic, ARRIVAL));
     }
 
     /**

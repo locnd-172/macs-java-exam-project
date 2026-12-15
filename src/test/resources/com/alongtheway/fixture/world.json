@@ -5,7 +5,7 @@
       "name": "Pickup Point",
       "aliases": ["pickup", "pickup point"],
       "is_start": true,
-      "links": { "north": "crossroads" },
+      "links": { "north": { "to": "crossroads" } },
       "characters": [
         { "id": "daniel", "name": "Daniel", "aliases": ["driver", "van driver"] }
       ],
@@ -18,7 +18,7 @@
       "id": "crossroads",
       "name": "Crossroads",
       "aliases": ["crossroads", "fork"],
-      "links": { "northwest": "forest", "northeast": "rocks" },
+      "links": { "northwest": { "to": "forest" }, "northeast": { "to": "rocks" } },
       "characters": [
         { "id": "emma", "name": "Emma", "aliases": ["cafe owner", "owner"] }
       ]
@@ -27,20 +27,20 @@
       "id": "forest",
       "name": "Forest Stream",
       "aliases": ["forest", "forest stream"],
-      "links": { "northeast": "station" }
+      "links": { "northeast": { "to": "station", "requires": { "observed": ["forest/use/plank"] } } }
     },
     {
       "id": "rocks",
       "name": "Rocky Stairs",
       "aliases": ["rocks", "rocky stairs", "stairs"],
-      "links": { "northwest": "station" }
+      "links": { "northwest": { "to": "station" } }
     },
     {
       "id": "station",
       "name": "Weather Station",
       "aliases": ["station", "weather station"],
       "is_exit": true,
-      "links": { "north": "nowhere", "sideways": "pickup" }
+      "links": { "north": { "to": "nowhere" }, "sideways": { "to": "pickup" } }
     }
   ]
 }

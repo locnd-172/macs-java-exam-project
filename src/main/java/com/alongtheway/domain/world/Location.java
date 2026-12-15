@@ -1,5 +1,6 @@
 package com.alongtheway.domain.world;
 
+import com.alongtheway.domain.condition.Condition;
 import com.alongtheway.util.TextUtils;
 
 import java.util.ArrayList;
@@ -29,9 +30,9 @@ public class Location {
     private List<String> aliases = new ArrayList<>();
 
     /**
-     * Connections to other locations in each direction.
+     * Links to other locations, one in each direction.
      */
-    private Map<Direction, Location> links = new EnumMap<>(Direction.class);
+    private Map<Direction, Link> links = new EnumMap<>(Direction.class);
 
     /**
      * Characters currently present at this location.
@@ -56,9 +57,9 @@ public class Location {
     /**
      * Creates a location.
      *
-     * @param locationId  the location's stable ID
-     * @param name        the location's name
-     * @param aliases     alternate names used to identify the location
+     * @param locationId the location's stable ID
+     * @param name       the location's name
+     * @param aliases    alternate names used to identify the location
      */
     public Location(String locationId, String name, List<String> aliases) {
         this.locationId = locationId;
@@ -139,10 +140,7 @@ public class Location {
      * @return the matching character
      */
     public Character findCharacter(String query) {
-        return characters.stream()
-                         .filter(character -> character.match(query))
-                         .findFirst()
-                         .orElse(null);
+        return characters.stream().filter(character -> character.match(query)).findFirst().orElse(null);
     }
 
     /**
@@ -177,51 +175,71 @@ public class Location {
      * @return the matching item
      */
     public Item findItem(String name) {
-        return items.stream()
-                    .filter(item -> item.match(name))
-                    .findFirst()
-                    .orElse(null);
+        return items.stream().filter(item -> item.match(name)).findFirst().orElse(null);
     }
 
     /**
-     * Adds an exit to another location (one-directional).
-     * An exit already in that direction is replaced.
+     * Adds a link to another location that is always open (one-directional).
+     * A link already in that direction is replaced.
      *
-     * @param direction the direction of the exit
-     * @param adjacency the location the exit leads to
+     * @param direction the direction of the link
+     * @param adjacency the location the link leads to
      */
     public void addLink(Direction direction, Location adjacency) {
+        addLink(direction, adjacency, List.of());
+    }
+
+    /**
+     * Adds a link to another location (one-directional).
+     * A link already in that direction is replaced.
+     *
+     * @param direction  the direction of the link
+     * @param adjacency  the location the link leads to
+     * @param conditions the conditions of the link
+     */
+    public void addLink(Direction direction, Location adjacency, List<Condition> conditions) {
         if (direction != null && adjacency != null && adjacency != this) {
-            this.links.put(direction, adjacency);
+            this.links.put(direction, new Link(adjacency, conditions));
         }
     }
 
     /**
-     * Removes every exit that leads to the given location.
+     * Removes every link that leads to the given location.
      *
      * @param adjacency the linked location to remove
      */
     public void removeLink(Location adjacency) {
-        this.links.values().removeIf(link -> link.equals(adjacency));
+        this.links.values().removeIf(link -> link.getDestination().equals(adjacency));
     }
 
     /**
-     * Returns a copy of the locations linked from this location.
+     * Returns the links of this location.
      *
-     * @return an unmodifiable list of the locations the exits lead to
+     * @return an unmodifiable list of the links
      */
-    public List<Location> getLinks() {
-        return links.values().stream().distinct().toList();
+    public List<Link> getLinks() {
+        return List.copyOf(links.values());
     }
 
     /**
-     * Returns the location in the given direction.
+     * Returns the link in the given direction.
      *
      * @param direction the compass direction
-     * @return the linked location, or null if there is none
+     * @return the link, or null if there is none
      */
-    public Location getLink(Direction direction) {
+    public Link getLink(Direction direction) {
         return links.get(direction);
+    }
+
+    /**
+     * Returns the link that leads to another location.
+     *
+     * @param otherLocation the location the link leads to
+     * @return the link, or null if there is none
+     */
+    public Link getLinkTo(Location otherLocation) {
+        return links.values().stream().filter(link -> link.getDestination().equals(otherLocation)).findFirst().orElse(
+            null);
     }
 
     /**
@@ -231,7 +249,7 @@ public class Location {
      * @return {@code true} if a direct link exists
      */
     public boolean hasLink(Location otherLocation) {
-        return this.links.containsValue(otherLocation);
+        return getLinkTo(otherLocation) != null;
     }
 
     /**

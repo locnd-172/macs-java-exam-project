@@ -1,27 +1,28 @@
 package com.alongtheway.action.impl;
 
-import com.alongtheway.action.Action;
-import com.alongtheway.action.ActionFactory;
-import com.alongtheway.config.GameConstants;
-import com.alongtheway.domain.AssessmentEngine;
-import com.alongtheway.domain.GameSession;
-import com.alongtheway.domain.narrative.Journal;
-import com.alongtheway.domain.player.Player;
-import com.alongtheway.domain.world.Direction;
-import com.alongtheway.domain.world.Location;
-import com.alongtheway.domain.world.World;
-import com.alongtheway.parser.Command;
-import com.alongtheway.parser.CommandParser;
-import com.alongtheway.fixture.TestNarration;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-
 import java.io.IOException;
 import java.util.List;
 import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertSame;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import com.alongtheway.action.Action;
+import com.alongtheway.action.ActionFactory;
+import com.alongtheway.config.GameConstants;
+import com.alongtheway.domain.AssessmentEngine;
+import com.alongtheway.domain.GameSession;
+import com.alongtheway.domain.condition.ObservedCondition;
+import com.alongtheway.domain.narrative.Journal;
+import com.alongtheway.domain.player.Player;
+import com.alongtheway.domain.world.Direction;
+import com.alongtheway.domain.world.Location;
+import com.alongtheway.domain.world.World;
+import com.alongtheway.fixture.TestNarration;
+import com.alongtheway.parser.Command;
+import com.alongtheway.parser.CommandParser;
 
 public class MoveActionTest {
 
@@ -132,5 +133,26 @@ public class MoveActionTest {
 
         assertSame(entrance, player.getLocation());
         assertEquals(GameConstants.Messages.MOVE_UNKNOWN, session.takeMessage());
+    }
+
+    @Test
+    void testLinkWithCondition() {
+        square.addLink(Direction.EAST, cafe, List.of(new ObservedCondition("village-square/use/notice-board")));
+
+        go("go north");
+        session.takeMessage();
+
+        // closed, by direction and by name
+        go("go east");
+        assertSame(square, player.getLocation());
+        assertEquals("Village Square - blocked.", session.takeMessage());
+
+        go("go to the café");
+        assertSame(square, player.getLocation());
+
+        // open once the condition is met
+        session.observe("use", "notice-board");
+        go("go east");
+        assertSame(cafe, player.getLocation());
     }
 }

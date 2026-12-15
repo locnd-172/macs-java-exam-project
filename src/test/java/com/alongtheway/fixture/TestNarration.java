@@ -27,7 +27,10 @@ public final class TestNarration {
 
             // locations
             Map.of(
-                "village-square", Map.of("arrival", "Village Square - arrival."),
+                "village-square", Map.of(
+                    "arrival", "Village Square - arrival.",
+                    "blocked", "Village Square - blocked."
+                ),
                 "old-bookshop", Map.of("arrival", "The Bookshop - arrival."),
                 "cafe", Map.of("arrival", "Every Half Café - arrival.")
             ),

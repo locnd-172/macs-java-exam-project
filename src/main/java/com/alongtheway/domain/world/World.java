@@ -88,7 +88,7 @@ public class World {
      * @param location the location whose links should be queried
      * @return an unmodifiable list of links, or an empty list
      */
-    public List<Location> getLinks(Location location) {
+    public List<Link> getLinks(Location location) {
         if (location == null || locations.get(location.getLocationId()) != location) {
             return List.of();
         }

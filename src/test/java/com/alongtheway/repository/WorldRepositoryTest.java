@@ -1,17 +1,17 @@
 package com.alongtheway.repository;
 
+import java.io.IOException;
+import java.util.Set;
+
+import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
 import com.alongtheway.domain.world.Character;
 import com.alongtheway.domain.world.Direction;
 import com.alongtheway.domain.world.Item;
 import com.alongtheway.domain.world.Location;
 import com.alongtheway.domain.world.World;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-
-import java.io.IOException;
-import java.util.Set;
-
-import static org.junit.jupiter.api.Assertions.*;
 
 class WorldRepositoryTest {
 
@@ -82,20 +82,20 @@ class WorldRepositoryTest {
 
     @Test
     void linksBothWays() {
-        assertSame(crossroads, pickup.getLink(Direction.NORTH));
-        assertSame(pickup, crossroads.getLink(Direction.SOUTH));
+        assertSame(crossroads, pickup.getLink(Direction.NORTH).getDestination());
+        assertSame(pickup, crossroads.getLink(Direction.SOUTH).getDestination());
 
-        assertSame(forest, crossroads.getLink(Direction.NORTHWEST));
-        assertSame(crossroads, forest.getLink(Direction.SOUTHEAST));
+        assertSame(forest, crossroads.getLink(Direction.NORTHWEST).getDestination());
+        assertSame(crossroads, forest.getLink(Direction.SOUTHEAST).getDestination());
 
-        assertSame(rocks, crossroads.getLink(Direction.NORTHEAST));
-        assertSame(crossroads, rocks.getLink(Direction.SOUTHWEST));
+        assertSame(rocks, crossroads.getLink(Direction.NORTHEAST).getDestination());
+        assertSame(crossroads, rocks.getLink(Direction.SOUTHWEST).getDestination());
 
-        assertSame(station, forest.getLink(Direction.NORTHEAST));
-        assertSame(forest, station.getLink(Direction.SOUTHWEST));
+        assertSame(station, forest.getLink(Direction.NORTHEAST).getDestination());
+        assertSame(forest, station.getLink(Direction.SOUTHWEST).getDestination());
 
-        assertSame(station, rocks.getLink(Direction.NORTHWEST));
-        assertSame(rocks, station.getLink(Direction.SOUTHEAST));
+        assertSame(station, rocks.getLink(Direction.NORTHWEST).getDestination());
+        assertSame(rocks, station.getLink(Direction.SOUTHEAST).getDestination());
     }
 
     @Test
