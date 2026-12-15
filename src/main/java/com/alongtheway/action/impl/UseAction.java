@@ -10,7 +10,7 @@ import com.alongtheway.domain.world.Location;
 import com.alongtheway.parser.Command;
 
 /**
- * Handles using an item from the player's inventory.
+ * Handles using an item from the player's inventory or the current location.
  */
 public class UseAction implements Action {
     private static final String USE_TOPIC = "use";
@@ -39,8 +39,9 @@ public class UseAction implements Action {
 
     /**
      * Executes the use command.
-     * Checks whether the item is in the player's inventory, displays
-     * the corresponding response, and records the action.
+     * Looks for the item in the player's inventory, then in the current location.
+     * A fixed item only gets a message.
+     * Displays the corresponding response, and records the action afterwards.
      *
      * @param session the current game session
      */
@@ -53,13 +54,24 @@ public class UseAction implements Action {
         }
 
         Inventory inventory = session.getPlayer().getInventory();
+        Location location = session.getPlayer().getLocation();
+
+        // find item in inventory first, then in current location
         Item item = inventory.findItem(target);
+        if (item == null) {
+            item = location.findItem(target);
+        }
         if (item == null) {
             session.respond(GameConstants.Messages.USE_ITEM_NOT_FOUND);
             return;
         }
 
-        Location location = session.getPlayer().getLocation();
+        // a fixed item cannot be used, and nothing is recorded
+        if (item.isFixed()) {
+            session.respond(GameConstants.Messages.USE_FIXED);
+            return;
+        }
+
         session.respond(content.message(location, null, item, USE_TOPIC));
         session.observe(OBSERVED_ACTION, item.getItemId(), content);
     }

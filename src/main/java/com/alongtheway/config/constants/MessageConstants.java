@@ -40,6 +40,7 @@ public abstract class MessageConstants {
 
     public static final String USE_TARGET_REQUIRED = "What would you like to use?";
     public static final String USE_ITEM_NOT_FOUND = "You are not carrying anything by that name.";
+    public static final String USE_FIXED = "That cannot be used like that.";
 
     public static final String ASSIST_TARGET_REQUIRED = "Who would you like to help?";
     public static final String ASSIST_CHARACTER_NOT_FOUND = "No one here goes by that name.";
