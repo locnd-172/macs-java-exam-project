@@ -12,6 +12,14 @@ public final class TestNarration {
     private TestNarration() {
     }
 
+    private static Map<String, String> characterTexts(String name) {
+        return Map.of(
+            "encounter", name + " - encounter.",
+            "journal", name + " - journal.",
+            "default", name + " - default."
+        );
+    }
+
     public static NarrativeContent content() {
         return new NarrativeContent(
             "intro",
@@ -24,19 +32,12 @@ public final class TestNarration {
                 "cafe", Map.of("arrival", "Every Half Café - arrival.")
             ),
 
-            // characters
+            // characters, by the key `location/character`
             Map.of(
-                "emma", Map.of(
-                    "encounter", "Emma - encounter.",
-                    "journal", "Emma - journal.",
-                    "default", "Emma - default."
-                ),
-                "alex", Map.of(
-                    "encounter", "Alex - encounter.",
-                    "journal", "Alex - journal.",
-                    "default", "Alex - default."
-                ),
-                "liam", Map.of("help", "Liam - help.")
+                "village-square/emma", characterTexts("Emma"),
+                "cafe/emma", characterTexts("Emma"),
+                "old-bookshop/alex", characterTexts("Alex"),
+                "garden/liam", Map.of("help", "Liam - help.")
             ),
 
             // items
