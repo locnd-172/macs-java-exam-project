@@ -87,7 +87,11 @@ public class NarrationRepository {
      * @param key    the key of the entry
      * @param target response object of the entry
      */
-    private void readResponses(JsonNode node, String key, Map<String, Map<String, String>> target) {
+    private void readResponses(
+        JsonNode node,
+        String key,
+        Map<String, Map<String, String>> target
+    ) {
         target.put(key, textMap(node.path(RESPONSES)));
     }
 }
