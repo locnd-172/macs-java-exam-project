@@ -1,18 +1,23 @@
 package com.alongtheway.repository;
 
-import java.io.IOException;
-
 import com.alongtheway.config.GameConstants;
+import com.alongtheway.domain.condition.Condition;
+import com.alongtheway.domain.condition.ObservedCondition;
 import com.alongtheway.domain.world.Character;
 import com.alongtheway.domain.world.Direction;
 import com.alongtheway.domain.world.Item;
 import com.alongtheway.domain.world.Location;
 import com.alongtheway.domain.world.World;
+import com.fasterxml.jackson.databind.JsonNode;
+
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+
 import static com.alongtheway.repository.JsonUtils.bool;
 import static com.alongtheway.repository.JsonUtils.text;
-import static com.alongtheway.repository.JsonUtils.textMap;
 import static com.alongtheway.repository.JsonUtils.texts;
-import com.fasterxml.jackson.databind.JsonNode;
 
 /**
  * Loads the game world, including its locations, characters, items, and links.
@@ -31,6 +36,9 @@ public class WorldRepository {
     private static final String ID = "id";
     private static final String NAME = "name";
     private static final String LINKS = "links";
+    private static final String TO = "to";
+    private static final String REQUIRES = "requires";
+    private static final String OBSERVED = "observed";
     private static final String ALIASES = "aliases";
     private static final String IS_START = "is_start";
     private static final String IS_EXIT = "is_exit";
@@ -112,6 +120,8 @@ public class WorldRepository {
 
     /**
      * Links the locations to each other, in both directions.
+     * A link is an object with `to` and, if it has conditions (via `requires`).
+     * The way back is added without conditions, unless a link is already written in that direction.
      *
      * @param world the world whose locations are built
      */
@@ -119,17 +129,34 @@ public class WorldRepository {
         for (JsonNode node : root.path(LOCATIONS)) {
             Location from = world.getLocationById(text(node, ID));
 
-            textMap(node.path(LINKS)).forEach(
-                (directionText, locationId) -> {
-                    Direction direction = Direction.fromText(directionText);
-                    Location to = world.getLocationById(locationId);
+            for (Map.Entry<String, JsonNode> link : node.path(LINKS).properties()) {
+                Direction direction = Direction.fromText(link.getKey());
+                Location to = world.getLocationById(text(link.getValue(), TO));
 
-                    if (direction != null && to != null) {
-                        from.addLink(direction, to);
+                if (direction != null && to != null) {
+                    from.addLink(direction, to, readConditions(link.getValue().path(REQUIRES)));
+
+                    if (to.getLink(direction.opposite()) == null) {
                         to.addLink(direction.opposite(), from);
                     }
-                });
+                }
+            }
         }
+    }
+
+    /**
+     * Builds the conditions of a link.
+     *
+     * @param requires the `requires` object of the link
+     * @return the conditions, or an empty list
+     */
+    private List<Condition> readConditions(JsonNode requires) {
+        List<Condition> conditions = new ArrayList<>();
+
+        for (String key : texts(requires.path(OBSERVED))) {
+            conditions.add(new ObservedCondition(key));
+        }
+        return conditions;
     }
 
     /**

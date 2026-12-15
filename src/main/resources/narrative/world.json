@@ -11,7 +11,9 @@
       ],
       "is_start": true,
       "links": {
-        "north": "crossroads"
+        "north": {
+          "to": "crossroads"
+        }
       },
       "responses": {
         "arrival": "Daniel stacks crates beside the old van.\nA few things lie on the bench: a water bottle, a first-aid kit, a coil of rope, a pair of binoculars.\nA notice board hangs on the shed, and a path climbs north behind it."
@@ -206,8 +208,22 @@
         "fork"
       ],
       "links": {
-        "northwest": "forest",
-        "northeast": "rocks"
+        "northwest": {
+          "to": "forest",
+          "requires": {
+            "observed": [
+              "crossroads/assist/emma"
+            ]
+          }
+        },
+        "northeast": {
+          "to": "rocks",
+          "requires": {
+            "observed": [
+              "crossroads/assist/emma"
+            ]
+          }
+        }
       },
       "responses": {
         "arrival": "The path splits in two: dark trees to the northwest, a stone stairway to the northeast.\nEmma sits on a rock between them, tying up a bundle.\nA signpost stands at the fork, and boot prints mark the ground.",
@@ -331,7 +347,14 @@
         "forest stream"
       ],
       "links": {
-        "northeast": "station"
+        "northeast": {
+          "to": "station",
+          "requires": {
+            "observed": [
+              "forest/use/plank"
+            ]
+          }
+        }
       },
       "responses": {
         "arrival": "The log bridge is cracked through the middle.\nThree broken logs lie in the stream below.\nPlanks and a heap of flat stones lie on the bank.",
@@ -447,7 +470,14 @@
         "stairs"
       ],
       "links": {
-        "northwest": "station"
+        "northwest": {
+          "to": "station",
+          "requires": {
+            "observed": [
+              "rocks/assist/alex"
+            ]
+          }
+        }
       },
       "responses": {
         "arrival": "One step of the stone stairs has slid away, leaving a gap.\nAlex, the district path worker, is trying to hold a new stone and the lever at once.\nA loose stone lies nearby, and Alex's hammer rests on the stairs.",

@@ -6,7 +6,9 @@ import com.alongtheway.domain.GameSession;
 import com.alongtheway.domain.narrative.NarrativeContent;
 import com.alongtheway.domain.player.Player;
 import com.alongtheway.domain.world.Direction;
+import com.alongtheway.domain.world.Link;
 import com.alongtheway.domain.world.Location;
+import com.alongtheway.domain.world.World;
 import com.alongtheway.parser.Command;
 
 /**
@@ -49,12 +51,7 @@ public class MoveAction implements Action {
         Player player = session.getPlayer();
 
         Location current = player.getLocation();
-
-        Direction direction = Direction.fromText(target);
-        Location destination = direction != null
-
-                               ? current.getLink(direction)
-                               : session.getWorld().findLocation(target);
+        Location destination = findDestination(current, target, session.getWorld());
 
         if (destination == null) {
             session.respond(GameConstants.Messages.MOVE_UNKNOWN);
@@ -66,12 +63,38 @@ public class MoveAction implements Action {
             return;
         }
 
-        if (!current.hasLink(destination)) {
+        Link link = current.getLinkTo(destination);
+
+        if (link == null) {
             session.respond(GameConstants.Messages.MOVE_BLOCKED);
+            return;
+        }
+
+        if (!link.isOpen(session)) {
+            session.respond(content.message(current, null, null, NarrativeContent.BLOCKED));
             return;
         }
 
         player.setLocation(destination);
         session.respond(content.message(destination, null, null, null));
+    }
+
+    /**
+     * Finds the destination named by a direction or by a location name.
+     *
+     * @param current the player's current location
+     * @param target  the direction or the name of the location
+     * @param world   the world to search by name
+     * @return the destination, or null if there is none
+     */
+    private Location findDestination(Location current, String target, World world) {
+        Direction direction = Direction.fromText(target);
+
+        if (direction == null) {
+            return world.findLocation(target);
+        }
+
+        Link link = current.getLink(direction);
+        return link != null ? link.getDestination() : null;
     }
 }

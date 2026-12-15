@@ -13,6 +13,7 @@ import java.util.Map;
  * Stores the narrative responses for locations, characters, and items.
  */
 public class NarrativeContent {
+    public static final String BLOCKED = "blocked";
     private static final String ARRIVAL = "arrival";
     private static final String EXAMINE = "examine";
     private static final String ENCOUNTER = "encounter";
