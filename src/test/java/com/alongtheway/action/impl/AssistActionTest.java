@@ -6,6 +6,7 @@ import com.alongtheway.config.enums.AssessmentDimension;
 import com.alongtheway.domain.AssessmentEngine;
 import com.alongtheway.domain.GameSession;
 import com.alongtheway.domain.assessment.Dimension;
+import com.alongtheway.domain.narrative.JournalEntry;
 import com.alongtheway.domain.narrative.Journal;
 import com.alongtheway.domain.player.Player;
 import com.alongtheway.domain.world.Character;
@@ -82,7 +83,7 @@ class AssistActionTest {
 
         AssessmentEngine engine = new AssessmentEngine(
             List.of(),
-            Map.of("garden", Map.of("assist", Map.of("liam", List.of(definition))))
+            Map.of(JournalEntry.key("garden", "assist", "liam"), List.of(definition))
         );
         GameSession observed = new GameSession(world, player, engine, Map.of());
 

@@ -6,6 +6,7 @@ import com.alongtheway.domain.assessment.Archetype;
 import com.alongtheway.domain.assessment.AssessmentReport;
 import com.alongtheway.domain.assessment.Dimension;
 import com.alongtheway.domain.assessment.ObservationRecord;
+import com.alongtheway.domain.narrative.JournalEntry;
 
 import java.util.ArrayList;
 import java.util.EnumMap;
@@ -23,9 +24,9 @@ public class AssessmentEngine {
     private final List<Archetype> archetypes;
 
     /**
-     * Observation definitions organised by location, action, and target.
+     * Observation definitions by the key `location/action/target`.
      */
-    private final Map<String, Map<String, Map<String, List<Dimension>>>> observations;
+    private final Map<String, List<Dimension>> observations;
 
     /**
      * Observations recorded from the player's actions.
@@ -36,11 +37,11 @@ public class AssessmentEngine {
      * Creates the assessment engine.
      *
      * @param archetypes   the archetypes a player can match
-     * @param observations the observation definitions of each location, by action and target
+     * @param observations the observation definitions, by the key `location/action/target`
      */
     public AssessmentEngine(
         List<Archetype> archetypes,
-        Map<String, Map<String, Map<String, List<Dimension>>>> observations
+        Map<String, List<Dimension>> observations
     ) {
         this.archetypes = List.copyOf(archetypes);
         this.observations = observations;
@@ -185,9 +186,9 @@ public class AssessmentEngine {
         String action,
         String targetId
     ) {
-        return this.observations
-            .getOrDefault(locationId, Map.of())
-            .getOrDefault(action, Map.of())
-            .getOrDefault(targetId, List.of());
+        return this.observations.getOrDefault(
+            JournalEntry.key(locationId, action, targetId),
+            List.of()
+        );
     }
 }

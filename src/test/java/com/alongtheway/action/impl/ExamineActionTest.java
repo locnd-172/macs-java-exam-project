@@ -6,6 +6,7 @@ import com.alongtheway.config.enums.AssessmentDimension;
 import com.alongtheway.domain.AssessmentEngine;
 import com.alongtheway.domain.GameSession;
 import com.alongtheway.domain.assessment.Dimension;
+import com.alongtheway.domain.narrative.JournalEntry;
 import com.alongtheway.domain.narrative.Journal;
 import com.alongtheway.domain.player.Player;
 import com.alongtheway.domain.world.Character;
@@ -109,7 +110,7 @@ public class ExamineActionTest {
 
         AssessmentEngine engine = new AssessmentEngine(
             List.of(),
-            Map.of("old-bookshop", Map.of("examine", Map.of("old-journal", List.of(definition))))
+            Map.of(JournalEntry.key("old-bookshop", "examine", "old-journal"), List.of(definition))
         );
         GameSession observed = new GameSession(world, player, engine, Map.of());
 

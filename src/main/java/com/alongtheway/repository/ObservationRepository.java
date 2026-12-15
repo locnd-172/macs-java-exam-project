@@ -9,7 +9,10 @@ import java.util.Map;
 import com.alongtheway.config.GameConstants;
 import com.alongtheway.config.enums.AssessmentDimension;
 import com.alongtheway.domain.assessment.Dimension;
+import com.alongtheway.domain.narrative.JournalEntry;
+
 import static com.alongtheway.repository.JsonUtils.text;
+
 import com.fasterxml.jackson.databind.JsonNode;
 
 /**
@@ -22,8 +25,6 @@ public class ObservationRepository {
     private static final String LOCATIONS = "locations";
     private static final String ID = "id";
     private static final String OBSERVATIONS = "observations";
-    private static final String DIMENSION = "dimension";
-    private static final String VALUE = "value";
     /**
      * Root node containing the world data loaded from JSON.
      */
@@ -51,51 +52,33 @@ public class ObservationRepository {
     /**
      * Builds the observation definitions of the locations.
      *
-     * @return the definitions by location, action and target
+     * @return the definitions by the key `location/action/target`
      */
-    public Map<String, Map<String, Map<String, List<Dimension>>>> load() {
-        Map<String, Map<String, Map<String, List<Dimension>>>> definitions = new LinkedHashMap<>();
+    public Map<String, List<Dimension>> load() {
+        Map<String, List<Dimension>> definitions = new LinkedHashMap<>();
 
         for (JsonNode locationNode : this.root.path(LOCATIONS)) {
-            JsonNode actionsNode = locationNode.path(OBSERVATIONS);
+            String locationId = text(locationNode, ID);
 
-            if (!actionsNode.isEmpty()) {
-                String locationId = text(locationNode, ID);
-                definitions.put(locationId, readActions(actionsNode));
+            for (Map.Entry<String, JsonNode> action : locationNode.path(OBSERVATIONS).properties()) {
+                for (Map.Entry<String, JsonNode> target : action.getValue().properties()) {
+                    List<Dimension> dimensions = new ArrayList<>();
+
+                    for (Map.Entry<String, JsonNode> dimension : target.getValue().properties()) {
+                        dimensions.add(new Dimension(
+                            AssessmentDimension.valueOf(dimension.getKey()),
+                            dimension.getValue().asInt()
+                        ));
+                    }
+
+                    definitions.put(
+                        JournalEntry.key(locationId, action.getKey(), target.getKey()),
+                        dimensions
+                    );
+                }
             }
         }
 
         return definitions;
-    }
-
-    /**
-     * Reads the definitions of a location, by action and target.
-     *
-     * @param actionsNode the observations object of a location
-     * @return the definitions of each action, by target ID
-     */
-    private Map<String, Map<String, List<Dimension>>> readActions(JsonNode actionsNode) {
-        Map<String, Map<String, List<Dimension>>> actions = new LinkedHashMap<>();
-
-        for (Map.Entry<String, JsonNode> action : actionsNode.properties()) {
-            Map<String, List<Dimension>> targets = new LinkedHashMap<>();
-
-            for (Map.Entry<String, JsonNode> target : action.getValue().properties()) {
-                List<Dimension> definitions = new ArrayList<>();
-
-                for (JsonNode node : target.getValue()) {
-                    definitions.add(new Dimension(
-                        AssessmentDimension.valueOf(text(node, DIMENSION)),
-                        node.path(VALUE).asInt()
-                    ));
-                }
-
-                targets.put(target.getKey(), definitions);
-            }
-
-            actions.put(action.getKey(), targets);
-        }
-
-        return actions;
     }
 }
