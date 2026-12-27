@@ -9,7 +9,7 @@ import com.alongtheway.parser.MenuOption;
 public class GameMenu {
 
     /**
-     * Service responsible for starting, loading, and running games.
+     * Service responsible for starting and running games.
      */
     private final GameService gameService;
 
@@ -43,10 +43,6 @@ public class GameMenu {
 
         if (option == MenuOption.NEW_GAME) {
             return this.gameService.newGame();
-        }
-
-        if (option == MenuOption.LOAD_GAME) {
-            return this.gameService.loadGame();
         }
 
         if (option == MenuOption.QUIT) {

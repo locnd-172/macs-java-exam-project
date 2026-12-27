@@ -9,7 +9,6 @@ import java.util.Locale;
  */
 public enum MenuOption {
     NEW_GAME,
-    LOAD_GAME,
     QUIT,
     UNKNOWN;
 
@@ -27,8 +26,6 @@ public enum MenuOption {
 
         if (GameConstants.Commands.NEW_TOKENS.contains(token))
             return NEW_GAME;
-        if (GameConstants.Commands.LOAD_TOKENS.contains(token))
-            return LOAD_GAME;
         if (GameConstants.Commands.QUIT_TOKENS.contains(token))
             return QUIT;
         return UNKNOWN;
