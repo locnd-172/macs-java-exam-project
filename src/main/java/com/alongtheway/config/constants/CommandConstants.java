@@ -67,10 +67,6 @@ public abstract class CommandConstants {
         "new", "start"
     );
 
-    public static final Set<String> LOAD_TOKENS = Set.of(
-        "load", "resume"
-    );
-
     public static final String DIRECTION_FILLER_REGEX = "\\b(to|the|toward|towards)\\b";
 
 }

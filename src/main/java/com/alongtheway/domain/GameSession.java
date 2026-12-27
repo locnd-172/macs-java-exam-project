@@ -7,21 +7,14 @@ import com.alongtheway.domain.player.Player;
 import com.alongtheway.domain.world.Location;
 import com.alongtheway.domain.world.World;
 
-import java.time.LocalDateTime;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
-import java.util.UUID;
 
 /**
  * One play session of the game: the world, the player, the assessment engine, and the response message.
  */
 public class GameSession {
-
-    /**
-     * Unique identifier of the game session.
-     */
-    private UUID sessionId;
 
     /**
      * World containing all locations and their connections.
@@ -49,16 +42,6 @@ public class GameSession {
     private Set<String> observedActions = new HashSet<>();
 
     /**
-     * Date and time when the game session started.
-     */
-    private LocalDateTime startedAt;
-
-    /**
-     * Date and time when the game session was last saved.
-     */
-    private LocalDateTime savedAt;
-
-    /**
      * Message waiting to be displayed to the player.
      */
     private String message = GameConstants.Text.EMPTY;
@@ -77,21 +60,10 @@ public class GameSession {
         AssessmentEngine assessmentEngine,
         Map<String, JournalEntry> journalEntries
     ) {
-        this.sessionId = UUID.randomUUID();
         this.world = world;
         this.player = player;
         this.assessmentEngine = assessmentEngine;
         this.journalEntries = journalEntries;
-        this.startedAt = LocalDateTime.now();
-    }
-
-    /**
-     * Returns the id of the session.
-     *
-     * @return the session id
-     */
-    public UUID getSessionId() {
-        return sessionId;
     }
 
     /**

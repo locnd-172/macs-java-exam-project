@@ -19,7 +19,6 @@ public final class GameConstants {
         }
 
         public static final String GAME_TITLE = "Somewhere Along the Way";
-        public static final String SAVE_DIRECTORY = "saves";
         public static final String PLAYER_NAME = "Traveler";
         public static final int INVENTORY_CAPACITY = 2;
     }

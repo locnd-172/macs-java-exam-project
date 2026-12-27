@@ -17,7 +17,6 @@ import com.alongtheway.parser.CommandVerb;
 import com.alongtheway.repository.*;
 
 import java.io.IOException;
-import java.nio.file.Path;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -73,11 +72,6 @@ public class GameService {
     private final NarrativeContent content;
 
     /**
-     * Handles saving and retrieving game sessions.
-     */
-    private final SessionRepository sessionRepository;
-
-    /**
      * Tracks the current state of the game.
      */
     private State state = State.NO_GAME;
@@ -93,28 +87,17 @@ public class GameService {
     private GameSession session;
 
     /**
-     * Creates the service with default save folder.
+     * Creates the service and loads the game files.
      *
      * @throws IOException if a game file is missing or is not valid JSON
      */
     public GameService() throws IOException {
-        this(new FileSessionRepository(Path.of(GameConstants.Defaults.SAVE_DIRECTORY)));
-    }
-
-    /**
-     * Creates the service with custom save folder.
-     *
-     * @param sessionRepository stores and finds saved sessions
-     * @throws IOException if a game file is missing or is not valid JSON
-     */
-    public GameService(SessionRepository sessionRepository) throws IOException {
         this.worldRepository = new WorldRepository();
         this.archetypes = new ArchetypeRepository().load();
         this.content = new NarrationRepository().load();
         this.observationRepository = new ObservationRepository();
         this.journalEntries = new JournalRepository().load();
         this.actionFactory = new ActionFactory(this.content);
-        this.sessionRepository = sessionRepository;
     }
 
     /**
@@ -133,16 +116,6 @@ public class GameService {
      */
     public String newGame() {
         return enterNextState(State.AWAITING_NAME);
-    }
-
-    /**
-     * Begins a game from a saved game.
-     *
-     * @return the text to show
-     */
-    public String loadGame() {
-        // TODO: load actual saved game
-        return "";
     }
 
     /**

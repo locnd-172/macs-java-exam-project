@@ -20,7 +20,6 @@ public abstract class MessageConstants {
     public static final String MENU = """
         Main menu:
           new game
-          load game
           quit""";
     public static final String MENU_UNKNOWN = "I don't understand that. Please choose one of the options.";
     public static final String ASK_NAME = "What is your name?";
