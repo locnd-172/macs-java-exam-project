@@ -6,7 +6,7 @@ import com.alongtheway.config.enums.AssessmentDimension;
 import com.alongtheway.domain.AssessmentEngine;
 import com.alongtheway.domain.GameSession;
 import com.alongtheway.domain.assessment.Dimension;
-import com.alongtheway.domain.narrative.JournalEntry;
+import com.alongtheway.util.TextUtils;
 import com.alongtheway.domain.narrative.Journal;
 import com.alongtheway.domain.player.Player;
 import com.alongtheway.domain.world.Character;
@@ -21,6 +21,7 @@ import org.junit.jupiter.api.Test;
 import java.io.IOException;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
@@ -43,10 +44,10 @@ public class ExamineActionTest {
         world = new World();
 
         bookshop = new Location("old-bookshop", "The Bookshop", List.of());
-        world.addLocations(List.of(bookshop));
+        world.addLocation(bookshop);
 
         journal = new Item("old-journal", "The Mysterious Journal", List.of("journal", "old journal"));
-        photo = new Item("photo", List.of("picture"));
+        photo = new Item("photo", "photo", List.of("picture"));
         board = new Item("notice-board", "Notice Board", List.of("board"));
 
         alex = new Character("alex", "Alex", List.of("bookseller"));
@@ -55,7 +56,7 @@ public class ExamineActionTest {
         bookshop.addItem(photo);
         bookshop.addCharacter(alex);
 
-        player = new Player("player01", "Test Player", bookshop, new Journal());
+        player = new Player("Test Player", bookshop, new Journal());
         player.takeItem(board);
 
         session = new GameSession(world, player, new AssessmentEngine(List.of(), Map.of()), Map.of());
@@ -110,7 +111,7 @@ public class ExamineActionTest {
 
         AssessmentEngine engine = new AssessmentEngine(
             List.of(),
-            Map.of(JournalEntry.key("old-bookshop", "examine", "old-journal"), List.of(definition))
+            Map.of(TextUtils.key("old-bookshop", "examine", "old-journal"), List.of(definition))
         );
         GameSession observed = new GameSession(world, player, engine, Map.of());
 
@@ -118,9 +119,9 @@ public class ExamineActionTest {
         factory.create(parser.parse("look around")).execute(observed);
         // unknown item
         factory.create(parser.parse("view the bag")).execute(observed);
-        assertEquals(0, engine.getRecords().size());
+        assertEquals(Set.of(), observed.getObservedActions());
 
         factory.create(parser.parse("read the journal")).execute(observed);
-        assertEquals(1, engine.getRecords().size());
+        assertEquals(Set.of("old-bookshop/examine/old-journal"), observed.getObservedActions());
     }
 }
