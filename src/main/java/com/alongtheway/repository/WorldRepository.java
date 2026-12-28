@@ -1,5 +1,10 @@
 package com.alongtheway.repository;
 
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+
 import com.alongtheway.config.GameConstants;
 import com.alongtheway.domain.condition.Condition;
 import com.alongtheway.domain.condition.ObservedCondition;
@@ -7,17 +12,12 @@ import com.alongtheway.domain.world.Character;
 import com.alongtheway.domain.world.Direction;
 import com.alongtheway.domain.world.Item;
 import com.alongtheway.domain.world.Location;
+import com.alongtheway.domain.world.LocationTask;
 import com.alongtheway.domain.world.World;
-import com.fasterxml.jackson.databind.JsonNode;
-
-import java.io.IOException;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
-
 import static com.alongtheway.repository.JsonUtils.bool;
 import static com.alongtheway.repository.JsonUtils.text;
 import static com.alongtheway.repository.JsonUtils.texts;
+import com.fasterxml.jackson.databind.JsonNode;
 
 /**
  * Loads the game world, including its locations, characters, items, and links.
@@ -39,10 +39,16 @@ public class WorldRepository {
     private static final String TO = "to";
     private static final String REQUIRES = "requires";
     private static final String OBSERVED = "observed";
+    private static final String ANY_OBSERVED = "any_observed";
+    private static final String TASK_COMPLETED = "task_completed";
     private static final String ALIASES = "aliases";
     private static final String IS_START = "is_start";
     private static final String IS_EXIT = "is_exit";
     private static final String FIXED = "fixed";
+    private static final String TASK = "task";
+    private static final String CHARACTER = "character";
+    private static final String RESOLVES = "resolves";
+    private static final String TASK_REQUIRES = "requires";
 
     /**
      * Reads the world file.
@@ -106,6 +112,7 @@ public class WorldRepository {
             );
             location.setStart(bool(node, IS_START));
             location.setExit(bool(node, IS_EXIT));
+            addLocationTask(location, node.path(TASK));
             world.addLocation(location);
 
             for (JsonNode characterNode : node.path(CHARACTERS)) {
@@ -115,6 +122,22 @@ public class WorldRepository {
             for (JsonNode itemNode : node.path(ITEMS)) {
                 location.addItem(readItem(itemNode));
             }
+        }
+    }
+
+    /**
+     * Adds task to a location.
+     *
+     * @param location the location to update
+     * @param task the task configuration
+     */
+    private void addLocationTask(Location location, JsonNode task) {
+        if (task.isObject()) {
+            location.setTask(new LocationTask(
+                text(task, CHARACTER),
+                texts(task.path(RESOLVES)),
+                texts(task.path(TASK_REQUIRES))
+            ));
         }
     }
 
@@ -153,8 +176,18 @@ public class WorldRepository {
     private List<Condition> readConditions(JsonNode requires) {
         List<Condition> conditions = new ArrayList<>();
 
+        if (bool(requires, TASK_COMPLETED)) {
+            conditions.add(session -> {
+                LocationTask task = session.getPlayer().getLocation().getTask();
+                return task != null && task.isComplete(session);
+            });
+        }
         for (String key : texts(requires.path(OBSERVED))) {
             conditions.add(new ObservedCondition(key));
+        }
+        List<String> anyObserved = texts(requires.path(ANY_OBSERVED));
+        if (!anyObserved.isEmpty()) {
+            conditions.add(new ObservedCondition(anyObserved));
         }
         return conditions;
     }
