@@ -27,6 +27,7 @@ public abstract class MessageConstants {
     public static final String UNKNOWN_INPUT = "I don't understand that. Type 'help' to see what you can do.";
     public static final String GOODBYE = "Goodbye.";
     public static final String FINISH_PROMPT = "<Enter> to return to main menu.";
+    public static final String JOURNAL_REFLECTION_INTRO = "Looking back on your choices:";
 
     public static final String MOVE_UNKNOWN = "You don't see a way to go there.";
     public static final String MOVE_ALREADY_THERE = "You are already here.";

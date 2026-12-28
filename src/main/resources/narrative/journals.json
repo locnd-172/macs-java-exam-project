@@ -1,86 +1,14 @@
-[
-  {
-    "location": "pickup",
-    "action": "examine",
-    "target": "board",
-    "content": "The station reports every morning, from the top of the mountain."
-  },
-  {
-    "location": "station",
-    "action": "use",
-    "target": "binoculars",
-    "content": "From the station you can just see the board at the pickup."
-  },
-  {
-    "location": "station",
-    "action": "examine",
-    "target": "radio",
-    "content": "Every morning's number goes down to the village by radio."
-  },
-  {
-    "location": "station",
-    "action": "examine",
-    "target": "logbook",
-    "content": "No day in the logbook is blank."
-  },
-  {
-    "location": "crossroads",
-    "action": "examine",
-    "target": "tracks",
-    "content": "Boot prints climb the stairs. None go into the forest."
-  },
-  {
-    "location": "crossroads",
-    "action": "examine",
-    "target": "signpost",
-    "content": "The forest takes four hours. The stairs take two, but they are steep."
-  },
-  {
-    "location": "crossroads",
-    "action": "examine",
-    "target": "bundle",
-    "content": "A tag says there has been frost on the upper stairs since Tuesday."
-  },
-  {
-    "location": "crossroads",
-    "action": "use",
-    "target": "binoculars",
-    "content": "Someone is working on the stairs, far above. The forest bridge looks narrow and dark."
-  },
-  {
-    "location": "crossroads",
-    "action": "use",
-    "target": "rope",
-    "content": "Emma says Alex mends the stairs most mornings."
-  },
-  {
-    "location": "crossroads",
-    "action": "assist",
-    "target": "emma",
-    "content": "Emma says the forest bridge shook last week. No one has fixed it."
-  },
-  {
-    "location": "forest",
-    "action": "examine",
-    "target": "logs",
-    "content": "Someone has tried to mend this bridge three times."
-  },
-  {
-    "location": "forest",
-    "action": "examine",
-    "target": "stream",
-    "content": "Upstream the stream is shallow, over flat stones."
-  },
-  {
-    "location": "rocks",
-    "action": "examine",
-    "target": "hammer",
-    "content": "Alex cuts a notch in his hammer for every repair, even the ones that failed."
-  },
-  {
-    "location": "rocks",
-    "action": "examine",
-    "target": "gap",
-    "content": "The ground under the missing step is still loose."
-  }
-]
+{
+  "pickup/talk/daniel": "You give people room to explain what they need.",
+  "pickup/take/compass": "You like a clear point of reference when the way ahead is uncertain.",
+  "crossroads/talk/emma": "You want to hear what gives someone pause.",
+  "crossroads/examine/reports": "You question how well yesterday’s facts hold up today.",
+  "crossroads/examine/tracks": "You look for clues in the choices others have made.",
+  "forest/examine/landing": "You suspect there is more to a place than first meets the eye.",
+  "forest/examine/stream": "You pause to judge a risk for yourself.",
+  "rocks/examine/survey-book": "You draw on other people’s experience when plans fall through.",
+  "rocks/examine/white-markers": "You’re willing to change course when a better option appears.",
+  "station/talk/andy": "You start with the person behind the problem.",
+  "station/assist/andy": "You find a way to share the work when someone feels stuck.",
+  "station/examine/blue-mug": "You take a second look at things most people might pass by."
+}

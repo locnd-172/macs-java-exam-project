@@ -1,10 +1,10 @@
 package com.alongtheway.domain;
 
 import com.alongtheway.config.GameConstants;
-import com.alongtheway.domain.narrative.Journal;
 import com.alongtheway.domain.narrative.JournalEntry;
 import com.alongtheway.domain.player.Player;
 import com.alongtheway.domain.world.Location;
+import com.alongtheway.domain.world.LocationTask;
 import com.alongtheway.domain.world.World;
 
 import java.util.HashSet;
@@ -32,7 +32,7 @@ public class GameSession {
     private AssessmentEngine assessmentEngine;
 
     /**
-     * Journal entries indexed by their unique keys.
+     * Reflection entries indexed by their observed action keys.
      */
     private Map<String, JournalEntry> journalEntries;
 
@@ -52,7 +52,7 @@ public class GameSession {
      * @param world            the world
      * @param player           the player
      * @param assessmentEngine records the observations and builds the report
-     * @param journalEntries   the journal line of each clue, by key
+     * @param journalEntries   the reflection entry for each action, by key
      */
     public GameSession(
         World world,
@@ -95,7 +95,7 @@ public class GameSession {
 
     /**
      * Records an action the player did on a target in the current location.
-     * A location has one scored answer. Whatever the answer, the journal line of the target is added once.
+     * Records task progress and updates the journal when a new scoring action has an insight.
      *
      * @param action   the action
      * @param targetId the ID of the target (a character or an item)
@@ -105,8 +105,9 @@ public class GameSession {
         String key = JournalEntry.key(locationId, action, targetId);
 
         this.observedActions.add(key);
-        addJournalEntry(key);
-        this.assessmentEngine.observe(locationId, action, targetId);
+        if (this.assessmentEngine.observe(locationId, action, targetId)) {
+            updateReflection(locationId, action, targetId);
+        }
     }
 
     /**
@@ -120,29 +121,30 @@ public class GameSession {
     }
 
     /**
-     * Adds the journal line of a clue.
+     * Replaces the location's reflection when the action has an insight.
      *
-     * @param entryKey the key of the clue - `location/action/target`
+     * @param locationId location of the action
+     * @param action recorded action
+     * @param targetId character or item acted on
      */
-    private void addJournalEntry(String entryKey) {
-        JournalEntry entry = this.journalEntries.get(entryKey);
-
-        // add entry to player's journal
-        Journal journal = this.player.getJournal();
-        if (entry != null && !journal.listEntries().contains(entry)) {
-            journal.addEntry(entry);
+    private void updateReflection(String locationId, String action, String targetId) {
+        JournalEntry entry = journalEntries.get(JournalEntry.key(locationId, action, targetId));
+        if (entry != null) {
+            player.getJournal().setReflection(locationId, entry);
         }
     }
 
     /**
-     * Checks whether the game can end: the player has acted in an exit location.
+     * Checks whether an exit task is complete, or an exit without a task has a scored action.
      *
-     * @return true if the current location is an exit with a record
+     * @return true if the player can finish here
      */
     public boolean canFinish() {
         Location location = this.player.getLocation();
 
-        return location.isExit() && this.assessmentEngine.hasRecord(location.getLocationId());
+        LocationTask task = location.getTask();
+        return location.isExit()
+            && (task != null ? task.isComplete(this) : this.assessmentEngine.hasRecord(location.getLocationId()));
     }
 
     /**

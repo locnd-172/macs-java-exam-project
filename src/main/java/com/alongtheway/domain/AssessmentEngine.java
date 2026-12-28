@@ -1,5 +1,12 @@
 package com.alongtheway.domain;
 
+import java.util.ArrayList;
+import java.util.EnumMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
 import com.alongtheway.config.GameConstants;
 import com.alongtheway.config.enums.AssessmentDimension;
 import com.alongtheway.domain.assessment.Archetype;
@@ -8,13 +15,8 @@ import com.alongtheway.domain.assessment.Dimension;
 import com.alongtheway.domain.assessment.ObservationRecord;
 import com.alongtheway.domain.narrative.JournalEntry;
 
-import java.util.ArrayList;
-import java.util.EnumMap;
-import java.util.List;
-import java.util.Map;
-
 /**
- * Records player actions and uses them to calculate an assessment report.
+ * Records each defined scoring action once, then calculates dimension scores and an archetype.
  */
 public class AssessmentEngine {
 
@@ -24,20 +26,25 @@ public class AssessmentEngine {
     private final List<Archetype> archetypes;
 
     /**
-     * Observation definitions by the key `location/action/target`.
+     * Scoring definitions indexed by location/action/target.
      */
     private final Map<String, List<Dimension>> observations;
 
     /**
-     * Observations recorded from the player's actions.
+     * Unique scored actions, kept in the order they were first recorded.
      */
     private final List<ObservationRecord> records = new ArrayList<>();
 
     /**
-     * Creates the assessment engine.
+     * Keys already recorded, so repeating an action does not score it twice.
+     */
+    private final Set<String> recordedKeys = new HashSet<>();
+
+    /**
+     * Creates an engine from the available archetypes and action scoring definitions.
      *
-     * @param archetypes   the archetypes a player can match
-     * @param observations the observation definitions, by the key `location/action/target`
+     * @param archetypes archetypes to compare with the player's scores
+     * @param observations scoring dimensions indexed by location/action/target
      */
     public AssessmentEngine(
         List<Archetype> archetypes,
@@ -77,20 +84,23 @@ public class AssessmentEngine {
     }
 
     /**
-     * Records an action on a target in a location.
+     * Records a defined scoring action once.
      *
      * @param locationId the location where the action is done
      * @param action     the player action
-     * @param targetId   the ID of the character or item the action is done on
+     * @param targetId   the ID of the character or item acted on
+     * @return true if this action was newly recorded for scoring
      */
-    public void observe(String locationId, String action, String targetId) {
-        List<Dimension> applicable = observationFor(locationId, action, targetId);
-
-        if (applicable.isEmpty() || hasRecord(locationId)) {
-            return;
+    public boolean observe(String locationId, String action, String targetId) {
+        String key = JournalEntry.key(locationId, action, targetId);
+        List<Dimension> applicable = observations.get(key);
+        if (applicable == null || applicable.isEmpty()) {
+            return false;
         }
-
-        this.records.add(new ObservationRecord(locationId, action, targetId, applicable));
+        if (!recordedKeys.add(key)) return false;
+        ObservationRecord record = new ObservationRecord(locationId, action, targetId, applicable);
+        records.add(record);
+        return true;
     }
 
     /**
@@ -157,24 +167,5 @@ public class AssessmentEngine {
         }
 
         return best;
-    }
-
-    /**
-     * Finds the observations of an action on a target in a location.
-     *
-     * @param locationId the location where the action is done
-     * @param action     the player action
-     * @param targetId   the ID of the character or item the action is done on
-     * @return the observations, or empty list
-     */
-    private List<Dimension> observationFor(
-        String locationId,
-        String action,
-        String targetId
-    ) {
-        return this.observations.getOrDefault(
-            JournalEntry.key(locationId, action, targetId),
-            List.of()
-        );
     }
 }

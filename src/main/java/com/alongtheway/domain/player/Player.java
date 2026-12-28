@@ -32,7 +32,7 @@ public class Player {
     private Inventory inventory;
 
     /**
-     * Journal containing entries discovered by the player.
+     * Journal containing reflections on the player's actions.
      */
     private Journal journal;
 

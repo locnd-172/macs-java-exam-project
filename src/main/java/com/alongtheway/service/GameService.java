@@ -231,6 +231,11 @@ public class GameService {
         return this.content.getEnding()
             + GameConstants.Text.NEW_LINE
             + GameConstants.Text.NEW_LINE
+            + GameConstants.Messages.JOURNAL_REFLECTION_INTRO
+            + GameConstants.Text.NEW_LINE
+            + this.session.getPlayer().getJournal().toDisplayString()
+            + GameConstants.Text.NEW_LINE
+            + GameConstants.Text.NEW_LINE
             + this.session.getAssessmentEngine().report().toDisplayString()
             + GameConstants.Text.NEW_LINE
             + GameConstants.Messages.FINISH_PROMPT;
