@@ -55,15 +55,6 @@ public class Archetype {
     }
 
     /**
-     * Returns how much each dimension counts for this archetype.
-     *
-     * @return the weights, in the order they were declared
-     */
-    public Map<AssessmentDimension, Double> getWeights() {
-        return weights;
-    }
-
-    /**
      * Calculates the weighted average of scores.
      *
      * @param scores the score of each dimension

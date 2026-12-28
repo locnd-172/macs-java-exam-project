@@ -214,24 +214,6 @@ public class Location {
     }
 
     /**
-     * Removes every link that leads to the given location.
-     *
-     * @param adjacency the linked location to remove
-     */
-    public void removeLink(Location adjacency) {
-        this.links.values().removeIf(link -> link.getDestination().equals(adjacency));
-    }
-
-    /**
-     * Returns the links of this location.
-     *
-     * @return an unmodifiable list of the links
-     */
-    public List<Link> getLinks() {
-        return List.copyOf(links.values());
-    }
-
-    /**
      * Returns the link in the given direction.
      *
      * @param direction the compass direction
@@ -250,16 +232,6 @@ public class Location {
     public Link getLinkTo(Location otherLocation) {
         return links.values().stream().filter(link -> link.getDestination().equals(otherLocation)).findFirst().orElse(
             null);
-    }
-
-    /**
-     * Checks whether this location has a direct link to another location.
-     *
-     * @param otherLocation the location to check
-     * @return {@code true} if a direct link exists
-     */
-    public boolean hasLink(Location otherLocation) {
-        return getLinkTo(otherLocation) != null;
     }
 
     /**

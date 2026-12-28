@@ -53,15 +53,6 @@ public class Player {
     }
 
     /**
-     * Returns the player's ID.
-     *
-     * @return player ID
-     */
-    public String getPlayerId() {
-        return playerId;
-    }
-
-    /**
      * Returns the player's name.
      *
      * @return player name

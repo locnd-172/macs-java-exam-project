@@ -53,14 +53,4 @@ public class JournalEntry {
     public String getContent() {
         return content;
     }
-
-    /**
-     * Returns a readable representation of the entry.
-     *
-     * @return the content
-     */
-    @Override
-    public String toString() {
-        return content;
-    }
 }

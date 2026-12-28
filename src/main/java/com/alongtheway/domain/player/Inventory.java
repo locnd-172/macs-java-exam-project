@@ -48,20 +48,6 @@ public class Inventory {
     }
 
     /**
-     * Removes an item from the inventory.
-     *
-     * @param item item to remove
-     * @return true if the item was removed, otherwise false
-     */
-    public boolean removeItem(Item item) {
-        if (item == null) {
-            return false;
-        }
-
-        return removeItem(item.getItemId()) != null;
-    }
-
-    /**
      * Removes an item using its ID.
      *
      * @param itemId ID of the item to remove

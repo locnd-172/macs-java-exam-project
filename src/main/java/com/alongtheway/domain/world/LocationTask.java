@@ -35,13 +35,6 @@ public class LocationTask {
     }
 
     /**
-     * @return the actions that can complete this task
-     */
-    public List<String> getResolves() {
-        return resolves;
-    }
-
-    /**
      * Checks whether all prerequisites and at least one resolving action were made.
      *
      * @param session the current game session

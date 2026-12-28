@@ -47,13 +47,6 @@ public class NarrativeContent {
     private final Map<String, Map<String, String>> itemResponses;
 
     /**
-     * Creates a narration without any text.
-     */
-    public NarrativeContent() {
-        this("", "", Map.of(), Map.of(), Map.of());
-    }
-
-    /**
      * Creates a narration.
      *
      * @param intro              the text shown when a game starts

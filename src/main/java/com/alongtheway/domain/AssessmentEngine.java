@@ -55,24 +55,6 @@ public class AssessmentEngine {
     }
 
     /**
-     * Returns the archetypes a player can match.
-     *
-     * @return a list of archetypes
-     */
-    public List<Archetype> getArchetypes() {
-        return archetypes;
-    }
-
-    /**
-     * Returns the observation records.
-     *
-     * @return the records
-     */
-    public List<ObservationRecord> getRecords() {
-        return List.copyOf(records);
-    }
-
-    /**
      * Checks if a location has any recorded action.
      *
      * @param locationId the location to check

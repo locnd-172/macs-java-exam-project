@@ -57,24 +57,6 @@ public class ObservationRecord {
     }
 
     /**
-     * Returns the observed action.
-     *
-     * @return the action
-     */
-    public String getAction() {
-        return this.action;
-    }
-
-    /**
-     * Returns the ID of the action's target.
-     *
-     * @return the target ID
-     */
-    public String getTargetId() {
-        return this.targetId;
-    }
-
-    /**
      * Returns the assessment dimensions recorded for the action.
      *
      * @return the list of dimensions

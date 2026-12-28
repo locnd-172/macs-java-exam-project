@@ -1,7 +1,6 @@
 package com.alongtheway.domain.world;
 
 import java.util.LinkedHashMap;
-import java.util.List;
 import java.util.Map;
 
 /**
@@ -27,20 +26,6 @@ public class World {
     public void addLocation(Location location) {
         if (location != null) {
             locations.putIfAbsent(location.getLocationId(), location);
-        }
-    }
-
-    /**
-     * Adds multiple locations to the world.
-     *
-     * @param locations the locations to add
-     */
-    public void addLocations(List<Location> locations) {
-        if (locations == null || locations.isEmpty())
-            return;
-
-        for (Location location : locations) {
-            addLocation(location);
         }
     }
 
@@ -79,20 +64,6 @@ public class World {
      */
     public void setStartingLocation(Location startingLocation) {
         this.startingLocation = startingLocation;
-    }
-
-    /**
-     * Returns a copy of the links for a location in this world.
-     * Returns an empty list when the argument is null or is not in this world.
-     *
-     * @param location the location whose links should be queried
-     * @return an unmodifiable list of links, or an empty list
-     */
-    public List<Link> getLinks(Location location) {
-        if (location == null || locations.get(location.getLocationId()) != location) {
-            return List.of();
-        }
-        return location.getLinks();
     }
 
     /**
