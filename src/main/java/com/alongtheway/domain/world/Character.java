@@ -64,11 +64,11 @@ public class Character {
      * @param query the text to match
      * @return true if the name or an alias matches
      */
-    public boolean match(String query) {
+    public boolean matches(String query) {
         List<String> candidates = new ArrayList<>();
         candidates.add(name);
         candidates.addAll(aliases);
-        return TextUtils.match(query, candidates);
+        return TextUtils.matches(query, candidates);
     }
 
 }

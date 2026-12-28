@@ -88,7 +88,7 @@ public class Inventory {
      */
     public Item findItem(String query) {
         return items.stream()
-                    .filter(item -> item.match(query))
+                    .filter(item -> item.matches(query))
                     .findFirst()
                     .orElse(null);
     }

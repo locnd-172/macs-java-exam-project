@@ -75,7 +75,7 @@ public class World {
     public Location findLocation(String query) {
         return locations.values()
                         .stream()
-                        .filter(location -> location.match(query))
+                        .filter(location -> location.matches(query))
                         .findFirst()
                         .orElse(null);
     }
