@@ -1,0 +1,35 @@
+\section{Limitations and Next Steps}
+
+\subsection{Current Limitations}
+
+\subsubsection{Gameplay}
+
+\begin{itemize}
+    \item \textbf{Simple parser:} one command per line. The first word must be
+    a listed token, and the rest is read as one target.
+    \item \textbf{Extra words are ignored:} \code{use rope on bridge} only
+    uses the rope.
+    \item \textbf{Use needs the inventory:} a thing that has not been picked up
+    cannot be used, so fixed objects such as the lever are never usable.
+\end{itemize}
+
+\subsubsection{Opening a Path (North, South, \ldots)}
+
+Movement only checks that a link exists. No condition opens or closes a
+direction. The player can therefore reach the station without dealing with any
+obstacle.
+
+\subsubsection{Still Being Simplified: Observation Data}
+
+An observation is keyed by location, action, and target, so
+\code{ObservationRepository.load()} returns a three-level map. We are still
+simplifying both this data layout and the input handling.
+
+\subsection{Next Steps}
+
+\begin{enumerate}
+    \item Fix the known limitations above.
+    \item Implement saving and loading a game.
+    \item Test thoroughly.
+    \item Make exception handling stricter.
+\end{enumerate}
