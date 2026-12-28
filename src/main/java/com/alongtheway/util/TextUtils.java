@@ -18,6 +18,29 @@ public final class TextUtils {
     }
 
     /**
+     * Builds a key from its parts, joined by the key separator.
+     * A part that is null or blank is left out, so no empty segment is added.
+     *
+     * @param parts the parts of the key, usually location, action and target (a character or an item)
+     * @return the key - `location/action/target`, or fewer segments when a part is missing
+     */
+    public static String key(String... parts) {
+        StringBuilder key = new StringBuilder();
+
+        for (String part : parts) {
+            if (part == null || part.isBlank()) {
+                continue;
+            }
+            if (!key.isEmpty()) {
+                key.append(GameConstants.Text.KEY_SEPARATOR);
+            }
+            key.append(part);
+        }
+
+        return key.toString();
+    }
+
+    /**
      * Normalizes text for comparison:
      * 1. lowercases
      * 2. replaces characters other than letters, digits, and spaces with a space
@@ -46,7 +69,7 @@ public final class TextUtils {
      * @param candidates the candidate to check
      * @return true when the query matches any candidate
      */
-    public static boolean match(String query, List<String> candidates) {
+    public static boolean matches(String query, List<String> candidates) {
         String normalizedQuery = normalize(query);
 
         if (normalizedQuery.isBlank() || candidates == null) {
@@ -54,7 +77,7 @@ public final class TextUtils {
         }
 
         return candidates.stream()
-                         .anyMatch(candidate -> matchNormalized(normalizedQuery, candidate));
+                         .anyMatch(candidate -> matchesNormalized(normalizedQuery, candidate));
     }
 
     /**
@@ -64,7 +87,7 @@ public final class TextUtils {
      * @param candidate       the candidate text to compare
      * @return true if either string contains the other as whole words
      */
-    private static boolean matchNormalized(String normalizedQuery, String candidate) {
+    private static boolean matchesNormalized(String normalizedQuery, String candidate) {
         String normalizedCandidate = normalize(candidate);
 
         if (normalizedCandidate.isBlank()) {

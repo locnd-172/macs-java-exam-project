@@ -150,7 +150,7 @@ public class Location {
      * @return the matching character
      */
     public Character findCharacter(String query) {
-        return characters.stream().filter(character -> character.match(query)).findFirst().orElse(null);
+        return characters.stream().filter(character -> character.matches(query)).findFirst().orElse(null);
     }
 
     /**
@@ -185,7 +185,7 @@ public class Location {
      * @return the matching item
      */
     public Item findItem(String name) {
-        return items.stream().filter(item -> item.match(name)).findFirst().orElse(null);
+        return items.stream().filter(item -> item.matches(name)).findFirst().orElse(null);
     }
 
     /**
@@ -214,24 +214,6 @@ public class Location {
     }
 
     /**
-     * Removes every link that leads to the given location.
-     *
-     * @param adjacency the linked location to remove
-     */
-    public void removeLink(Location adjacency) {
-        this.links.values().removeIf(link -> link.getDestination().equals(adjacency));
-    }
-
-    /**
-     * Returns the links of this location.
-     *
-     * @return an unmodifiable list of the links
-     */
-    public List<Link> getLinks() {
-        return List.copyOf(links.values());
-    }
-
-    /**
      * Returns the link in the given direction.
      *
      * @param direction the compass direction
@@ -253,25 +235,15 @@ public class Location {
     }
 
     /**
-     * Checks whether this location has a direct link to another location.
-     *
-     * @param otherLocation the location to check
-     * @return {@code true} if a direct link exists
-     */
-    public boolean hasLink(Location otherLocation) {
-        return getLinkTo(otherLocation) != null;
-    }
-
-    /**
      * Checks whether the query matches the location's name or an alias.
      *
      * @param query the text to match
      * @return true if the name or an alias matches
      */
-    public boolean match(String query) {
+    public boolean matches(String query) {
         List<String> candidates = new ArrayList<>();
         candidates.add(name);
         candidates.addAll(aliases);
-        return TextUtils.match(query, candidates);
+        return TextUtils.matches(query, candidates);
     }
 }

@@ -2,7 +2,6 @@ package com.alongtheway.domain;
 
 import java.util.ArrayList;
 import java.util.EnumMap;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -12,11 +11,9 @@ import com.alongtheway.config.enums.AssessmentDimension;
 import com.alongtheway.domain.assessment.Archetype;
 import com.alongtheway.domain.assessment.AssessmentReport;
 import com.alongtheway.domain.assessment.Dimension;
-import com.alongtheway.domain.assessment.ObservationRecord;
-import com.alongtheway.domain.narrative.JournalEntry;
 
 /**
- * Records each defined scoring action once, then calculates dimension scores and an archetype.
+ * Calculates the dimension scores and the archetype from the actions the player did.
  */
 public class AssessmentEngine {
 
@@ -29,16 +26,6 @@ public class AssessmentEngine {
      * Scoring definitions indexed by location/action/target.
      */
     private final Map<String, List<Dimension>> observations;
-
-    /**
-     * Unique scored actions, kept in the order they were first recorded.
-     */
-    private final List<ObservationRecord> records = new ArrayList<>();
-
-    /**
-     * Keys already recorded, so repeating an action does not score it twice.
-     */
-    private final Set<String> recordedKeys = new HashSet<>();
 
     /**
      * Creates an engine from the available archetypes and action scoring definitions.
@@ -55,64 +42,26 @@ public class AssessmentEngine {
     }
 
     /**
-     * Returns the archetypes a player can match.
+     * Checks whether an action counts for the assessment.
      *
-     * @return a list of archetypes
+     * @param key the key of the action - `location/action/target`
+     * @return true if the action has scoring dimensions
      */
-    public List<Archetype> getArchetypes() {
-        return archetypes;
+    public boolean isScored(String key) {
+        return !observations.getOrDefault(key, List.of()).isEmpty();
     }
 
     /**
-     * Returns the observation records.
+     * Generates an assessment report from the actions the player did.
      *
-     * @return the records
-     */
-    public List<ObservationRecord> getRecords() {
-        return List.copyOf(records);
-    }
-
-    /**
-     * Checks if a location has any recorded action.
-     *
-     * @param locationId the location to check
-     * @return true if the location has a record
-     */
-    public boolean hasRecord(String locationId) {
-        return this.records.stream()
-                           .anyMatch(rec -> rec.getLocationId().equals(locationId));
-    }
-
-    /**
-     * Records a defined scoring action once.
-     *
-     * @param locationId the location where the action is done
-     * @param action     the player action
-     * @param targetId   the ID of the character or item acted on
-     * @return true if this action was newly recorded for scoring
-     */
-    public boolean observe(String locationId, String action, String targetId) {
-        String key = JournalEntry.key(locationId, action, targetId);
-        List<Dimension> applicable = observations.get(key);
-        if (applicable == null || applicable.isEmpty()) {
-            return false;
-        }
-        if (!recordedKeys.add(key)) return false;
-        ObservationRecord record = new ObservationRecord(locationId, action, targetId, applicable);
-        records.add(record);
-        return true;
-    }
-
-    /**
-     * Generates an assessment report using the recorded observations.
-     *
+     * @param observedActions the keys of the actions, as `location/action/target`
      * @return the player's assessment report
      */
-    public AssessmentReport report() {
+    public AssessmentReport report(Set<String> observedActions) {
         Map<AssessmentDimension, List<Integer>> values = new EnumMap<>(AssessmentDimension.class);
 
-        for (ObservationRecord record : this.records) {
-            for (Dimension definition : record.getDimensions()) {
+        for (String key : observedActions) {
+            for (Dimension definition : this.observations.getOrDefault(key, List.of())) {
                 AssessmentDimension dimension = definition.getDimension();
                 values.computeIfAbsent(dimension, k -> new ArrayList<>())
                       .add(definition.getValue());

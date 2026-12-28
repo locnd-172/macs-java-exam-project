@@ -28,6 +28,7 @@ public abstract class MessageConstants {
           quit (q)""";
     public static final String MENU_UNKNOWN = "I don't understand that. Please choose one of the options.";
     public static final String ASK_NAME = "What is your name?";
+    public static final String GREETING = "Welcome, {player}.";
     public static final String LEFT_GAME = "You leave the game.";
     public static final String UNKNOWN_INPUT = "I don't understand that. Type 'help' to see what you can do.";
     public static final String GOODBYE = "Goodbye.";
@@ -49,7 +50,7 @@ public abstract class MessageConstants {
     public static final String ASSIST_ALREADY_COMPLETE = "You've already helped %s here.";
     public static final String ASSIST_READY = "You have enough information. Try 'help %s'.";
     public static final String ASSIST_NOT_READY = "Gather the information before acting.";
-    public static final String JOURNAL_REFLECTION_INTRO = "Looking back on your choices:";
+    public static final String JOURNAL_REFLECTION_INTRO = "{player}, looking back on your choices:";
 
     public static final String ASSIST_TARGET_REQUIRED = "Who would you like to help?";
     public static final String ASSIST_CHARACTER_NOT_FOUND = "No one here goes by that name.";

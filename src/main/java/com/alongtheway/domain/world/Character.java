@@ -4,7 +4,6 @@ import com.alongtheway.util.TextUtils;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.UUID;
 
 /**
  * An NPC in the game world whom the player can interact with.
@@ -25,20 +24,6 @@ public class Character {
      * Alternative names used to identify the character.
      */
     private List<String> aliases = new ArrayList<>();
-
-    /**
-     * Creates a character with UUID as ID.
-     *
-     * @param name        the character's name
-     * @param aliases     alternate names used to identify the character
-     */
-    /**
-     * Represents a character in the game.
-     * Stores the character's name, ID, and aliases.
-     */
-    public Character(String name, List<String> aliases) {
-        this(UUID.randomUUID().toString(), name, aliases);
-    }
 
     /**
      * Creates a character.
@@ -79,11 +64,11 @@ public class Character {
      * @param query the text to match
      * @return true if the name or an alias matches
      */
-    public boolean match(String query) {
+    public boolean matches(String query) {
         List<String> candidates = new ArrayList<>();
         candidates.add(name);
         candidates.addAll(aliases);
-        return TextUtils.match(query, candidates);
+        return TextUtils.matches(query, candidates);
     }
 
 }

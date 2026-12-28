@@ -1,5 +1,9 @@
 package com.alongtheway.service;
 
+import java.io.IOException;
+import java.util.List;
+import java.util.Map;
+
 import com.alongtheway.action.Action;
 import com.alongtheway.action.ActionFactory;
 import com.alongtheway.config.GameConstants;
@@ -14,12 +18,11 @@ import com.alongtheway.domain.world.World;
 import com.alongtheway.parser.Command;
 import com.alongtheway.parser.CommandParser;
 import com.alongtheway.parser.CommandVerb;
-import com.alongtheway.repository.*;
-
-import java.io.IOException;
-import java.util.List;
-import java.util.Map;
-import java.util.UUID;
+import com.alongtheway.repository.ArchetypeRepository;
+import com.alongtheway.repository.JournalRepository;
+import com.alongtheway.repository.NarrationRepository;
+import com.alongtheway.repository.ObservationRepository;
+import com.alongtheway.repository.WorldRepository;
 
 /**
  * Manages the game flow, from starting a game to finishing it.
@@ -79,7 +82,7 @@ public class GameService {
     /**
      * Stores the name entered by the player.
      */
-    private String playerName;
+    private String playerName = GameConstants.Defaults.PLAYER_NAME;
 
     /**
      * Holds the current game session.
@@ -125,12 +128,24 @@ public class GameService {
      * @return the text to show
      */
     public String handleInGame(String input) {
-        return switch (this.state) {
+        String text = switch (this.state) {
             case AWAITING_NAME -> handleStart(input);
             case IN_PROGRESS -> handleCommand(input);
             case FINISHED -> enterNextState(State.NO_GAME);
             case NO_GAME -> GameConstants.Messages.UNKNOWN_INPUT;
         };
+
+        return fillPlaceholders(text);
+    }
+
+    /**
+     * Fills the text with placeholders.
+     *
+     * @param text the text to fill
+     * @return the text with placeholders filled in
+     */
+    private String fillPlaceholders(String text) {
+        return text.replace(GameConstants.Text.PLAYER_PLACEHOLDER, this.playerName);
     }
 
     /**
@@ -206,7 +221,6 @@ public class GameService {
         World world = this.worldRepository.load();
 
         Player player = new Player(
-            UUID.randomUUID().toString(),
             this.playerName,
             world.getStartingLocation(),
             new Journal()
@@ -219,7 +233,9 @@ public class GameService {
 
         this.session = new GameSession(world, player, assessment, this.journalEntries);
 
-        return this.content.getIntro();
+        return GameConstants.Messages.GREETING
+            + GameConstants.Text.NEW_LINE
+            + this.content.getIntro();
     }
 
     /**
@@ -236,7 +252,7 @@ public class GameService {
             + this.session.getPlayer().getJournal().toDisplayString()
             + GameConstants.Text.NEW_LINE
             + GameConstants.Text.NEW_LINE
-            + this.session.getAssessmentEngine().report().toDisplayString()
+            + this.session.getAssessmentEngine().report(this.session.getObservedActions()).toDisplayString()
             + GameConstants.Text.NEW_LINE
             + GameConstants.Messages.FINISH_PROMPT;
     }

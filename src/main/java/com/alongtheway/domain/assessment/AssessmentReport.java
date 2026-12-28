@@ -32,24 +32,6 @@ public class AssessmentReport {
     }
 
     /**
-     * Returns the player's archetype.
-     *
-     * @return the archetype
-     */
-    public Archetype getArchetype() {
-        return archetype;
-    }
-
-    /**
-     * Returns the score of each assessment dimension.
-     *
-     * @return the dimension scores
-     */
-    public Map<AssessmentDimension, Double> getScores() {
-        return scores;
-    }
-
-    /**
      * Prints the archetype and the score of each dimension.
      *
      * @return the report text

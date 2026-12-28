@@ -47,13 +47,6 @@ public class NarrativeContent {
     private final Map<String, Map<String, String>> itemResponses;
 
     /**
-     * Creates a narration without any text.
-     */
-    public NarrativeContent() {
-        this("", "", Map.of(), Map.of(), Map.of());
-    }
-
-    /**
      * Creates a narration.
      *
      * @param intro              the text shown when a game starts
@@ -132,7 +125,7 @@ public class NarrativeContent {
         String key = topicOrDefault(topic, EXAMINE);
 
         if (location != null) {
-            String text = find(this.locationResponses, location.getLocationId(), JournalEntry.key(key, itemId));
+            String text = find(this.locationResponses, location.getLocationId(), TextUtils.key(key, itemId));
             if (text != null) {
                 return text;
             }
@@ -154,7 +147,7 @@ public class NarrativeContent {
         String characterId = character.getCharacterId();
 
         Map<String, String> responses = this.characterResponses.getOrDefault(
-            JournalEntry.key(locationId, characterId),
+            TextUtils.key(locationId, characterId),
             Map.of()
         );
 
@@ -164,7 +157,7 @@ public class NarrativeContent {
 
         for (String subject : responses.keySet()) {
             boolean isTopic = !subject.equals(ENCOUNTER) && !subject.equals(DEFAULT);
-            if (isTopic && TextUtils.match(topic, List.of(subject))) {
+            if (isTopic && TextUtils.matches(topic, List.of(subject))) {
                 return responses.get(subject);
             }
         }

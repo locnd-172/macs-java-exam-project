@@ -4,7 +4,6 @@ import com.alongtheway.util.TextUtils;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.UUID;
 
 /**
  * Represents an item that the player can find, examine, and carry.
@@ -33,16 +32,6 @@ public class Item {
 
     /** Indicates whether the player can use this item. */
     private boolean usable;
-
-    /**
-     * Creates an item with UUID as item's ID.
-     *
-     * @param name    the item's name
-     * @param aliases alternate names used to identify the item
-     */
-    public Item(String name, List<String> aliases) {
-        this(UUID.randomUUID().toString(), name, aliases);
-    }
 
     /**
      * Creates an item.
@@ -74,15 +63,6 @@ public class Item {
      */
     public String getName() {
         return name;
-    }
-
-    /**
-     * Sets the item's name.
-     *
-     * @param name the new name
-     */
-    public void setName(String name) {
-        this.name = name;
     }
 
     /**
@@ -127,10 +107,10 @@ public class Item {
      * @param query the text to match
      * @return true if the name or an alias matches
      */
-    public boolean match(String query) {
+    public boolean matches(String query) {
         List<String> candidates = new ArrayList<>();
         candidates.add(name);
         candidates.addAll(aliases);
-        return TextUtils.match(query, candidates);
+        return TextUtils.matches(query, candidates);
     }
 }
