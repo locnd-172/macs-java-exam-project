@@ -1,56 +1,56 @@
 [
   {
     "name": "The Barometer",
-    "description": "You sense the pressure change before the storm arrives.\nYou check, read and compare until you understand, so you are rarely surprised.\nBut you can watch the weather so long that you never leave the house.",
+    "description": "You tend to stop and check the details before making a decision.",
     "weights": {
-      "CURIOSITY": 5.0,
-      "CAUTION": 4.0,
-      "INDEPENDENCE": 4.0
+      "CURIOSITY": 2.0,
+      "CAUTION": 5.0,
+      "RESPONSIBILITY": 6.0
     }
   },
   {
     "name": "The Kite",
-    "description": "You go where your own wind takes you, and you are curious about every direction.\nNobody holds you down.\nYet a kite with no string has no one to come home to.",
+    "description": "You're comfortable picking your own route and trying a different approach.",
     "weights": {
-      "INDEPENDENCE": 5.0,
-      "OPENNESS": 4.0,
-      "ASSERTIVENESS": 4.0
+      "INDEPENDENCE": 1.0,
+      "OPENNESS": 5.0,
+      "ASSERTIVENESS": 1.0
     }
   },
   {
     "name": "The Hearth",
-    "description": "People drift toward you and stay longer than they planned.\nYou make room for strangers without thinking about it.\nBut a fire that warms everyone can leave no heat for itself.",
+    "description": "You pay attention to how others are doing and find ways to include them.",
     "weights": {
-      "SOCIABILITY": 5.0,
-      "OPENNESS": 3.0,
-      "EMPATHY": 4.0
+      "SOCIABILITY": 1.0,
+      "OPENNESS": 7.0,
+      "EMPATHY": 6.0
     }
   },
   {
     "name": "The Compass",
-    "description": "When the group is lost, you point, and others follow.\nYou would rather be wrong and moving than right and still.\nBut a needle that never wavers does not hear when the group says it is tired.",
+    "description": "You tend to take the lead when a group needs to decide what to do next.",
     "weights": {
-      "ASSERTIVENESS": 5.0,
-      "RESPONSIBILITY": 4.0,
-      "SOCIABILITY": 4.0
+      "ASSERTIVENESS": 6.0,
+      "RESPONSIBILITY": 1.0,
+      "SOCIABILITY": 5.0
     }
   },
   {
     "name": "The Lightning Rod",
-    "description": "You ask the question nobody wants to ask, because someone is hurt by the silence.\nYou take the strike so others don't have to.\nIt is a brave way to live, and a tiring one.",
+    "description": "You're willing to speak up when someone needs help or a problem is being overlooked.",
     "weights": {
-      "EMPATHY": 5.0,
-      "ASSERTIVENESS": 2.0,
+      "EMPATHY": 7.0,
+      "ASSERTIVENESS": 3.0,
       "CURIOSITY": 3.0
     }
   },
   {
     "name": "The Lighthouse",
-    "description": "You stay at your post so that others can find their way in the dark.\nYou plan, you prepare, you check the lamp again.\nBut a lighthouse stands alone on its rock, and no one asks if it is cold.",
+    "description": "You take responsibility for the work in front of you and check that it's done properly.",
     "weights": {
-      "RESPONSIBILITY": 5.0,
-      "CAUTION": 2.0,
-      "EMPATHY": 3.0
+      "RESPONSIBILITY": 3.0,
+      "CAUTION": 8.0,
+      "EMPATHY": 6.0
     }
   }
 ]
