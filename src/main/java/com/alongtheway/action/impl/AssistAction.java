@@ -6,13 +6,13 @@ import com.alongtheway.domain.GameSession;
 import com.alongtheway.domain.narrative.NarrativeContent;
 import com.alongtheway.domain.world.Character;
 import com.alongtheway.domain.world.Location;
+import com.alongtheway.domain.world.LocationTask;
 import com.alongtheway.parser.Command;
 
 /**
  * Handles the assist command.
  */
 public class AssistAction implements Action {
-    private static final String HELP_TOPIC = "help";
     private static final String OBSERVED_ACTION = "assist";
 
     /**
@@ -58,7 +58,19 @@ public class AssistAction implements Action {
             return;
         }
 
-        session.respond(content.message(location, character, null, HELP_TOPIC));
+        LocationTask task = location.getTask();
+        if (task != null && task.getCharacterId().equals(character.getCharacterId())) {
+            if (task.isComplete(session)) {
+                session.respond(String.format(GameConstants.Messages.ASSIST_ALREADY_COMPLETE, character.getName()));
+                return;
+            }
+            if (!task.isReady(session)) {
+                session.respond(GameConstants.Messages.ASSIST_NOT_READY);
+                return;
+            }
+        }
+
+        session.respond(content.message(location, character, null, OBSERVED_ACTION));
         session.observe(OBSERVED_ACTION, character.getCharacterId());
     }
 }
