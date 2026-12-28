@@ -14,7 +14,6 @@ public enum CommandVerb {
     USE,
     ASSIST,
     HELP,
-    JOURNAL,
     INVENTORY,
     QUIT,
     UNKNOWN;
@@ -40,8 +39,6 @@ public enum CommandVerb {
             return TALK;
         if (GameConstants.Commands.USE_TOKENS.contains(token))
             return USE;
-        if (GameConstants.Commands.JOURNAL_TOKENS.contains(token))
-            return JOURNAL;
         if (GameConstants.Commands.INVENTORY_TOKENS.contains(token))
             return INVENTORY;
         if (GameConstants.Commands.ASSIST_TOKENS.contains(token))
