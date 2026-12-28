@@ -10,6 +10,8 @@ public interface Action {
 
     /**
      * Executes the action.
+     * 
+     * @param session the current game session
      */
     void execute(GameSession session);
 }

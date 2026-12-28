@@ -1,9 +1,9 @@
 package com.alongtheway.domain.world;
 
+import java.util.Set;
+
 import com.alongtheway.config.GameConstants;
 import com.alongtheway.util.TextUtils;
-
-import java.util.Set;
 
 /**
  * Defines the directions in which the player can move.
@@ -23,6 +23,11 @@ public enum Direction {
      */
     private final Set<String> names;
 
+    /**
+     * Creates a direction with names and abbreviations.
+     *
+     * @param names the names and abbreviations
+     */
     Direction(String... names) {
         this.names = Set.of(names);
     }

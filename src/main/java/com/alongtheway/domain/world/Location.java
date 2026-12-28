@@ -1,12 +1,12 @@
 package com.alongtheway.domain.world;
 
-import com.alongtheway.domain.condition.Condition;
-import com.alongtheway.util.TextUtils;
-
 import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
+
+import com.alongtheway.domain.condition.Condition;
+import com.alongtheway.util.TextUtils;
 
 /**
  * Represents a location in the game.
@@ -54,12 +54,25 @@ public class Location {
      */
     private boolean isExit;
 
+    /**
+     * Task associated with this location, if any.
+     */
     private LocationTask task;
 
+    /**
+     * Gets the task associated with this location.
+     *
+     * @return the location's task, or null if there is none
+     */
     public LocationTask getTask() {
         return task;
     }
 
+    /**
+     * Sets the task associated with this location.
+     *
+     * @param task the task to set
+     */
     public void setTask(LocationTask task) {
         this.task = task;
     }

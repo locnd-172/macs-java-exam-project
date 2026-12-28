@@ -1,12 +1,21 @@
 package com.alongtheway.config;
 
-import com.alongtheway.config.constants.*;
+import com.alongtheway.config.constants.AssessmentConstants;
+import com.alongtheway.config.constants.CommandConstants;
+import com.alongtheway.config.constants.JournalConstants;
+import com.alongtheway.config.constants.MessageConstants;
+import com.alongtheway.config.constants.ReportConstants;
+import com.alongtheway.config.constants.ResourceConstants;
+import com.alongtheway.config.constants.TextConstants;
 
 /**
  * Groups the constants used throughout the game.
  */
 public final class GameConstants {
 
+    /**
+     * Prevents instantiation of this class.
+     */
     private GameConstants() {
     }
 
