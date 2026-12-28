@@ -64,7 +64,7 @@
           "responses": {
             "encounter": "\"My hand is sore. Could you check the fax on the table?\"",
             "default": "\"The fax has the latest conditions. Could you take a look?\"",
-            "assist": "\"Thanks so much. Please take the updated guide to Emma. You may need equipment for the hike, so remember to take what you need.\"\nYou are now at the notice board. Some gear is nearby."
+            "assist": "\"Thanks so much. Please share the updated guide with Emma. You may need equipment for the hike, so remember to take what you need.\"\nYou are now at the notice board. Some gear is nearby."
           }
         }
       ],
@@ -95,7 +95,7 @@
           "fixed": true,
           "responses": {
             "examine": "The route guide was last updated three days ago. It needs the latest conditions from the fax.",
-            "use": "\"Thanks so much. Please take the updated guide to Emma. You may need equipment for the hike, so remember to take what you need.\" said Daniel.\nYou are now standing at the notice board. Some things are nearby."
+            "use": "\"Thanks so much. Please share the updated guide with Emma. You may need equipment for the hike, so remember to take what you need.\" said Daniel.\nYou are now standing at the notice board. Some things are nearby."
           }
         },
         {
@@ -127,7 +127,7 @@
         {
           "id": "whistle",
           "usable": true,
-          "name": "trail whistle",
+          "name": "whistle",
           "aliases": [
             "whistle"
           ],
