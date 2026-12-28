@@ -28,7 +28,7 @@ public class GameSession {
     private Player player;
 
     /**
-     * Engine responsible for recording actions and generating assessment reports.
+     * Engine responsible for scoring actions and generating assessment reports.
      */
     private AssessmentEngine assessmentEngine;
 
@@ -52,7 +52,7 @@ public class GameSession {
      *
      * @param world            the world
      * @param player           the player
-     * @param assessmentEngine records the observations and builds the report
+     * @param assessmentEngine scores the actions and builds the report
      * @param journalEntries   the reflection entry for each action, by key
      */
     public GameSession(
@@ -105,8 +105,7 @@ public class GameSession {
         String locationId = this.player.getLocation().getLocationId();
         String key = JournalEntry.key(locationId, action, targetId);
 
-        this.observedActions.add(key);
-        if (this.assessmentEngine.observe(locationId, action, targetId)) {
+        if (this.observedActions.add(key) && this.assessmentEngine.isScored(key)) {
             updateReflection(locationId, action, targetId);
         }
     }
@@ -119,6 +118,15 @@ public class GameSession {
      */
     public boolean hasObserved(String key) {
         return this.observedActions.contains(key);
+    }
+
+    /**
+     * Returns the keys of the actions the player has done.
+     *
+     * @return the keys, as `location/action/target`
+     */
+    public Set<String> getObservedActions() {
+        return Set.copyOf(this.observedActions);
     }
 
     /**
@@ -135,8 +143,8 @@ public class GameSession {
      * Replaces the location's reflection when the action has an insight.
      *
      * @param locationId location of the action
-     * @param action recorded action
-     * @param targetId character or item acted on
+     * @param action     recorded action
+     * @param targetId   character or item acted on
      */
     private void updateReflection(String locationId, String action, String targetId) {
         JournalEntry entry = journalEntries.get(JournalEntry.key(locationId, action, targetId));
@@ -155,7 +163,20 @@ public class GameSession {
 
         LocationTask task = location.getTask();
         return location.isExit()
-            && (task != null ? task.isComplete(this) : this.assessmentEngine.hasRecord(location.getLocationId()));
+            && (task != null ? task.isComplete(this) : hasScoredAction(location.getLocationId()));
+    }
+
+    /**
+     * Checks whether the player has done a scored action in a location.
+     *
+     * @param locationId the location to check
+     * @return true if one of the actions done there is scored
+     */
+    private boolean hasScoredAction(String locationId) {
+        String prefix = locationId + GameConstants.Text.KEY_SEPARATOR;
+        return this.observedActions.stream()
+                                   .anyMatch(key -> key.startsWith(prefix)
+                                       && this.assessmentEngine.isScored(key));
     }
 
     /**

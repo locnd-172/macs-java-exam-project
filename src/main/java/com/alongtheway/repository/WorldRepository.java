@@ -8,6 +8,8 @@ import java.util.Map;
 import com.alongtheway.config.GameConstants;
 import com.alongtheway.domain.condition.Condition;
 import com.alongtheway.domain.condition.ObservedCondition;
+import com.alongtheway.domain.condition.TaskCompletedCondition;
+import com.alongtheway.domain.narrative.JournalEntry;
 import com.alongtheway.domain.world.Character;
 import com.alongtheway.domain.world.Direction;
 import com.alongtheway.domain.world.Item;
@@ -39,7 +41,6 @@ public class WorldRepository {
     private static final String TO = "to";
     private static final String REQUIRES = "requires";
     private static final String OBSERVED = "observed";
-    private static final String ANY_OBSERVED = "any_observed";
     private static final String TASK_COMPLETED = "task_completed";
     private static final String ALIASES = "aliases";
     private static final String IS_START = "is_start";
@@ -136,10 +137,23 @@ public class WorldRepository {
         if (task.isObject()) {
             location.setTask(new LocationTask(
                 text(task, CHARACTER),
-                texts(task.path(RESOLVES)),
-                texts(task.path(TASK_REQUIRES))
+                keys(location, task.path(RESOLVES)),
+                keys(location, task.path(TASK_REQUIRES))
             ));
         }
+    }
+
+    /**
+     * Builds the keys of a task's actions in a location.
+     *
+     * @param location the location of the task
+     * @param actions  the `action/target` array
+     * @return the keys, as `location/action/target`
+     */
+    private List<String> keys(Location location, JsonNode actions) {
+        return texts(actions).stream()
+                             .map(action -> JournalEntry.key(location.getLocationId(), action))
+                             .toList();
     }
 
     /**
@@ -178,17 +192,10 @@ public class WorldRepository {
         List<Condition> conditions = new ArrayList<>();
 
         if (bool(requires, TASK_COMPLETED)) {
-            conditions.add(session -> {
-                LocationTask task = session.getPlayer().getLocation().getTask();
-                return task != null && task.isComplete(session);
-            });
+            conditions.add(new TaskCompletedCondition());
         }
         for (String key : texts(requires.path(OBSERVED))) {
             conditions.add(new ObservedCondition(key));
-        }
-        List<String> anyObserved = texts(requires.path(ANY_OBSERVED));
-        if (!anyObserved.isEmpty()) {
-            conditions.add(new ObservedCondition(anyObserved));
         }
         return conditions;
     }
