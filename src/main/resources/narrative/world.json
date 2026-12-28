@@ -200,7 +200,7 @@
         ]
       },
       "responses": {
-        "arrival": "Emma greets you at the fork.\n\"I've closed the upper trail for now. I can't confirm which route is safe until I get current information.\"\nEmma pointed to the pile of reports on the table.",
+        "arrival": "Emma greets you at the fork, {player}.\n\"I've closed the upper trail for now. I can't confirm which route is safe until I get current information.\"\nEmma pointed to the pile of reports on the table.",
         "blocked": "Emma is waiting for current route information. Help her review Daniel's guide.",
         "cleared": "Emma really appreciates you and she's focusing on editing the signpost.",
         "use/compass": "The compass confirms the fork's bearings, but Emma still needs the latest route information.",

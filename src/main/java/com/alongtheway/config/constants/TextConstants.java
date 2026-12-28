@@ -13,6 +13,7 @@ public abstract class TextConstants {
 
     public static final String EMPTY = "";
     public static final String SPACE = " ";
+    public static final String PLAYER_PLACEHOLDER = "{player}";
     public static final String NEW_LINE = "\n";
     public static final String LIST_SEPARATOR = ", ";
     public static final String KEY_SEPARATOR = "/";
