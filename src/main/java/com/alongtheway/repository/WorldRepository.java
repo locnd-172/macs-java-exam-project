@@ -9,7 +9,7 @@ import com.alongtheway.config.GameConstants;
 import com.alongtheway.domain.condition.Condition;
 import com.alongtheway.domain.condition.ObservedCondition;
 import com.alongtheway.domain.condition.TaskCompletedCondition;
-import com.alongtheway.domain.narrative.JournalEntry;
+import com.alongtheway.util.TextUtils;
 import com.alongtheway.domain.world.Character;
 import com.alongtheway.domain.world.Direction;
 import com.alongtheway.domain.world.Item;
@@ -152,7 +152,7 @@ public class WorldRepository {
      */
     private List<String> keys(Location location, JsonNode actions) {
         return texts(actions).stream()
-                             .map(action -> JournalEntry.key(location.getLocationId(), action))
+                             .map(action -> TextUtils.key(location.getLocationId(), action))
                              .toList();
     }
 

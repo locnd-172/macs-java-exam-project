@@ -9,7 +9,7 @@ import java.util.Map;
 import com.alongtheway.config.GameConstants;
 import com.alongtheway.config.enums.AssessmentDimension;
 import com.alongtheway.domain.assessment.Dimension;
-import com.alongtheway.domain.narrative.JournalEntry;
+import com.alongtheway.util.TextUtils;
 import static com.alongtheway.repository.JsonUtils.text;
 import com.fasterxml.jackson.databind.JsonNode;
 
@@ -65,7 +65,7 @@ public class ObservationRepository {
                         dimension.getValue().asInt()
                     ));
                 }
-                definitions.put(JournalEntry.key(locationId, observation.getKey()), dimensions);
+                definitions.put(TextUtils.key(locationId, observation.getKey()), dimensions);
             }
         }
 

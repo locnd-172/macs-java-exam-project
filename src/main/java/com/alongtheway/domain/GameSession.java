@@ -6,6 +6,7 @@ import java.util.Set;
 
 import com.alongtheway.config.GameConstants;
 import com.alongtheway.domain.narrative.JournalEntry;
+import com.alongtheway.util.TextUtils;
 import com.alongtheway.domain.narrative.NarrativeContent;
 import com.alongtheway.domain.player.Player;
 import com.alongtheway.domain.world.Location;
@@ -103,7 +104,7 @@ public class GameSession {
      */
     public void observe(String action, String targetId) {
         String locationId = this.player.getLocation().getLocationId();
-        String key = JournalEntry.key(locationId, action, targetId);
+        String key = TextUtils.key(locationId, action, targetId);
 
         if (this.observedActions.add(key) && this.assessmentEngine.isScored(key)) {
             updateReflection(locationId, action, targetId);
@@ -147,7 +148,7 @@ public class GameSession {
      * @param targetId   character or item acted on
      */
     private void updateReflection(String locationId, String action, String targetId) {
-        JournalEntry entry = journalEntries.get(JournalEntry.key(locationId, action, targetId));
+        JournalEntry entry = journalEntries.get(TextUtils.key(locationId, action, targetId));
         if (entry != null) {
             player.getJournal().setReflection(locationId, entry);
         }

@@ -5,7 +5,7 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 import com.alongtheway.config.GameConstants;
-import com.alongtheway.domain.narrative.JournalEntry;
+import com.alongtheway.util.TextUtils;
 import com.alongtheway.domain.narrative.NarrativeContent;
 
 import static com.alongtheway.repository.JsonUtils.text;
@@ -66,7 +66,7 @@ public class NarrationRepository {
             readResponses(locationNode, locationId, locations);
 
             for (JsonNode characterNode : locationNode.path(CHARACTERS)) {
-                String key = JournalEntry.key(locationId, text(characterNode, ID));
+                String key = TextUtils.key(locationId, text(characterNode, ID));
                 readResponses(characterNode, key, characters);
             }
 
