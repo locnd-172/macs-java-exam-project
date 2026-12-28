@@ -1,16 +1,17 @@
 package com.alongtheway;
 
-import com.alongtheway.config.GameConstants;
-import com.alongtheway.service.GameMenu;
-
 import java.io.InputStream;
 import java.io.PrintStream;
 import java.util.Scanner;
+
+import com.alongtheway.config.GameConstants;
+import com.alongtheway.service.GameMenu;
 
 /**
  * Handles console input and output for the game.
  */
 public class GameConsole {
+    private static final int LINE_WIDTH = 120;
 
     /**
      * Reads the input entered by the player.
@@ -44,12 +45,13 @@ public class GameConsole {
      * Starts the console loop and handles the player's input.
      */
     public void start() {
-        this.output.println(GameConstants.Defaults.GAME_TITLE);
+        printMessage(String.format(GameConstants.Messages.WELCOME, GameConstants.Defaults.GAME_TITLE));
+        printMessage(GameConstants.Messages.MENU_INTRO);
 
         while (this.gameMenu.isRunning()) {
             if (this.gameMenu.isInMenu()) {
                 this.output.println();
-                this.output.println(GameConstants.Messages.MENU);
+                printMessage(GameConstants.Messages.MENU);
             }
 
             this.output.print(GameConstants.Messages.PROMPT);
@@ -57,7 +59,24 @@ public class GameConsole {
                 break;
 
             String line = this.input.nextLine();
-            this.output.println(this.gameMenu.handle(line));
+            printMessage(this.gameMenu.handle(line));
+        }
+    }
+
+    /**
+     * Prints game message with long lines wrapped.
+     */
+    private void printMessage(String message) {
+        for (String line : message.split("\\R", -1)) {
+            while (line.length() > LINE_WIDTH) {
+                int end = line.lastIndexOf(' ', LINE_WIDTH);
+                if (end < 0 || line.substring(0, end).isBlank()) {
+                    end = LINE_WIDTH;
+                }
+                this.output.println(line.substring(0, end).stripTrailing());
+                line = line.substring(end).stripLeading();
+            }
+            this.output.println(line);
         }
     }
 }
