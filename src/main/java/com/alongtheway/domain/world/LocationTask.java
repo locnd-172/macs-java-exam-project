@@ -41,19 +41,41 @@ public class LocationTask {
         return resolves;
     }
 
+    /**
+     * Checks whether all prerequisites and at least one resolving action were made.
+     *
+     * @param session the current game session
+     * @return true if the task is complete
+     */
     public boolean isComplete(GameSession session) {
         return isReady(session) && resolves.stream()
-                                           .map(action -> keyAtCurrentLocation(session, action))
+                                           .map(action -> getTaskKey(session, action))
                                            .anyMatch(session::hasObserved);
     }
 
+    /**
+     * Checks whether all prerequisite actions were done.
+     *
+     * @param session the current game session
+     * @return true if every prerequisite was done, or there are none
+     */
     public boolean isReady(GameSession session) {
         return requires.stream()
-                       .map(action -> keyAtCurrentLocation(session, action))
+                       .map(action -> getTaskKey(session, action))
                        .allMatch(session::hasObserved);
     }
 
-    private String keyAtCurrentLocation(GameSession session, String localKey) {
-        return JournalEntry.key(session.getPlayer().getLocation().getLocationId(), localKey);
+    /**
+     * Adds the player's current location ID to an action/target key.
+     *
+     * @param session the current game session
+     * @param taskKey the action/target key
+     * @return the location/action/target key used for observations
+     */
+    private String getTaskKey(GameSession session, String taskKey) {
+        return JournalEntry.key(
+            session.getPlayer().getLocation().getLocationId(),
+            taskKey
+        );
     }
 }

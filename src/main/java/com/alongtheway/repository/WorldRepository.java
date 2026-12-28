@@ -45,6 +45,7 @@ public class WorldRepository {
     private static final String IS_START = "is_start";
     private static final String IS_EXIT = "is_exit";
     private static final String FIXED = "fixed";
+    private static final String USABLE = "usable";
     private static final String TASK = "task";
     private static final String CHARACTER = "character";
     private static final String RESOLVES = "resolves";
@@ -219,6 +220,7 @@ public class WorldRepository {
             texts(node.path(ALIASES))
         );
         item.setFixed(bool(node, FIXED));
+        item.setUsable(bool(node, USABLE));
         return item;
     }
 }

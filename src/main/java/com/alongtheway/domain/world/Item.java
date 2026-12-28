@@ -31,6 +31,9 @@ public class Item {
      */
     private boolean fixed;
 
+    /** Indicates whether the player can use this item. */
+    private boolean usable;
+
     /**
      * Creates an item with UUID as item's ID.
      *
@@ -98,6 +101,24 @@ public class Item {
      */
     public void setFixed(boolean fixed) {
         this.fixed = fixed;
+    }
+
+    /**
+     * Checks whether the player can use this item.
+     *
+     * @return true if the item is usable
+     */
+    public boolean isUsable() {
+        return usable;
+    }
+
+    /**
+     * Sets whether the player can use this item.
+     *
+     * @param usable true if the item can be used
+     */
+    public void setUsable(boolean usable) {
+        this.usable = usable;
     }
 
     /**

@@ -88,6 +88,7 @@
         },
         {
           "id": "route-guide",
+          "usable": true,
           "name": "Route Guide",
           "aliases": [
             "guide",
@@ -129,6 +130,7 @@
         },
         {
           "id": "whistle",
+          "usable": true,
           "name": "trail whistle",
           "aliases": [
             "whistle"
@@ -139,6 +141,7 @@
         },
         {
           "id": "compass",
+          "usable": true,
           "name": "compass",
           "aliases": [
             "compass"
@@ -149,6 +152,7 @@
         },
         {
           "id": "binoculars",
+          "usable": true,
           "name": "binoculars",
           "aliases": [
             "binoculars"
@@ -333,6 +337,7 @@
         },
         {
           "id": "bell",
+          "usable": true,
           "name": "Call Bell",
           "aliases": [
             "bell",
@@ -568,6 +573,7 @@
         },
         {
           "id": "blue-mug",
+          "usable": true,
           "name": "Blue Mug",
           "aliases": [
             "blue mug",
