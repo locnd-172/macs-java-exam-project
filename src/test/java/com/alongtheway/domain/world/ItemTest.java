@@ -10,43 +10,43 @@ class ItemTest {
 
     @Test
     void testNameMatch() {
-        Item item = new Item("Old photograph", List.of("picture", "photo"));
-        assertTrue(item.match("old photograph"));
-        assertTrue(item.match("photograph"));
+        Item item = new Item("old-photograph", "Old photograph", List.of("picture", "photo"));
+        assertTrue(item.matches("old photograph"));
+        assertTrue(item.matches("photograph"));
     }
 
     @Test
     void testAliasMatch() {
         Item item = new Item(
+            "old-photograph",
             "Old photograph",
             List.of("Picture", "PHOTO", "Family-Snapshot")
         );
-        assertTrue(item.match("PHOTO"));
-        assertTrue(item.match("FAMILY SNAPSHOT"));
-        assertTrue(item.match("picture"));
-        assertFalse(item.match("keepsake"));
+        assertTrue(item.matches("PHOTO"));
+        assertTrue(item.matches("FAMILY SNAPSHOT"));
+        assertTrue(item.matches("picture"));
+        assertFalse(item.matches("keepsake"));
     }
 
     @Test
     void testInvalidQuery() {
-        Item item = new Item("Old photograph", List.of("picture"));
-        assertFalse(item.match(" "));
-        assertFalse(item.match("!!!"));
-        assertFalse(item.match("journal"));
+        Item item = new Item("old-photograph", "Old photograph", List.of("picture"));
+        assertFalse(item.matches(" "));
+        assertFalse(item.matches("!!!"));
+        assertFalse(item.matches("journal"));
     }
 
     @Test
     void testWholeWordMatch() {
-        Item item = new Item("old book", List.of("book", "novel"));
+        Item item = new Item("old-book", "old book", List.of("book", "novel"));
 
-        assertTrue(item.match("read the book"));
-        assertFalse(item.match("notebook"));
+        assertTrue(item.matches("read the book"));
+        assertFalse(item.matches("notebook"));
     }
 
     @Test
     void testName() {
-        Item item = new Item("Old Photograph", List.of("picture"));
-        item.setName("Bridge Photograph");
-        assertEquals("Bridge Photograph", item.getName());
+        Item item = new Item("old-photograph", "Old Photograph", List.of("picture"));
+        assertEquals("Old Photograph", item.getName());
     }
 }

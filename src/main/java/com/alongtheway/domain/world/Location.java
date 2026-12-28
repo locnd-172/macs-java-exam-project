@@ -150,7 +150,10 @@ public class Location {
      * @return the matching character
      */
     public Character findCharacter(String query) {
-        return characters.stream().filter(character -> character.matches(query)).findFirst().orElse(null);
+        return characters.stream()
+                         .filter(character -> character.matches(query))
+                         .findFirst()
+                         .orElse(null);
     }
 
     /**
@@ -185,7 +188,10 @@ public class Location {
      * @return the matching item
      */
     public Item findItem(String name) {
-        return items.stream().filter(item -> item.matches(name)).findFirst().orElse(null);
+        return items.stream()
+                    .filter(item -> item.matches(name))
+                    .findFirst()
+                    .orElse(null);
     }
 
     /**
@@ -230,8 +236,11 @@ public class Location {
      * @return the link, or null if there is none
      */
     public Link getLinkTo(Location otherLocation) {
-        return links.values().stream().filter(link -> link.getDestination().equals(otherLocation)).findFirst().orElse(
-            null);
+        return links.values()
+                    .stream()
+                    .filter(link -> link.getDestination().equals(otherLocation))
+                    .findFirst()
+                    .orElse(null);
     }
 
     /**

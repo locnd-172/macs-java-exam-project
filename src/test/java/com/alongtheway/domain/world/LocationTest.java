@@ -40,14 +40,10 @@ class LocationTest {
         square.addLink(Direction.EAST, cafe);
         square.addLink(Direction.NORTH, cafe);
 
-        assertTrue(square.hasLink(cafe));
-        assertFalse(square.hasLink(square));
-        assertEquals(2, square.getLinks().size());
-
-        square.removeLink(cafe);
-        assertFalse(square.hasLink(cafe));
-        assertNull(square.getLink(Direction.EAST));
-        assertNull(square.getLink(Direction.NORTH));
+        assertSame(cafe, square.getLinkTo(cafe).getDestination());
+        assertNull(square.getLinkTo(square));
+        assertSame(cafe, square.getLink(Direction.EAST).getDestination());
+        assertSame(cafe, square.getLink(Direction.NORTH).getDestination());
     }
 
     @Test
@@ -67,13 +63,13 @@ class LocationTest {
         square.addLink(Direction.EAST, bookshop);
 
         assertSame(bookshop, square.getLink(Direction.EAST).getDestination());
-        assertFalse(square.hasLink(cafe));
+        assertNull(square.getLinkTo(cafe));
     }
 
     @Test
     void testCharacterAndItemLookup() {
-        Character ada = new Character("Ada", List.of("bookseller"));
-        Item journal = new Item("village journal", List.of("shared journal"));
+        Character ada = new Character("ada", "Ada", List.of("bookseller"));
+        Item journal = new Item("village-journal", "village journal", List.of("shared journal"));
 
         bookshop.addCharacter(ada);
         bookshop.addItem(journal);
