@@ -24,6 +24,7 @@ public class ExamineAction implements Action {
      * Narrative content used to generate descriptions.
      */
     private final NarrativeContent content;
+
     /**
      * Creates an examine action for a command.
      *
@@ -51,7 +52,7 @@ public class ExamineAction implements Action {
             || target.isBlank()
             || GameConstants.Commands.EXAMINE_LOCATION_TARGETS.contains(TextUtils.normalize(target))
         ) {
-            session.respond(content.message(location, null, null, null));
+            session.respond(content.message(location, null, null, session.locationTopic()));
             return;
         }
 

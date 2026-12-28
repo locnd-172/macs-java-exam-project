@@ -30,13 +30,13 @@ public abstract class CommandConstants {
     );
 
     public static final Set<String> TALK_TOKENS = Set.of(
-        "talk", "speak", "chat", "ask"
+        "talk", "speak", "chat", "ask", "tell"
     );
 
     public static final String TALK_TOPIC_SEPARATOR = "(?i)about";
 
     public static final Set<String> USE_TOKENS = Set.of(
-        "use", "try"
+        "use", "try", "update"
     );
 
     public static final Set<String> ASSIST_TOKENS = Set.of(
@@ -51,20 +51,16 @@ public abstract class CommandConstants {
         "take", "get", "pick", "pickup", "collect"
     );
 
-    public static final Set<String> JOURNAL_TOKENS = Set.of(
-        "journal", "review"
-    );
-
     public static final Set<String> INVENTORY_TOKENS = Set.of(
         "inventory", "i"
     );
 
     public static final Set<String> QUIT_TOKENS = Set.of(
-        "quit", "exit", "stop"
+        "quit", "exit", "stop", "q"
     );
 
     public static final Set<String> NEW_TOKENS = Set.of(
-        "new", "start"
+        "new", "start", "n"
     );
 
     public static final String DIRECTION_FILLER_REGEX = "\\b(to|the|toward|towards)\\b";

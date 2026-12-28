@@ -3,25 +3,18 @@ package com.alongtheway.domain.narrative;
 import com.alongtheway.config.GameConstants;
 
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.StringJoiner;
 
 /**
- * Stores the memories and entries discovered by the player.
- * The player can add entries and review them later.
+ * Stores reflections linked to the player's actions for the end-game summary.
  */
 public class Journal {
 
-    /**
-     * Journal entries discovered and collected by the player.
-     */
-    private List<JournalEntry> entries;
-
-    /**
-     * Creates an empty journal.
-     */
-    public Journal() {
-        entries = new ArrayList<>();
-    }
+    /** Reflections indexed by location, in insertion order. */
+    private final Map<String, JournalEntry> entries = new LinkedHashMap<>();
 
     /**
      * Adds a new entry to the journal.
@@ -30,8 +23,18 @@ public class Journal {
      */
     public void addEntry(JournalEntry entry) {
         if (entry != null) {
-            entries.add(entry);
+            entries.put(entry.getContent(), entry);
         }
+    }
+
+    /**
+     * Sets the latest reflection for a location, preserving its position in the journal.
+     *
+     * @param locationId location the reflection belongs to
+     * @param entry reflection to display
+     */
+    public void setReflection(String locationId, JournalEntry entry) {
+        entries.put(locationId, entry);
     }
 
     /**
@@ -40,7 +43,7 @@ public class Journal {
      * @return a list of journal entries
      */
     public List<JournalEntry> listEntries() {
-        return new ArrayList<>(entries);
+        return new ArrayList<>(entries.values());
     }
 
     /**
@@ -71,11 +74,9 @@ public class Journal {
             return GameConstants.Journal.EMPTY_MESSAGE;
         }
 
-        StringBuilder result = new StringBuilder();
-        result.append(GameConstants.Journal.HEADER);
-
-        for (JournalEntry entry : entries) {
-            result.append("\n").append(entry.toString());
+        StringJoiner result = new StringJoiner(GameConstants.Text.NEW_LINE);
+        for (JournalEntry entry : entries.values()) {
+            result.add(entry.getContent());
         }
 
         return result.toString();

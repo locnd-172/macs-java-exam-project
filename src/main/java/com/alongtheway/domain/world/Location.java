@@ -54,6 +54,16 @@ public class Location {
      */
     private boolean isExit;
 
+    private LocationTask task;
+
+    public LocationTask getTask() {
+        return task;
+    }
+
+    public void setTask(LocationTask task) {
+        this.task = task;
+    }
+
     /**
      * Creates a location.
      *

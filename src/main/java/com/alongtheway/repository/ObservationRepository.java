@@ -10,9 +10,7 @@ import com.alongtheway.config.GameConstants;
 import com.alongtheway.config.enums.AssessmentDimension;
 import com.alongtheway.domain.assessment.Dimension;
 import com.alongtheway.domain.narrative.JournalEntry;
-
 import static com.alongtheway.repository.JsonUtils.text;
-
 import com.fasterxml.jackson.databind.JsonNode;
 
 /**
@@ -59,23 +57,15 @@ public class ObservationRepository {
 
         for (JsonNode locationNode : this.root.path(LOCATIONS)) {
             String locationId = text(locationNode, ID);
-
-            for (Map.Entry<String, JsonNode> action : locationNode.path(OBSERVATIONS).properties()) {
-                for (Map.Entry<String, JsonNode> target : action.getValue().properties()) {
-                    List<Dimension> dimensions = new ArrayList<>();
-
-                    for (Map.Entry<String, JsonNode> dimension : target.getValue().properties()) {
-                        dimensions.add(new Dimension(
-                            AssessmentDimension.valueOf(dimension.getKey()),
-                            dimension.getValue().asInt()
-                        ));
-                    }
-
-                    definitions.put(
-                        JournalEntry.key(locationId, action.getKey(), target.getKey()),
-                        dimensions
-                    );
+            for (Map.Entry<String, JsonNode> observation : locationNode.path(OBSERVATIONS).properties()) {
+                List<Dimension> dimensions = new ArrayList<>();
+                for (Map.Entry<String, JsonNode> dimension : observation.getValue().properties()) {
+                    dimensions.add(new Dimension(
+                        AssessmentDimension.valueOf(dimension.getKey()),
+                        dimension.getValue().asInt()
+                    ));
                 }
+                definitions.put(JournalEntry.key(locationId, observation.getKey()), dimensions);
             }
         }
 

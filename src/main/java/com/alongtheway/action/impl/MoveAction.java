@@ -76,7 +76,7 @@ public class MoveAction implements Action {
         }
 
         player.setLocation(destination);
-        session.respond(content.message(destination, null, null, null));
+        session.respond(content.message(destination, null, null, session.locationTopic()));
     }
 
     /**

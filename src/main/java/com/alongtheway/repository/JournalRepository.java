@@ -6,7 +6,6 @@ import java.util.Map;
 
 import com.alongtheway.config.GameConstants;
 import com.alongtheway.domain.narrative.JournalEntry;
-import static com.alongtheway.repository.JsonUtils.text;
 import com.fasterxml.jackson.databind.JsonNode;
 
 /**
@@ -15,10 +14,6 @@ import com.fasterxml.jackson.databind.JsonNode;
  * <p> Reads the JSON with the external library Jackson.
  */
 public class JournalRepository {
-    private static final String LOCATION = "location";
-    private static final String ACTION = "action";
-    private static final String TARGET = "target";
-    private static final String CONTENT = "content";
     /**
      * Root node containing the journal data loaded from JSON.
      */
@@ -46,18 +41,11 @@ public class JournalRepository {
     /**
      * Builds the journal entries.
      *
-     * @return the entries by `location/action/target`
+     * @return reflections indexed by location/action/target
      */
     public Map<String, JournalEntry> load() {
         Map<String, JournalEntry> entries = new LinkedHashMap<>();
-        for (JsonNode node : root) {
-            String key = JournalEntry.key(
-                text(node, LOCATION),
-                text(node, ACTION),
-                text(node, TARGET)
-            );
-            entries.put(key, new JournalEntry(text(node, CONTENT)));
-        }
+        JsonUtils.textMap(root).forEach((key, content) -> entries.put(key, new JournalEntry(content)));
         return entries;
     }
 }

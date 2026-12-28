@@ -13,8 +13,7 @@ import com.alongtheway.parser.Command;
  * Handles using an item from the player's inventory or the current location.
  */
 public class UseAction implements Action {
-    private static final String USE_TOPIC = "use";
-    private static final String OBSERVED_ACTION = "use";
+    private static final String USE = "use";
 
     /**
      * Command entered by the player containing the item to use.
@@ -40,7 +39,7 @@ public class UseAction implements Action {
     /**
      * Executes the use command.
      * Looks for the item in the player's inventory, then in the current location.
-     * A fixed item only gets a message.
+     * Only items marked as usable can be used.
      * Displays the corresponding response, and records the action afterwards.
      *
      * @param session the current game session
@@ -66,13 +65,12 @@ public class UseAction implements Action {
             return;
         }
 
-        // a fixed item cannot be used, and nothing is recorded
-        if (item.isFixed()) {
-            session.respond(GameConstants.Messages.USE_FIXED);
+        if (!item.isUsable()) {
+            session.respond(GameConstants.Messages.USE_NOT_USABLE);
             return;
         }
 
-        session.respond(content.message(location, null, item, USE_TOPIC));
-        session.observe(OBSERVED_ACTION, item.getItemId());
+        session.respond(content.message(location, null, item, USE));
+        session.observe(USE, item.getItemId());
     }
 }

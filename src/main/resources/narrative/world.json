@@ -1,10 +1,10 @@
 {
   "intro": "You booked a tour that promised to help you escape daily life.\nAll you got was a postcard:\n\nwhere the wind blows.\nwhere we talk about what is coming.\nwhere you meet yourself.\n\nSo here you are, in a highland village, following a few directions.",
-  "ending": "Every morning Andy reads the sky, and a village plans its day around the number.\nNo one sees the hands behind it, and the number comes anyway.\nThis tour is Andy's way of letting tired people stand in that quiet for a day.\nYou carried something up and left something behind.\nHere is what the road showed.",
+  "ending": "Nora left a small gift for Andy, and a note about the breakfast he made for her. The mountain gave you time to notice what you might have missed at home.",
   "locations": [
     {
       "id": "pickup",
-      "name": "Pickup Point",
+      "name": "pickup point",
       "aliases": [
         "pickup",
         "pickup point"
@@ -12,32 +12,46 @@
       "is_start": true,
       "links": {
         "north": {
-          "to": "crossroads"
+          "to": "crossroads",
+          "requires": {
+            "task_completed": true
+          }
         }
       },
+      "task": {
+        "character": "daniel",
+        "resolves": [
+          "assist/daniel",
+          "use/route-guide"
+        ]
+      },
       "responses": {
-        "arrival": "Daniel stacks crates beside the old van.\nA few things lie on the bench: a water bottle, a first-aid kit, a coil of rope, a pair of binoculars.\nA notice board hangs on the shed, and a path climbs north behind it."
+        "arrival": "Daniel rests his wrapped hand on the table at the trail station. A fax lies beside him.\n\"My hand is sore. Could you check the fax for me?\"",
+        "blocked": "Did you forget something? That road isn't there yet.",
+        "cleared": "At the notice board, a compass and a whistle sit on the table. The compass may help you keep your bearings; the whistle could carry a signal across the trail.\nA pair of binoculars rests in an open gear box, useful for checking distant markers. A thermos sits on the bench."
       },
       "observations": {
-        "take": {
-          "water": {
-            "CAUTION": 3,
-            "INDEPENDENCE": 2,
-            "SOCIABILITY": 1
-          },
-          "firstaid": {
-            "EMPATHY": 4,
-            "RESPONSIBILITY": 3
-          },
-          "rope": {
-            "INDEPENDENCE": 3,
-            "ASSERTIVENESS": 3
-          },
-          "binoculars": {
-            "CURIOSITY": 4,
-            "OPENNESS": 2,
-            "CAUTION": 2
-          }
+        "talk/daniel": {
+          "EMPATHY": 4,
+          "SOCIABILITY": 3,
+          "RESPONSIBILITY": 2
+        },
+        "take/compass": {
+          "CAUTION": 4,
+          "INDEPENDENCE": 3,
+          "RESPONSIBILITY": 2
+        },
+        "take/whistle": {
+          "ASSERTIVENESS": 4,
+          "SOCIABILITY": 3
+        },
+        "take/binoculars": {
+          "CURIOSITY": 4,
+          "INDEPENDENCE": 3
+        },
+        "take/thermos": {
+          "RESPONSIBILITY": 4,
+          "CAUTION": 3
         }
       },
       "characters": [
@@ -45,164 +59,121 @@
           "id": "daniel",
           "name": "Daniel",
           "aliases": [
-            "driver",
-            "van driver"
+            "driver"
           ],
           "responses": {
-            "encounter": "Daniel checks the straps on a crate and does not look up.",
-            "default": "Daniel nods toward the path north.",
-            "help": "You steady a crate while Daniel ties it down.\nHe nods once and moves to the next one."
+            "encounter": "\"My hand is sore. Could you check the fax on the table?\"",
+            "default": "\"The fax has the latest conditions. Could you take a look?\"",
+            "assist": "\"Thanks so much. Please take the updated guide to Emma. You may need equipment for the hike, so remember to take what you need.\"\nYou are now at the notice board. Some gear is nearby."
           }
         }
       ],
       "items": [
         {
-          "id": "water",
-          "name": "Water Bottle",
+          "id": "postcard",
+          "name": "Postcard",
           "aliases": [
-            "water",
-            "bottle"
+            "postcard",
+            "card",
+            "tour postcard"
           ],
+          "fixed": true,
           "responses": {
-            "examine": "A dented bottle, full and cold.",
-            "use": "You drink a little. The water is cold and clear."
+            "examine": "The postmark reads Highland Village.\n\nHead for the weather station. The mountain has a way through, but it doesn't always put up a sign.\nWatch the wind, listen to the people you meet, and look twice before choosing a path.\nKeep going. There's something at the top worth finding. I won't spoil it, partly because I don't know what it is."
           }
         },
         {
-          "id": "firstaid",
-          "name": "First-aid Kit",
+          "id": "route-guide",
+          "usable": true,
+          "name": "Route Guide",
           "aliases": [
-            "first-aid",
-            "kit",
-            "aid"
+            "guide",
+            "route guide",
+            "instructions",
+            "directions"
           ],
+          "fixed": true,
           "responses": {
-            "examine": "A worn kit with a faded red cross.",
-            "use": "You check the bandages and put them back."
+            "examine": "The route guide was last updated three days ago. It needs the latest conditions from the fax.",
+            "use": "\"Thanks so much. Please take the updated guide to Emma. You may need equipment for the hike, so remember to take what you need.\" said Daniel.\nYou are now standing at the notice board. Some things are nearby."
           }
         },
         {
-          "id": "rope",
-          "name": "Rope",
+          "id": "weather-fax",
+          "name": "Weather Fax",
           "aliases": [
-            "rope",
-            "coil"
+            "fax",
+            "weather fax",
+            "weather report",
+            "station report"
           ],
+          "fixed": true,
           "responses": {
-            "examine": "Ten meters of sound rope, neatly coiled.",
-            "use": "You run the rope through your hands and coil it again."
+            "examine": "\"Strong winds are still blowing. The bridge was damaged, and several trees had fallen due to the rain three days ago. It has been partially repaired and is now passable. Please update the hiking guide as soon as possible. Thanks!\""
           }
-        },
-        {
-          "id": "binoculars",
-          "name": "Binoculars",
-          "aliases": [
-            "binoculars",
-            "glasses"
-          ],
-          "responses": {
-            "examine": "Old binoculars with a cracked strap.",
-            "use": "You look at the far ridge. It is only a gray line."
-          }
-        },
-        {
-          "id": "sign",
-          "name": "Sign",
-          "aliases": [
-            "sign"
-          ],
-          "responses": {
-            "examine": "Pack light. The steps are long.\nSigned: A."
-          },
-          "fixed": true
-        },
-        {
-          "id": "shelf",
-          "name": "Shelf",
-          "aliases": [
-            "shelf"
-          ],
-          "responses": {
-            "examine": "Things guests left behind: a watch, a tie, a set of keys.\nEach has a tag with a name, and each was collected on the way down."
-          },
-          "fixed": true
         },
         {
           "id": "board",
           "name": "Notice Board",
           "aliases": [
             "board",
-            "notice",
             "notice board"
           ],
-          "responses": {
-            "examine": "A handwritten report from the weather station: clear above 2,000 m, about zero degrees at the top.\nIt is signed A. and numbered, like every morning before it."
-          },
-          "fixed": true
-        },
-        {
-          "id": "crates",
-          "name": "Crates",
-          "aliases": [
-            "crates",
-            "crate"
-          ],
           "fixed": true,
           "responses": {
-            "examine": "Wooden crates tied down with old straps.\nEach has a house name chalked on it."
+            "examine": "The sign says that from here you can go north to the crossroads. However, the next route cannot be determined at this time.\n\nMake sure you're fully equipped for your hike."
           }
         },
         {
-          "id": "van",
-          "name": "Van",
+          "id": "whistle",
+          "usable": true,
+          "name": "trail whistle",
           "aliases": [
-            "van",
-            "old van"
+            "whistle"
           ],
-          "fixed": true,
           "responses": {
-            "examine": "An old van with a dented door.\nIt has climbed this road many times."
+            "examine": "A small whistle used to signal across the mountain trail."
           }
         },
         {
-          "id": "bench",
-          "name": "Bench",
+          "id": "compass",
+          "usable": true,
+          "name": "compass",
           "aliases": [
-            "bench"
+            "compass"
           ],
-          "fixed": true,
           "responses": {
-            "examine": "A plain wooden bench, worn smooth.\nA few things lie on it."
+            "examine": "A small magnetic compass with a clear north marking."
           }
         },
         {
-          "id": "shed",
-          "name": "Shed",
+          "id": "binoculars",
+          "usable": true,
+          "name": "binoculars",
           "aliases": [
-            "shed"
+            "binoculars"
           ],
-          "fixed": true,
           "responses": {
-            "examine": "A small shed with a tin roof.\nThe path starts behind it."
+            "examine": "A compact pair of binoculars for checking distant trail markers.",
+            "use": "You scan the mountain trail for signs and route markers."
           }
         },
         {
-          "id": "path",
-          "name": "Path",
+          "id": "thermos",
+          "name": "thermos",
           "aliases": [
-            "path",
-            "dirt path"
+            "thermos",
+            "flask"
           ],
-          "fixed": true,
           "responses": {
-            "examine": "A narrow dirt path, packed hard by many boots.\nIt climbs north."
+            "examine": "A plain insulated flask, still warm to the touch."
           }
         }
       ]
     },
     {
       "id": "crossroads",
-      "name": "Crossroads",
+      "name": "crossroads",
       "aliases": [
         "crossroads",
         "fork"
@@ -211,138 +182,113 @@
         "northwest": {
           "to": "forest",
           "requires": {
-            "observed": [
-              "crossroads/assist/emma"
-            ]
+            "task_completed": true
           }
         },
         "northeast": {
           "to": "rocks",
           "requires": {
-            "observed": [
-              "crossroads/assist/emma"
-            ]
+            "task_completed": true
           }
         }
       },
+      "task": {
+        "character": "emma",
+        "resolves": [
+          "assist/emma",
+          "use/route-guide"
+        ]
+      },
       "responses": {
-        "arrival": "The path splits in two: dark trees to the northwest, a stone stairway to the northeast.\nEmma sits on a rock between them, tying up a bundle.\nA signpost stands at the fork, and boot prints mark the ground.",
-        "use/binoculars": "Far above, a small figure bends over the stairs.\nIn the forest, a narrow bridge hangs over a dark stream.",
-        "use/rope": "You pull her torn strap tight with your rope.\nEmma says Alex mends the stairs most mornings.",
-        "blocked": "You cannot tell which trail to trust yet.\nEmma, tying her bundle at the fork, seems to know the paths."
+        "arrival": "Emma greets you at the fork.\n\"I've closed the upper trail for now. I can't confirm which route is safe until I get current information.\"\nEmma pointed to the pile of reports on the table.",
+        "blocked": "Emma is waiting for current route information. Help her review Daniel's guide.",
+        "cleared": "Emma really appreciates you and she's focusing on editing the signpost.",
+        "use/compass": "The compass confirms the fork's bearings, but Emma still needs the latest route information.",
+        "use/route-guide": "Emma takes Daniel's guide and compares it with the old reports. \"That clears it up. Both reports were out of date. I can reopen the routes now.\"\nShe adjusts the instructions on the signpost."
       },
       "observations": {
-        "use": {
-          "rope": {
-            "SOCIABILITY": 3,
-            "ASSERTIVENESS": 2,
-            "RESPONSIBILITY": 2
-          }
+        "talk/emma": {
+          "SOCIABILITY": 4,
+          "ASSERTIVENESS": 4,
+          "RESPONSIBILITY": 2
         },
-        "assist": {
-          "emma": {
-            "SOCIABILITY": 4,
-            "EMPATHY": 3,
-            "OPENNESS": 3
-          }
+        "examine/reports": {
+          "CURIOSITY": 4,
+          "CAUTION": 3,
+          "RESPONSIBILITY": 2
+        },
+        "examine/tracks": {
+          "OPENNESS": 4,
+          "INDEPENDENCE": 3
+        },
+        "use/compass": {
+          "INDEPENDENCE": 4,
+          "CAUTION": 4
         }
       },
       "characters": [
         {
           "id": "emma",
           "name": "Emma",
-          "aliases": [
-            "cafe owner",
-            "owner"
-          ],
+          "aliases": [],
           "responses": {
-            "encounter": "Emma pulls a knot tight and glances at the stairs.",
-            "default": "Emma shrugs and keeps working.",
-            "help": "You hold the bundle while she re-ties her strap.\nShe says the forest bridge shook last week, and no one has fixed it."
+            "encounter": "Emma is keeping track of conditions on the mountain routes.",
+            "default": "\"Current route information can make all the difference.\"\nDo you have any clues that could help here?",
+            "assist": "\"Thanks. Daniel's guide settles it: both reports were out of date. I can reopen the routes now.\"\nShe adjusted the instructions on the signpost."
           }
         }
       ],
       "items": [
         {
-          "id": "tracks",
-          "name": "Tracks",
+          "id": "route-guide",
+          "name": "route guide",
+          "aliases": ["guide", "route guide", "instructions", "directions"],
+          "fixed": true,
+          "usable": true
+        },
+        {
+          "id": "reports",
+          "name": "route reports",
           "aliases": [
-            "tracks",
-            "prints",
-            "footprints",
-            "boot prints"
+            "reports",
+            "trail reports",
+            "papers"
           ],
+          "fixed": true,
           "responses": {
-            "examine": "Boot prints climb the stairs, still sharp in the frost.\nNone lead into the forest."
-          },
-          "fixed": true
+            "examine": "These old reports say all roads were blocked by collapsed bridges and fallen trees."
+          }
         },
         {
           "id": "signpost",
           "name": "Signpost",
           "aliases": [
-            "sign",
-            "signpost"
-          ],
-          "responses": {
-            "examine": "A weathered sign, scratched over in places.\nForest: four hours. Stairs: two hours, steep."
-          },
-          "fixed": true
-        },
-        {
-          "id": "bundle",
-          "name": "Bundle",
-          "aliases": [
-            "bundle",
-            "pack"
-          ],
-          "responses": {
-            "examine": "A tag reads: For Andy, tea, bread and letters.\nBelow, in pencil: frost on the upper stairs since Tuesday."
-          },
-          "fixed": true
-        },
-        {
-          "id": "trees",
-          "name": "Trees",
-          "aliases": [
-            "trees",
-            "tree"
+            "signpost",
+            "sign"
           ],
           "fixed": true,
           "responses": {
-            "examine": "Dark trees close over the path.\nIt is quiet in there."
+            "examine": "Two arrows point northwest and northeast. The destination labels have faded. Fresh boot prints cross the dirt below."
           }
         },
         {
-          "id": "stairway",
-          "name": "Stairway",
+          "id": "tracks",
+          "name": "Boot Prints",
           "aliases": [
-            "stairway",
-            "stairs",
-            "steps",
-            "stone stairway"
+            "tracks",
+            "prints",
+            "boot prints"
           ],
           "fixed": true,
           "responses": {
-            "examine": "Worn stone steps climb the slope.\nThey look old and well used."
-          }
-        },
-        {
-          "id": "rock",
-          "name": "Rock",
-          "aliases": [
-            "rock"
-          ],
-          "fixed": true,
-          "responses": {
-            "examine": "A flat gray rock at the fork.\nEmma uses it as a seat."
+            "examine": "Recent prints head toward rocky stairs. The forest stream path is quiet."
           }
         }
       ]
     },
     {
       "id": "forest",
-      "name": "Forest Stream",
+      "name": "forest stream",
       "aliases": [
         "forest",
         "forest stream"
@@ -351,121 +297,78 @@
         "northeast": {
           "to": "station",
           "requires": {
-            "observed": [
-              "forest/use/plank"
-            ]
+            "task_completed": true
           }
         }
+      },
+      "task": {
+        "character": "",
+        "resolves": [
+          "use/bell",
+          "use/whistle"
+        ]
       },
       "responses": {
-        "arrival": "The log bridge is cracked through the middle.\nThree broken logs lie in the stream below.\nPlanks and a heap of flat stones lie on the bank.",
-        "use/rope": "You throw a loop over a stump on the far bank and pull it tight.\nIt holds, but the stream is too wide to cross on a line alone.",
-        "use/binoculars": "Upstream, flat stones lie in a shallow row.\nThe far bank looks firm there.",
-        "use/firstaid": "You clean a small scrape on your hand and wrap it.\nIt is nothing, but it feels better.",
-        "use/water": "You drink slowly and rinse the mud from your hands.\nYour breathing steadies.",
-        "blocked": "The stream is too wide to step across.\nThe cracked bridge will not hold you."
+        "arrival": "Strong wind sweeps across the narrow stream.\nThe footbridge is broken, and the ferry is on the far bank.\nA small landing is partly hidden by brush.",
+        "blocked": "The broken bridge is unsafe, and the ferry is still across the stream.\nCheck the landing or use something to signal the ferry.",
+        "cleared": "The ferry reaches the bank. The path continues northeast to the weather station.",
+        "use/whistle": "Your whistle carries across the stream. After a short wait, the ferry appears at the far bank."
       },
       "observations": {
-        "use": {
-          "plank": {
-            "ASSERTIVENESS": 4,
-            "INDEPENDENCE": 3
-          },
-          "rope": {
-            "INDEPENDENCE": 3,
-            "ASSERTIVENESS": 2,
-            "CAUTION": 2
-          },
-          "firstaid": {
-            "RESPONSIBILITY": 3,
-            "INDEPENDENCE": 2
-          },
-          "water": {
-            "CAUTION": 2,
-            "INDEPENDENCE": 2
-          }
+        "examine/landing": {
+          "CURIOSITY": 4,
+          "OPENNESS": 3
+        },
+        "examine/stream": {
+          "CAUTION": 4,
+          "CURIOSITY": 3
         }
       },
+      "characters": [],
       "items": [
         {
-          "id": "plank",
-          "name": "Plank",
+          "id": "landing",
+          "name": "Ferry Landing",
           "aliases": [
-            "plank",
-            "board",
-            "wood",
-            "planks"
+            "landing",
+            "bank"
           ],
+          "fixed": true,
           "responses": {
-            "examine": "A short plank, cracked at one end.",
-            "use": "The plank is too short and would slide off the far edge.\nUpstream you notice flat stones in a shallow row, and the path leads on to the weather station."
+            "examine": "Under a loose board, you find a bell pull fixed to the bank. The ferry keeper's hut stands across the water."
           }
         },
         {
-          "id": "bridge",
-          "name": "Bridge",
+          "id": "bell",
+          "usable": true,
+          "name": "Call Bell",
           "aliases": [
-            "bridge",
-            "log"
+            "bell",
+            "call bell"
           ],
+          "fixed": true,
           "responses": {
-            "examine": "The middle log is split along its length.\nIt will not hold a person."
-          },
-          "fixed": true
-        },
-        {
-          "id": "logs",
-          "name": "Broken Logs",
-          "aliases": [
-            "logs",
-            "broken logs"
-          ],
-          "responses": {
-            "examine": "Each of the three logs is tied with a different knot.\nSomeone tried this three times."
-          },
-          "fixed": true
+            "examine": "A bell pull is tucked beneath the landing board.",
+            "use": "The bell rings across the stream. After a short wait, the ferry appears at the far bank."
+          }
         },
         {
           "id": "stream",
           "name": "Stream",
           "aliases": [
             "stream",
-            "water",
-            "creek"
-          ],
-          "responses": {
-            "examine": "The water is fast and cold at the bridge.\nUpstream it spreads out, shallow over flat stones."
-          },
-          "fixed": true
-        },
-        {
-          "id": "stones",
-          "name": "Flat Stones",
-          "aliases": [
-            "stones",
-            "rocks"
-          ],
-          "responses": {
-            "examine": "Flat gray stones, smooth with frost.\nThey look slippery to stand on."
-          },
-          "fixed": true
-        },
-        {
-          "id": "bank",
-          "name": "Bank",
-          "aliases": [
-            "bank"
+            "water"
           ],
           "fixed": true,
           "responses": {
-            "examine": "The bank is muddy and cold.\nThe planks and stones lie on it."
+            "examine": "The stream is narrow but too deep to cross safely on foot."
           }
         }
       ]
     },
     {
       "id": "rocks",
-      "name": "Rocky Stairs",
+      "name": "rocky stairs",
       "aliases": [
         "rocks",
         "rocky stairs",
@@ -475,162 +378,134 @@
         "northwest": {
           "to": "station",
           "requires": {
-            "observed": [
-              "rocks/assist/alex"
-            ]
+            "task_completed": true
           }
         }
+      },
+      "task": {
+        "character": "",
+        "resolves": [
+          "use/binoculars",
+          "examine/lower-trail"
+        ]
       },
       "responses": {
-        "arrival": "One step of the stone stairs has slid away, leaving a gap.\nAlex, the district path worker, is trying to hold a new stone and the lever at once.\nA loose stone lies nearby, and Alex's hammer rests on the stairs.",
-        "use/rope": "You loop the rope around the new stone and haul as Alex guides it with the lever.\nIt shifts a hand's width, then catches.",
-        "use/binoculars": "You study the slope below the gap.\nThe gravel looks loose and ready to slide.",
-        "use/firstaid": "You wrap a bandage around Alex's split knuckle.\nHe looks at it as if he had not noticed.",
-        "use/water": "You hold out your bottle, and Alex drinks without a word.\nHe hands it back with a nod.",
-        "blocked": "A step is missing, and the gap is too wide to cross.\nThe slope below is loose gravel."
+        "arrival": "A fallen tree blocks the main path up Rocky Stairs.\nWhite trail marks continue around the ridge. A survey book lies nearby.",
+        "blocked": "The fallen tree blocks the main path. Check the survey book or look for the marked route around the ridge.",
+        "cleared": "The white marks lead around the unstable slope. The path joins the trail to the Weather Station.",
+        "use/binoculars": "Through the binoculars, you spot the white trail marks continuing around the fallen tree."
       },
       "observations": {
-        "assist": {
-          "alex": {
-            "RESPONSIBILITY": 4,
-            "SOCIABILITY": 3,
-            "EMPATHY": 3
-          }
+        "examine/fallen-tree": {
+          "CAUTION": 4,
+          "CURIOSITY": 3
         },
-        "use": {
-          "rope": {
-            "RESPONSIBILITY": 3,
-            "ASSERTIVENESS": 3,
-            "SOCIABILITY": 2
-          },
-          "stone": {
-            "ASSERTIVENESS": 4,
-            "INDEPENDENCE": 3
-          },
-          "firstaid": {
-            "EMPATHY": 4,
-            "SOCIABILITY": 2,
-            "RESPONSIBILITY": 2
-          },
-          "water": {
-            "EMPATHY": 3,
-            "SOCIABILITY": 3
-          }
+        "examine/survey-book": {
+          "CURIOSITY": 4,
+          "CAUTION": 4
+        },
+        "examine/white-markers": {
+          "OPENNESS": 4,
+          "INDEPENDENCE": 3
         }
       },
-      "characters": [
-        {
-          "id": "alex",
-          "name": "Alex",
-          "aliases": [
-            "district worker",
-            "path worker",
-            "worker"
-          ],
-          "responses": {
-            "encounter": "Alex grunts and wedges the lever under the stone.",
-            "default": "Alex wipes his forehead and keeps working.",
-            "help": "You grip the stone while Alex works the lever.\nIt settles into place with a soft thud, and the stairs lead on to the weather station."
-          }
-        }
-      ],
+      "characters": [],
       "items": [
         {
-          "id": "stone",
-          "name": "Loose Stone",
+          "id": "survey-book",
+          "name": "Survey Book",
           "aliases": [
-            "stone",
-            "rock"
-          ],
-          "responses": {
-            "examine": "A loose stone, about the size of a loaf of bread.",
-            "use": "The loose stone would roll.\nIt needs a firm base."
-          }
-        },
-        {
-          "id": "gap",
-          "name": "Gap",
-          "aliases": [
-            "gap",
-            "step",
-            "hole"
-          ],
-          "responses": {
-            "examine": "The ground under the missing step is loose gravel.\nA stone laid there would roll."
-          },
-          "fixed": true
-        },
-        {
-          "id": "hammer",
-          "name": "Hammer",
-          "aliases": [
-            "hammer"
-          ],
-          "responses": {
-            "examine": "Notches are cut into the handle, each with a year and a word.\nThe words are: fell, cracked, slipped, held."
-          },
-          "fixed": true
-        },
-        {
-          "id": "stairs",
-          "name": "Stairs",
-          "aliases": [
-            "stairs",
-            "stone stairs",
-            "steps"
+            "survey book",
+            "book",
+            "logbook"
           ],
           "fixed": true,
           "responses": {
-            "examine": "Worn stone stairs climb the hillside.\nOne step is missing."
+            "examine": "The survey book notes that the main path can be blocked after storms.\nIt points to white marks for the route around the ridge."
           }
         },
         {
-          "id": "lever",
-          "name": "Lever",
+          "id": "white-markers",
+          "name": "White Markers",
           "aliases": [
-            "lever",
-            "bar"
+            "white marks",
+            "white markers",
+            "markers"
           ],
           "fixed": true,
           "responses": {
-            "examine": "A long iron lever.\nIts end is wedged under the new stone."
+            "examine": "White double marks continue around the fallen tree and rejoin the trail beyond it."
+          }
+        },
+        {
+          "id": "fallen-tree",
+          "name": "Fallen Tree",
+          "aliases": [
+            "tree",
+            "fallen tree",
+            "trunk"
+          ],
+          "fixed": true,
+          "responses": {
+            "examine": "The fallen tree blocks the main stair path. The white marks continue around the ridge.\nA few steps back, a lower trail winds through the pines."
+          }
+        },
+        {
+          "id": "lower-trail",
+          "name": "Lower Trail",
+          "aliases": [
+            "lower trail",
+            "trail",
+            "lower path"
+          ],
+          "fixed": true,
+          "responses": {
+            "examine": "The lower trail skirts the fallen tree and rejoins the marked steps above it."
           }
         }
       ]
     },
     {
       "id": "station",
-      "name": "Weather Station",
+      "name": "weather station",
       "aliases": [
         "station",
-        "weather station"
+        "weather station",
+        "trail",
+        "detour"
       ],
       "is_exit": true,
+      "task": {
+        "character": "andy",
+        "resolves": [
+          "use/blue-mug"
+        ]
+      },
       "responses": {
-        "arrival": "Frost whitens every instrument.\nAndy brushes it off a gauge with a sleeve and leans close to read.\nA logbook lies open on the table, waiting for the number, and a hand lamp stands beside it.",
-        "use/rope": "You tie the lamp to the post so it hangs over the gauge.\nAndy's hands are free for the first time this morning.",
-        "use/firstaid": "You wrap a bandage around Andy's cracked fingers.\nAndy laughs and says it happens every winter.",
-        "use/binoculars": "Far below, the village is a gray smudge.\nAt its edge, a tiny white square: the board."
+        "arrival": "Andy searches through the storage boxes.\n\"Nora left me a gift, but I can't remember where I put it.\"\nNotebooks cover the desk. A few old books fill the shelves.",
+        "cleared": "Andy sets Nora's blue mug beside the logbook. Outside, the wind sweeps past the weather station."
       },
       "observations": {
-        "assist": {
-          "andy": {
-            "RESPONSIBILITY": 4,
-            "SOCIABILITY": 3,
-            "EMPATHY": 2
-          }
+        "talk/andy": {
+          "EMPATHY": 4,
+          "SOCIABILITY": 3
         },
-        "use": {
-          "rope": {
-            "INDEPENDENCE": 3,
-            "ASSERTIVENESS": 3,
-            "RESPONSIBILITY": 2
-          },
-          "firstaid": {
-            "EMPATHY": 4,
-            "SOCIABILITY": 3,
-            "OPENNESS": 2
-          }
+        "examine/logbook": {
+          "EMPATHY": 3,
+          "CURIOSITY": 4
+        },
+        "examine/bookshelves": {
+          "INDEPENDENCE": 3,
+          "OPENNESS": 3
+        },
+        "assist/andy": {
+          "RESPONSIBILITY": 4,
+          "EMPATHY": 3,
+          "ASSERTIVENESS": 2
+        },
+        "examine/blue-mug": {
+          "CURIOSITY": 3,
+          "CAUTION": 3
         }
       },
       "characters": [
@@ -638,86 +513,80 @@
           "id": "andy",
           "name": "Andy",
           "aliases": [
-            "weather observer",
-            "observer"
+            "station keeper"
           ],
           "responses": {
-            "encounter": "Andy hums a tune and does not look up.\nThere is no hurry in it.",
-            "default": "Andy smiles and goes back to the gauge.",
-            "help": "You hold the lamp steady while Andy reads the number aloud.\nYou write it down together."
+            "encounter": "\"Nora left me a gift, but I've forgotten where I put it. Could you help me look, or check the logbook first?\"",
+            "default": "\"Maybe the logbook will remind me which box I used.\"",
+            "assist": "You help Andy sort through the boxes, but Nora’s gift is still missing."
           }
         }
       ],
       "items": [
         {
-          "id": "gauge",
-          "name": "Gauge",
+          "id": "storage",
+          "name": "Storage Boxes",
           "aliases": [
-            "gauge",
-            "instrument",
-            "instruments"
+            "boxes",
+            "storage",
+            "storage boxes"
           ],
+          "fixed": true,
           "responses": {
-            "examine": "You brush the frost aside and read the number.\nIt is small, plain, and exactly right."
-          },
-          "fixed": true
+            "examine": "Labelled boxes hold spare supplies and personal things left behind."
+          }
         },
         {
-          "id": "radio",
-          "name": "Radio",
+          "id": "bookshelves",
+          "name": "Bookshelves",
           "aliases": [
-            "radio"
+            "shelves",
+            "bookshelves",
+            "books"
           ],
+          "fixed": true,
           "responses": {
-            "examine": "The radio sends the morning number down to the village.\nDaniel copies it onto his board every day."
-          },
-          "fixed": true
+            "examine": "Old field guides and weather books crowd the shelves. A blue ceramic mug sits between them."
+          }
+        },
+        {
+          "id": "desk",
+          "name": "Desk",
+          "aliases": [
+            "desk",
+            "notebooks",
+            "papers"
+          ],
+          "fixed": true,
+          "responses": {
+            "examine": "The desk is crowded with notebooks and station records. The logbook lies open by the window."
+          }
         },
         {
           "id": "logbook",
           "name": "Logbook",
           "aliases": [
             "logbook",
-            "book",
-            "log"
-          ],
-          "responses": {
-            "examine": "Pages of numbers in one careful hand, year after year.\nNo day is left blank."
-          },
-          "fixed": true
-        },
-        {
-          "id": "table",
-          "name": "Table",
-          "aliases": [
-            "table"
+            "book"
           ],
           "fixed": true,
           "responses": {
-            "examine": "A plain wooden table covered with notes.\nThe logbook lies in the middle, beside a small radio."
+            "examine": "Nora's name is beside a note: \"let's sea the world.\""
           }
         },
         {
-          "id": "frost",
-          "name": "Frost",
+          "id": "blue-mug",
+          "usable": true,
+          "name": "Blue Mug",
           "aliases": [
-            "frost"
+            "blue mug",
+            "mug",
+            "cup",
+            "blue cup"
           ],
-          "fixed": true,
           "responses": {
-            "examine": "A thin white frost covers every surface.\nIt melts slowly in the morning light."
-          }
-        },
-        {
-          "id": "lamp",
-          "name": "Lamp",
-          "aliases": [
-            "lamp",
-            "hand lamp"
-          ],
-          "fixed": true,
-          "responses": {
-            "examine": "A small hand lamp with a worn handle.\nIt lights the gauge in the early dark."
+            "examine": "A blue ceramic mug rests between the books. The word SEA is painted inside the rim.",
+            "use": "Andy turns the blue mug in his hands. \"Nora wrote SEA inside. She used to say we'd see the coast together. I thought she'd forgotten.\" He smiles, then sets it carefully by the logbook."
           }
         }
       ]
