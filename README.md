@@ -5,13 +5,13 @@
 A console-based text adventure.
 
 - **Story:** Looking for a break, you book an "escape from daily life" tour and arrive at a highland village, climbing mountain trails toward a summit.
-- **Gameplay:** Explore places, collect clues in your journal, and interact with people.
-- **Assessment:** Your actions are recorded across and matched to an archetypes at the end of the journey.
+- **Gameplay:** Explore places, interact with people, and find a way forward.
+- **Assessment:** At the end, you'll see reflections and an archetype based on your choices along the way.
 
 ### How to Play
 
 - Start from `new game`, enter your name, and play with commands.
-- Resolve situation and find way.
+- Check your surroundings for clues and use what you find to continue your journey.
 - Commands:
 ```
 look, look around
@@ -23,8 +23,7 @@ use <item>
 inventory
 talk to <person>
 help <person>
-journal
-help (get hint)
+help (show commands)
 quit, exit
 ```
 
