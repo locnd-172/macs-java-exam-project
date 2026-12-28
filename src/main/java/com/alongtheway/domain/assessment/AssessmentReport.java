@@ -55,7 +55,7 @@ public class AssessmentReport {
      * @return the report text
      */
     public String toDisplayString() {
-        StringBuilder result = new StringBuilder(GameConstants.Report.HEADER);
+        StringBuilder result = new StringBuilder();
 
         if (archetype == null) {
             result.append(GameConstants.Report.NO_ARCHETYPE);
