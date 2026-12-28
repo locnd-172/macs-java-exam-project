@@ -1,23 +1,26 @@
 package com.alongtheway.domain.narrative;
 
+import java.util.List;
+import java.util.Map;
+
 import com.alongtheway.config.GameConstants;
 import com.alongtheway.domain.world.Character;
 import com.alongtheway.domain.world.Item;
 import com.alongtheway.domain.world.Location;
 import com.alongtheway.util.TextUtils;
 
-import java.util.List;
-import java.util.Map;
-
 /**
  * Stores the narrative responses for locations, characters, and items.
  */
 public class NarrativeContent {
     public static final String BLOCKED = "blocked";
-    private static final String ARRIVAL = "arrival";
+    public static final String ARRIVAL = "arrival";
+    public static final String CLEARED = "cleared";
+
     private static final String EXAMINE = "examine";
     private static final String ENCOUNTER = "encounter";
     private static final String DEFAULT = "default";
+
     /**
      * Text displayed when the game starts.
      */

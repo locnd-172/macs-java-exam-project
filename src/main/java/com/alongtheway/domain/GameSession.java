@@ -1,15 +1,16 @@
 package com.alongtheway.domain;
 
+import java.util.HashSet;
+import java.util.Map;
+import java.util.Set;
+
 import com.alongtheway.config.GameConstants;
 import com.alongtheway.domain.narrative.JournalEntry;
+import com.alongtheway.domain.narrative.NarrativeContent;
 import com.alongtheway.domain.player.Player;
 import com.alongtheway.domain.world.Location;
 import com.alongtheway.domain.world.LocationTask;
 import com.alongtheway.domain.world.World;
-
-import java.util.HashSet;
-import java.util.Map;
-import java.util.Set;
 
 /**
  * One play session of the game: the world, the player, the assessment engine, and the response message.
@@ -118,6 +119,16 @@ public class GameSession {
      */
     public boolean hasObserved(String key) {
         return this.observedActions.contains(key);
+    }
+
+    /**
+     * Selects the description topic for the player's current location.
+     *
+     * @return `cleared` if its task is complete, otherwise `arrival`
+     */
+    public String locationTopic() {
+        LocationTask task = player.getLocation().getTask();
+        return task != null && task.isComplete(this) ? NarrativeContent.CLEARED : NarrativeContent.ARRIVAL;
     }
 
     /**
