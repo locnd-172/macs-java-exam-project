@@ -19,7 +19,6 @@ import com.alongtheway.repository.*;
 import java.io.IOException;
 import java.util.List;
 import java.util.Map;
-import java.util.UUID;
 
 /**
  * Manages the game flow, from starting a game to finishing it.
@@ -206,7 +205,6 @@ public class GameService {
         World world = this.worldRepository.load();
 
         Player player = new Player(
-            UUID.randomUUID().toString(),
             this.playerName,
             world.getStartingLocation(),
             new Journal()
@@ -236,7 +234,7 @@ public class GameService {
             + this.session.getPlayer().getJournal().toDisplayString()
             + GameConstants.Text.NEW_LINE
             + GameConstants.Text.NEW_LINE
-            + this.session.getAssessmentEngine().report().toDisplayString()
+            + this.session.getAssessmentEngine().report(this.session.getObservedActions()).toDisplayString()
             + GameConstants.Text.NEW_LINE
             + GameConstants.Messages.FINISH_PROMPT;
     }

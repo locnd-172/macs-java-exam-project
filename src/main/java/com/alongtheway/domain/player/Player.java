@@ -12,11 +12,6 @@ import com.alongtheway.domain.world.Location;
 public class Player {
 
     /**
-     * Unique identifier of the player.
-     */
-    private String playerId;
-
-    /**
      * Name of the player.
      */
     private String name;
@@ -39,13 +34,11 @@ public class Player {
     /**
      * Creates a new player.
      *
-     * @param playerId unique ID of the player
      * @param name     player's name
      * @param location player's starting location
      * @param journal  player's journal
      */
-    public Player(String playerId, String name, Location location, Journal journal) {
-        this.playerId = playerId;
+    public Player(String name, Location location, Journal journal) {
         this.name = name;
         this.location = location;
         this.inventory = new Inventory();
