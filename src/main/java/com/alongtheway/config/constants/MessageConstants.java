@@ -44,7 +44,7 @@ public abstract class MessageConstants {
 
     public static final String USE_TARGET_REQUIRED = "What would you like to use?";
     public static final String USE_ITEM_NOT_FOUND = "You don't have that item, and it isn't nearby.";
-    public static final String USE_FIXED = "You can't use that directly. Try checking it for a clue.";
+    public static final String USE_NOT_USABLE = "You can't use that directly. Try checking it for a clue.";
 
     public static final String ASSIST_ALREADY_COMPLETE = "You've already helped %s here.";
     public static final String ASSIST_READY = "You have enough information. Try 'help %s'.";

@@ -23,14 +23,10 @@
         "resolves": [
           "assist/daniel",
           "use/route-guide"
-        ],
-        "requires": [
-          "examine/route-guide",
-          "examine/weather-fax"
         ]
       },
       "responses": {
-        "arrival": "Daniel rests his wrapped hand on the table at the trail station.\nA route guide and a fax lie beside him.\n\"My hand is too sore to update the guide. Could you check it and the new report, then help me revise it?\"",
+        "arrival": "Daniel rests his wrapped hand on the table at the trail station. A fax lies beside him.\n\"My hand is sore. Could you check the fax for me?\"",
         "blocked": "Did you forget something? That road isn't there yet.",
         "cleared": "At the notice board, a compass and a whistle sit on the table. The compass may help you keep your bearings; the whistle could carry a signal across the trail.\nA pair of binoculars rests in an open gear box, useful for checking distant markers. A thermos sits on the bench."
       },
@@ -66,8 +62,8 @@
             "driver"
           ],
           "responses": {
-            "encounter": "\"My hand is too sore to update the route guide. Could you check the papers on the table and help me revise it?\"",
-            "default": "\"The guide was last updated three days ago. The fax beside it has the latest conditions.\"",
+            "encounter": "\"My hand is sore. Could you check the fax on the table?\"",
+            "default": "\"The fax has the latest conditions. Could you take a look?\"",
             "assist": "\"Thanks so much. Please take the updated guide to Emma. You may need equipment for the hike, so remember to take what you need.\"\nYou are now at the notice board. Some gear is nearby."
           }
         }
@@ -98,7 +94,7 @@
           ],
           "fixed": true,
           "responses": {
-            "examine": "The route guide was last updated three days ago. A new fax lies beside it. Daniel is waiting for help updating the guide.",
+            "examine": "The route guide was last updated three days ago. It needs the latest conditions from the fax.",
             "use": "\"Thanks so much. Please take the updated guide to Emma. You may need equipment for the hike, so remember to take what you need.\" said Daniel.\nYou are now standing at the notice board. Some things are nearby."
           }
         },
@@ -243,6 +239,13 @@
         }
       ],
       "items": [
+        {
+          "id": "route-guide",
+          "name": "route guide",
+          "aliases": ["guide", "route guide", "instructions", "directions"],
+          "fixed": true,
+          "usable": true
+        },
         {
           "id": "reports",
           "name": "route reports",

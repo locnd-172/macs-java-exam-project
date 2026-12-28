@@ -71,7 +71,9 @@ public class NarrationRepository {
             }
 
             for (JsonNode itemNode : locationNode.path(ITEMS)) {
-                readResponses(itemNode, text(itemNode, ID), items);
+                if (itemNode.has(RESPONSES)) {
+                    readResponses(itemNode, text(itemNode, ID), items);
+                }
             }
         }
 
