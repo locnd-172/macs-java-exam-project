@@ -7,7 +7,7 @@ import java.util.List;
 import java.util.Map;
 
 import com.alongtheway.config.GameConstants;
-import com.alongtheway.config.enums.AssessmentDimension;
+import com.alongtheway.domain.assessment.AssessmentDimension;
 import com.alongtheway.domain.assessment.Dimension;
 import com.alongtheway.util.TextUtils;
 import static com.alongtheway.repository.JsonUtils.text;

@@ -1,7 +1,6 @@
 package com.alongtheway.domain.assessment;
 
 import com.alongtheway.config.GameConstants;
-import com.alongtheway.config.enums.AssessmentDimension;
 
 import java.util.Map;
 

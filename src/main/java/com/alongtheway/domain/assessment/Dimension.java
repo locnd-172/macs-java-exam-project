@@ -1,7 +1,5 @@
 package com.alongtheway.domain.assessment;
 
-import com.alongtheway.config.enums.AssessmentDimension;
-
 /**
  * Represents an observed value for an assessment dimension.
  */
