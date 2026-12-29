@@ -252,7 +252,7 @@ public class GameService {
             + this.session.getPlayer().getJournal().toDisplayString()
             + GameConstants.Text.NEW_LINE
             + GameConstants.Text.NEW_LINE
-            + this.session.getAssessmentEngine().report(this.session.getObservedActions()).toDisplayString()
+            + this.session.report().toDisplayString()
             + GameConstants.Text.NEW_LINE
             + GameConstants.Messages.FINISH_PROMPT;
     }

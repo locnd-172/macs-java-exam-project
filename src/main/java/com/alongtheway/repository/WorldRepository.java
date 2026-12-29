@@ -16,9 +16,11 @@ import com.alongtheway.domain.world.Item;
 import com.alongtheway.domain.world.Location;
 import com.alongtheway.domain.world.LocationTask;
 import com.alongtheway.domain.world.World;
+
 import static com.alongtheway.repository.JsonUtils.bool;
 import static com.alongtheway.repository.JsonUtils.text;
 import static com.alongtheway.repository.JsonUtils.texts;
+
 import com.fasterxml.jackson.databind.JsonNode;
 
 /**
@@ -93,7 +95,8 @@ public class WorldRepository {
      * @return the starting location, or null
      */
     private Location findStartingLocation(World world) {
-        return world.getLocations().values().stream()
+        return world.getLocations().values()
+                    .stream()
                     .filter(Location::isStart)
                     .findFirst()
                     .orElse(null);
@@ -130,7 +133,7 @@ public class WorldRepository {
      * Adds task to a location.
      *
      * @param location the location to update
-     * @param task the task configuration
+     * @param task     the task configuration
      */
     private void addLocationTask(Location location, JsonNode task) {
         if (task.isObject()) {

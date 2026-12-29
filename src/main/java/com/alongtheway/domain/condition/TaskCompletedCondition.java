@@ -1,7 +1,6 @@
 package com.alongtheway.domain.condition;
 
 import com.alongtheway.domain.GameSession;
-import com.alongtheway.domain.world.LocationTask;
 
 /**
  * Met when the task of the player's current location is complete.
@@ -16,7 +15,6 @@ public class TaskCompletedCondition implements Condition {
      */
     @Override
     public boolean isMet(GameSession session) {
-        LocationTask task = session.getPlayer().getLocation().getTask();
-        return task != null && task.isComplete(session);
+        return session.isTaskComplete();
     }
 }

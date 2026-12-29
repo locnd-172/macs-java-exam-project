@@ -5,6 +5,7 @@ import java.util.Map;
 import java.util.Set;
 
 import com.alongtheway.config.GameConstants;
+import com.alongtheway.domain.assessment.AssessmentReport;
 import com.alongtheway.domain.narrative.JournalEntry;
 import com.alongtheway.util.TextUtils;
 import com.alongtheway.domain.narrative.NarrativeContent;
@@ -87,12 +88,12 @@ public class GameSession {
     }
 
     /**
-     * Returns the assessment engine.
+     * Builds the assessment report from the actions done so far.
      *
-     * @return the assessment engine
+     * @return the report
      */
-    public AssessmentEngine getAssessmentEngine() {
-        return assessmentEngine;
+    public AssessmentReport report() {
+        return this.assessmentEngine.report(getObservedActions());
     }
 
     /**
@@ -107,7 +108,10 @@ public class GameSession {
         String key = TextUtils.key(locationId, action, targetId);
 
         if (this.observedActions.add(key) && this.assessmentEngine.isScored(key)) {
-            updateJournalEntry(locationId, action, targetId);
+            JournalEntry entry = this.journalEntries.get(key);
+            if (entry != null) {
+                this.player.getJournal().addJournalEntry(locationId, entry);
+            }
         }
     }
 
@@ -131,27 +135,22 @@ public class GameSession {
     }
 
     /**
-     * Selects the description topic for the player's current location.
+     * Checks whether the current location has a task and it is complete.
+     *
+     * @return true if the task is complete
+     */
+    public boolean isTaskComplete() {
+        LocationTask task = this.player.getLocation().getTask();
+        return task != null && task.isComplete(this);
+    }
+
+    /**
+     * Gets the state for current location in game.
      *
      * @return `cleared` if its task is complete, otherwise `arrival`
      */
     public String locationTopic() {
-        LocationTask task = player.getLocation().getTask();
-        return task != null && task.isComplete(this) ? NarrativeContent.CLEARED : NarrativeContent.ARRIVAL;
-    }
-
-    /**
-     * Replaces the location's journal entry when the action has an associated entry.
-     *
-     * @param locationId location of the action
-     * @param action     recorded action
-     * @param targetId   character or item acted on
-     */
-    private void updateJournalEntry(String locationId, String action, String targetId) {
-        JournalEntry entry = journalEntries.get(TextUtils.key(locationId, action, targetId));
-        if (entry != null) {
-            player.getJournal().addJournalEntry(locationId, entry);
-        }
+        return isTaskComplete() ? NarrativeContent.CLEARED : NarrativeContent.ARRIVAL;
     }
 
     /**
@@ -164,7 +163,7 @@ public class GameSession {
 
         LocationTask task = location.getTask();
         return location.isExit()
-            && (task != null ? task.isComplete(this) : hasScoredAction(location.getLocationId()));
+            && (task != null ? isTaskComplete() : hasScoredAction(location.getLocationId()));
     }
 
     /**
