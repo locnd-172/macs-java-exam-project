@@ -41,7 +41,7 @@ public class JournalRepository {
     /**
      * Builds the journal entries.
      *
-     * @return reflections indexed by location/action/target
+     * @return journal entries indexed by location/action/target
      */
     public Map<String, JournalEntry> load() {
         Map<String, JournalEntry> entries = new LinkedHashMap<>();

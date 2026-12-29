@@ -1,26 +1,26 @@
 package com.alongtheway.domain.narrative;
 
-import com.alongtheway.config.GameConstants;
-
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.StringJoiner;
 
+import com.alongtheway.config.GameConstants;
+
 /**
- * Stores reflections linked to the player's actions for the end-game summary.
+ * Stores journal entries linked to the player's actions for the end-game summary.
  */
 public class Journal {
 
-    /** Reflections indexed by location, in insertion order. */
+    /** Journal entries indexed by location, in insertion order. */
     private final Map<String, JournalEntry> entries = new LinkedHashMap<>();
 
     /**
-     * Sets the latest reflection for a location, preserving its position in the journal.
+     * Adds the latest journal entry for a location.
      *
-     * @param locationId location the reflection belongs to
-     * @param entry reflection to display
+     * @param locationId location the journal entry belongs to
+     * @param entry journal entry to display
      */
-    public void setReflection(String locationId, JournalEntry entry) {
+    public void addJournalEntry(String locationId, JournalEntry entry) {
         entries.put(locationId, entry);
     }
 

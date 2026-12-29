@@ -34,7 +34,7 @@ public class GameSession {
     private AssessmentEngine assessmentEngine;
 
     /**
-     * Reflection entries indexed by their observed action keys.
+     * Journal entries indexed by their observed action keys.
      */
     private Map<String, JournalEntry> journalEntries;
 
@@ -54,7 +54,7 @@ public class GameSession {
      * @param world            the world
      * @param player           the player
      * @param assessmentEngine scores the actions and builds the report
-     * @param journalEntries   the reflection entry for each action, by key
+     * @param journalEntries   the journal entry for each action, by key
      */
     public GameSession(
         World world,
@@ -107,7 +107,7 @@ public class GameSession {
         String key = TextUtils.key(locationId, action, targetId);
 
         if (this.observedActions.add(key) && this.assessmentEngine.isScored(key)) {
-            updateReflection(locationId, action, targetId);
+            updateJournalEntry(locationId, action, targetId);
         }
     }
 
@@ -141,16 +141,16 @@ public class GameSession {
     }
 
     /**
-     * Replaces the location's reflection when the action has an insight.
+     * Replaces the location's journal entry when the action has an associated entry.
      *
      * @param locationId location of the action
      * @param action     recorded action
      * @param targetId   character or item acted on
      */
-    private void updateReflection(String locationId, String action, String targetId) {
+    private void updateJournalEntry(String locationId, String action, String targetId) {
         JournalEntry entry = journalEntries.get(TextUtils.key(locationId, action, targetId));
         if (entry != null) {
-            player.getJournal().setReflection(locationId, entry);
+            player.getJournal().addJournalEntry(locationId, entry);
         }
     }
 

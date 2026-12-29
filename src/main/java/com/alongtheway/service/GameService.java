@@ -247,7 +247,7 @@ public class GameService {
         return this.content.getEnding()
             + GameConstants.Text.NEW_LINE
             + GameConstants.Text.NEW_LINE
-            + GameConstants.Messages.JOURNAL_REFLECTION_INTRO
+            + GameConstants.Messages.JOURNAL_INTRO
             + GameConstants.Text.NEW_LINE
             + this.session.getPlayer().getJournal().toDisplayString()
             + GameConstants.Text.NEW_LINE

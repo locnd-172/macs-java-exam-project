@@ -48,9 +48,8 @@ public abstract class MessageConstants {
     public static final String USE_NOT_USABLE = "You can't use that directly. Try checking it for a clue.";
 
     public static final String ASSIST_ALREADY_COMPLETE = "You've already helped %s here.";
-    public static final String ASSIST_READY = "You have enough information. Try 'help %s'.";
     public static final String ASSIST_NOT_READY = "Gather the information before acting.";
-    public static final String JOURNAL_REFLECTION_INTRO = "{player}, looking back on your choices:";
+    public static final String JOURNAL_INTRO = "{player}, looking back on your choices:";
 
     public static final String ASSIST_TARGET_REQUIRED = "Who would you like to help?";
     public static final String ASSIST_CHARACTER_NOT_FOUND = "No one here goes by that name.";

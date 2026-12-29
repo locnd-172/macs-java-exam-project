@@ -36,8 +36,8 @@ class JournalTaskTest {
     @Test
     void journalCanRetrieveAddedEntries() {
 
-        journal.setReflection("cafe", cafeEntry);
-        journal.setReflection("garden", gardenerEntry);
+        journal.addJournalEntry("cafe", cafeEntry);
+        journal.addJournalEntry("garden", gardenerEntry);
 
         assertEquals(cafeEntry.getContent() + "\n" + gardenerEntry.getContent(), journal.toDisplayString());
     }
@@ -51,8 +51,8 @@ class JournalTaskTest {
     @Test
     void journalDisplaysAllEntries() {
 
-        journal.setReflection("cafe", cafeEntry);
-        journal.setReflection("garden", gardenerEntry);
+        journal.addJournalEntry("cafe", cafeEntry);
+        journal.addJournalEntry("garden", gardenerEntry);
 
         String result = journal.toDisplayString();
 
