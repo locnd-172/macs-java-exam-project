@@ -50,7 +50,6 @@ public class WorldRepository {
     private static final String TASK = "task";
     private static final String CHARACTER = "character";
     private static final String RESOLVES = "resolves";
-    private static final String TASK_REQUIRES = "requires";
 
     /**
      * Reads the world file.
@@ -95,7 +94,7 @@ public class WorldRepository {
      */
     private Location findStartingLocation(World world) {
         return world.getLocations().values().stream()
-                    .filter(loc -> loc.isStart())
+                    .filter(Location::isStart)
                     .findFirst()
                     .orElse(null);
     }
@@ -138,7 +137,7 @@ public class WorldRepository {
             location.setTask(new LocationTask(
                 text(task, CHARACTER),
                 keys(location, task.path(RESOLVES)),
-                keys(location, task.path(TASK_REQUIRES))
+                keys(location, task.path(REQUIRES))
             ));
         }
     }
