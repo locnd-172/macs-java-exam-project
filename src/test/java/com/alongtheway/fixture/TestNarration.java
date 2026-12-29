@@ -40,7 +40,7 @@ public final class TestNarration {
                 "village-square/emma", characterTexts("Emma"),
                 "cafe/emma", characterTexts("Emma"),
                 "old-bookshop/alex", characterTexts("Alex"),
-                "garden/liam", Map.of("help", "Liam - help.")
+                "garden/liam", Map.of("assist", "Liam - help.")
             ),
 
             // items

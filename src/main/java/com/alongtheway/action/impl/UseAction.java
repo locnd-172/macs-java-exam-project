@@ -13,7 +13,7 @@ import com.alongtheway.parser.Command;
  * Handles using an item from the player's inventory or the current location.
  */
 public class UseAction implements Action {
-    private static final String USE = "use";
+    private static final String OBSERVED_ACTION = "use";
 
     /**
      * Command entered by the player containing the item to use.
@@ -70,7 +70,7 @@ public class UseAction implements Action {
             return;
         }
 
-        session.respond(content.message(location, null, item, USE));
-        session.observe(USE, item.getItemId());
+        session.respond(content.message(location, null, item, OBSERVED_ACTION));
+        session.observe(OBSERVED_ACTION, item.getItemId());
     }
 }

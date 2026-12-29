@@ -1,6 +1,7 @@
 package com.alongtheway.repository;
 
 import com.alongtheway.domain.narrative.JournalEntry;
+import com.alongtheway.util.TextUtils;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -27,18 +28,18 @@ class JournalRepositoryTest {
     void loadsEntriesByKey() {
         assertEquals(2, entries.size());
 
-        JournalEntry board = entries.get(JournalEntry.key("pickup", "examine", "board"));
+        JournalEntry board = entries.get(TextUtils.key("pickup", "examine", "board"));
         assertNotNull(board);
         assertEquals("The station reports every morning, from the top of the mountain.", board.getContent());
 
         assertEquals(
             "Emma says the forest bridge shook last week. No one has fixed it.",
-            entries.get(JournalEntry.key("crossroads", "assist", "emma")).getContent()
+            entries.get(TextUtils.key("crossroads", "assist", "emma")).getContent()
         );
     }
 
     @Test
     void unknownKeyHasNoEntry() {
-        assertNull(entries.get(JournalEntry.key("pickup", "take", "board")));
+        assertNull(entries.get(TextUtils.key("pickup", "take", "board")));
     }
 }

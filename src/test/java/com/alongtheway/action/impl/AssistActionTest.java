@@ -6,7 +6,7 @@ import com.alongtheway.config.enums.AssessmentDimension;
 import com.alongtheway.domain.AssessmentEngine;
 import com.alongtheway.domain.GameSession;
 import com.alongtheway.domain.assessment.Dimension;
-import com.alongtheway.domain.narrative.JournalEntry;
+import com.alongtheway.util.TextUtils;
 import com.alongtheway.domain.narrative.Journal;
 import com.alongtheway.domain.player.Player;
 import com.alongtheway.domain.world.Character;
@@ -20,6 +20,7 @@ import org.junit.jupiter.api.Test;
 import java.io.IOException;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
@@ -48,10 +49,11 @@ class AssistActionTest {
         thomas = new Character("liam", "Liam", List.of("gardener"));
 
         garden.addCharacter(thomas);
-        cafe.addCharacter(new Character("Mara", List.of("barista")));
+        cafe.addCharacter(new Character("mara", "Mara", List.of("barista")));
 
-        world.addLocations(List.of(garden, cafe));
-        player = new Player("player01", "Test Player", garden, new Journal());
+        world.addLocation(garden);
+        world.addLocation(cafe);
+        player = new Player("Test Player", garden, new Journal());
 
         factory = new ActionFactory(TestNarration.content());
         parser = new CommandParser();
@@ -83,15 +85,15 @@ class AssistActionTest {
 
         AssessmentEngine engine = new AssessmentEngine(
             List.of(),
-            Map.of(JournalEntry.key("garden", "assist", "liam"), List.of(definition))
+            Map.of(TextUtils.key("garden", "assist", "liam"), List.of(definition))
         );
         GameSession observed = new GameSession(world, player, engine, Map.of());
 
         // unknown character
         factory.create(parser.parse("help Mara")).execute(observed);
-        assertEquals(0, engine.getRecords().size());
+        assertEquals(Set.of(), observed.getObservedActions());
 
         factory.create(parser.parse("help to the gardener")).execute(observed);
-        assertEquals(1, engine.getRecords().size());
+        assertEquals(Set.of("garden/assist/liam"), observed.getObservedActions());
     }
 }

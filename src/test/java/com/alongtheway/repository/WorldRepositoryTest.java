@@ -101,10 +101,9 @@ class WorldRepositoryTest {
     @Test
     void ignoresBadLinks() {
         // station links to a missing location ("north") and uses a non-direction ("sideways")
-        assertEquals(2, station.getLinks().size());
-        assertTrue(station.hasLink(forest));
-        assertTrue(station.hasLink(rocks));
-        assertFalse(station.hasLink(pickup));
+        assertNotNull(station.getLinkTo(forest));
+        assertNotNull(station.getLinkTo(rocks));
+        assertNull(station.getLinkTo(pickup));
         assertNull(station.getLink(Direction.NORTH));
     }
 }

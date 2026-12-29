@@ -65,6 +65,8 @@ public class GameConsole {
 
     /**
      * Prints game message with long lines wrapped.
+     * 
+     * @param message the message to print
      */
     private void printMessage(String message) {
         for (String line : message.split("\\R", -1)) {

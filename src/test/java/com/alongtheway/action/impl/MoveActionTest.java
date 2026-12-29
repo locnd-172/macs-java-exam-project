@@ -54,10 +54,14 @@ public class MoveActionTest {
         cafe.addLink(Direction.EAST, bookshop);
         cafe.addLink(Direction.NORTH, garden);
 
-        world.addLocations(List.of(entrance, square, cafe, bookshop, garden));
+        world.addLocation(entrance);
+        world.addLocation(square);
+        world.addLocation(cafe);
+        world.addLocation(bookshop);
+        world.addLocation(garden);
 
         journal = new Journal();
-        player = new Player("player01", "Test Player", entrance, journal);
+        player = new Player("Test Player", entrance, journal);
 
         actionFactory = new ActionFactory(TestNarration.content());
         parser = new CommandParser();

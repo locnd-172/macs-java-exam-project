@@ -6,7 +6,7 @@ import com.alongtheway.config.enums.AssessmentDimension;
 import com.alongtheway.domain.AssessmentEngine;
 import com.alongtheway.domain.GameSession;
 import com.alongtheway.domain.assessment.Dimension;
-import com.alongtheway.domain.narrative.JournalEntry;
+import com.alongtheway.util.TextUtils;
 import com.alongtheway.domain.narrative.Journal;
 import com.alongtheway.domain.player.Player;
 import com.alongtheway.domain.world.Item;
@@ -20,6 +20,7 @@ import org.junit.jupiter.api.Test;
 import java.io.IOException;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -35,11 +36,14 @@ class UseActionTest {
     void setUp() throws IOException {
         World world = new World();
         Location bridge = new Location("bridge", "bridge", List.of());
-        world.addLocations(List.of(bridge));
+        world.addLocation(bridge);
 
-        Player player = new Player("player01", "Test Player", bridge, new Journal());
+        Player player = new Player("Test Player", bridge, new Journal());
         board = new Item("notice-board", "notice board", List.of("board"));
         journal = new Item("old-journal", "old journal", List.of("journal"));
+
+        board.setUsable(true);
+        journal.setUsable(true);
 
         player.takeItem(board);
         player.takeItem(journal);
@@ -57,8 +61,8 @@ class UseActionTest {
         factory.create(parser.parse("try journal")).execute(session);
         assertEquals("The Mysterious Journal - use.", session.takeMessage());
 
-        assertTrue(session.getPlayer().getInventory().contains(board));
-        assertTrue(session.getPlayer().getInventory().contains(journal));
+        assertTrue(session.getPlayer().getInventory().contains(board.getItemId()));
+        assertTrue(session.getPlayer().getInventory().contains(journal.getItemId()));
     }
 
     @Test
@@ -79,15 +83,15 @@ class UseActionTest {
 
         AssessmentEngine engine = new AssessmentEngine(
             List.of(),
-            Map.of(JournalEntry.key("bridge", "use", "notice-board"), List.of(definition))
+            Map.of(TextUtils.key("bridge", "use", "notice-board"), List.of(definition))
         );
         GameSession observed = new GameSession(session.getWorld(), session.getPlayer(), engine, Map.of());
 
         // unknown item
         factory.create(parser.parse("use camera")).execute(observed);
-        assertEquals(0, engine.getRecords().size());
+        assertEquals(Set.of(), observed.getObservedActions());
 
         factory.create(parser.parse("use board")).execute(observed);
-        assertEquals(1, engine.getRecords().size());
+        assertEquals(Set.of("bridge/use/notice-board"), observed.getObservedActions());
     }
 }

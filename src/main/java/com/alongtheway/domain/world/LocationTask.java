@@ -27,6 +27,8 @@ public class LocationTask {
     }
 
     /**
+     * Gets character ID.
+     * 
      * @return the associated character's ID
      */
     public String getCharacterId() {

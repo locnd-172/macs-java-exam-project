@@ -1,12 +1,12 @@
 package com.alongtheway.domain.world;
 
-import com.alongtheway.domain.condition.Condition;
-import com.alongtheway.util.TextUtils;
-
 import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
+
+import com.alongtheway.domain.condition.Condition;
+import com.alongtheway.util.TextUtils;
 
 /**
  * Represents a location in the game.
@@ -54,12 +54,25 @@ public class Location {
      */
     private boolean isExit;
 
+    /**
+     * Task associated with this location, if any.
+     */
     private LocationTask task;
 
+    /**
+     * Gets the task associated with this location.
+     *
+     * @return the location's task, or null if there is none
+     */
     public LocationTask getTask() {
         return task;
     }
 
+    /**
+     * Sets the task associated with this location.
+     *
+     * @param task the task to set
+     */
     public void setTask(LocationTask task) {
         this.task = task;
     }
@@ -150,7 +163,10 @@ public class Location {
      * @return the matching character
      */
     public Character findCharacter(String query) {
-        return characters.stream().filter(character -> character.matches(query)).findFirst().orElse(null);
+        return characters.stream()
+                         .filter(character -> character.matches(query))
+                         .findFirst()
+                         .orElse(null);
     }
 
     /**
@@ -185,7 +201,10 @@ public class Location {
      * @return the matching item
      */
     public Item findItem(String name) {
-        return items.stream().filter(item -> item.matches(name)).findFirst().orElse(null);
+        return items.stream()
+                    .filter(item -> item.matches(name))
+                    .findFirst()
+                    .orElse(null);
     }
 
     /**
@@ -230,8 +249,11 @@ public class Location {
      * @return the link, or null if there is none
      */
     public Link getLinkTo(Location otherLocation) {
-        return links.values().stream().filter(link -> link.getDestination().equals(otherLocation)).findFirst().orElse(
-            null);
+        return links.values()
+                    .stream()
+                    .filter(link -> link.getDestination().equals(otherLocation))
+                    .findFirst()
+                    .orElse(null);
     }
 
     /**

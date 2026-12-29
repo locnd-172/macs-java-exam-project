@@ -32,8 +32,8 @@ class PlayerTaskTest {
         );
 
         journal = new Journal();
-        player = new Player("player_01", "Test Player", cottage, journal);
-        key = new Item("Old Key", Arrays.asList("rusty key", "small key"));
+        player = new Player("Test Player", cottage, journal);
+        key = new Item("old-key", "Old Key", Arrays.asList("rusty key", "small key"));
     }
 
     @Test
@@ -60,12 +60,12 @@ class PlayerTaskTest {
 
     @Test
     void itemCanBeFoundUsingAlias() {
-        assertTrue(key.match("rusty key"));
+        assertTrue(key.matches("rusty key"));
     }
 
     @Test
     void itemMatchingIgnoresCase() {
-        assertTrue(key.match("OLD KEY"));
+        assertTrue(key.matches("OLD KEY"));
     }
 
     @Test
@@ -77,14 +77,14 @@ class PlayerTaskTest {
     void inventoryContainsAddedItem() {
         player.takeItem(key);
 
-        assertTrue(player.getInventory().contains(key));
+        assertTrue(player.getInventory().contains(key.getItemId()));
     }
 
     @Test
     void inventoryHasCorrectNumberOfItems() {
         player.takeItem(key);
 
-        assertEquals(1, player.getInventory().size());
+        assertEquals(1, player.getInventory().getItems().size());
     }
 
     @Test
@@ -92,6 +92,6 @@ class PlayerTaskTest {
         player.takeItem(key);
 
         assertFalse(player.takeItem(key));
-        assertEquals(1, player.getInventory().size());
+        assertEquals(1, player.getInventory().getItems().size());
     }
 }
