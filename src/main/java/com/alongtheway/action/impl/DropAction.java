@@ -59,11 +59,6 @@ public class DropAction implements Action {
         // Remove the item from the player's inventory.
         Item droppedItem = player.dropItem(item.getItemId());
 
-        if (droppedItem == null) {
-            session.respond(GameConstants.Messages.DROP_ITEM_NOT_FOUND);
-            return;
-        }
-
         // Add the item to the current location.
         location.addItem(droppedItem);
 
