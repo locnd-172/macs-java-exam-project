@@ -1,16 +1,17 @@
 package com.alongtheway.repository;
 
+import com.alongtheway.config.GameConstants;
+import com.alongtheway.domain.assessment.Archetype;
+import com.alongtheway.domain.assessment.AssessmentDimension;
+import com.fasterxml.jackson.databind.JsonNode;
+
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import com.alongtheway.config.GameConstants;
-import com.alongtheway.domain.assessment.AssessmentDimension;
-import com.alongtheway.domain.assessment.Archetype;
 import static com.alongtheway.repository.JsonUtils.text;
-import com.fasterxml.jackson.databind.JsonNode;
 
 /**
  * Loads player archetypes and their assessment weights from a JSON file.

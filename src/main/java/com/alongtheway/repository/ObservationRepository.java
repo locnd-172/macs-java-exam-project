@@ -1,13 +1,13 @@
 package com.alongtheway.repository;
 
+import com.alongtheway.config.GameConstants;
+import com.alongtheway.domain.assessment.AssessmentDimension;
+import com.fasterxml.jackson.databind.JsonNode;
+
 import java.io.IOException;
 import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.Map;
-
-import com.alongtheway.config.GameConstants;
-import com.alongtheway.domain.assessment.AssessmentDimension;
-import com.fasterxml.jackson.databind.JsonNode;
 
 /**
  * Loads assessment observations from a JSON file.

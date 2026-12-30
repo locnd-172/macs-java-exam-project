@@ -1,14 +1,14 @@
 package com.alongtheway.domain;
 
-import java.util.HashSet;
-import java.util.Set;
-
 import com.alongtheway.config.GameConstants;
 import com.alongtheway.domain.narrative.NarrativeContent;
 import com.alongtheway.domain.player.Player;
 import com.alongtheway.domain.world.LocationTask;
 import com.alongtheway.domain.world.World;
 import com.alongtheway.util.TextUtils;
+
+import java.util.HashSet;
+import java.util.Set;
 
 /**
  * One play session of the game: the world, the player, and the response message.
@@ -38,8 +38,8 @@ public class GameSession {
     /**
      * Creates a game session.
      *
-     * @param world            the world
-     * @param player           the player
+     * @param world  the world
+     * @param player the player
      */
     public GameSession(World world, Player player) {
         this.world = world;

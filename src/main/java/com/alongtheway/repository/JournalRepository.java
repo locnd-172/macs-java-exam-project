@@ -1,10 +1,10 @@
 package com.alongtheway.repository;
 
-import java.io.IOException;
-import java.util.Map;
-
 import com.alongtheway.config.GameConstants;
 import com.fasterxml.jackson.databind.JsonNode;
+
+import java.io.IOException;
+import java.util.Map;
 
 /**
  * Loads journal entries from a JSON file.

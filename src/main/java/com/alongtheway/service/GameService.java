@@ -1,13 +1,10 @@
 package com.alongtheway.service;
 
-import java.io.IOException;
-import java.util.Map;
-
 import com.alongtheway.action.Action;
 import com.alongtheway.action.ActionFactory;
 import com.alongtheway.config.GameConstants;
-import com.alongtheway.domain.assessment.AssessmentEngine;
 import com.alongtheway.domain.GameSession;
+import com.alongtheway.domain.assessment.AssessmentEngine;
 import com.alongtheway.domain.narrative.Journal;
 import com.alongtheway.domain.narrative.NarrativeContent;
 import com.alongtheway.domain.player.Player;
@@ -20,6 +17,9 @@ import com.alongtheway.repository.JournalRepository;
 import com.alongtheway.repository.NarrationRepository;
 import com.alongtheway.repository.ObservationRepository;
 import com.alongtheway.repository.WorldRepository;
+
+import java.io.IOException;
+import java.util.Map;
 
 /**
  * Manages the game flow, from starting a game to finishing it.

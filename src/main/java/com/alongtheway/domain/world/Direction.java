@@ -1,9 +1,9 @@
 package com.alongtheway.domain.world;
 
-import java.util.Set;
-
 import com.alongtheway.config.GameConstants;
 import com.alongtheway.util.TextUtils;
+
+import java.util.Set;
 
 /**
  * Defines the directions in which the player can move.

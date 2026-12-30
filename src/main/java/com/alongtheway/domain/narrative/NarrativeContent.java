@@ -1,12 +1,12 @@
 package com.alongtheway.domain.narrative;
 
-import java.util.Map;
-
 import com.alongtheway.config.GameConstants;
 import com.alongtheway.domain.world.Character;
 import com.alongtheway.domain.world.Item;
 import com.alongtheway.domain.world.Location;
 import com.alongtheway.util.TextUtils;
+
+import java.util.Map;
 
 /**
  * Stores the narrative responses for locations, characters, and items.
@@ -173,7 +173,8 @@ public class NarrativeContent {
 
         return find(this.characterResponses,
                     TextUtils.key(locationId, character.getCharacterId()),
-                    topicOrDefault(topic, ENCOUNTER));
+                    topicOrDefault(topic, ENCOUNTER)
+        );
     }
 
     /**

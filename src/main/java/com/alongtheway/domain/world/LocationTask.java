@@ -1,8 +1,8 @@
 package com.alongtheway.domain.world;
 
-import java.util.List;
-
 import com.alongtheway.domain.GameSession;
+
+import java.util.List;
 
 /**
  * The task in a location that player needs to complete.
@@ -39,7 +39,7 @@ public class LocationTask {
 
     /**
      * Gets character ID.
-     * 
+     *
      * @return the associated character's ID
      */
     public String getCharacterId() {

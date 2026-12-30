@@ -1,10 +1,10 @@
 package com.alongtheway.domain.narrative;
 
+import com.alongtheway.config.GameConstants;
+
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.StringJoiner;
-
-import com.alongtheway.config.GameConstants;
 
 /**
  * Stores journal entries linked to the player's actions for the end-game summary.
@@ -34,7 +34,7 @@ public class Journal {
      * Adds the latest journal entry for a location.
      *
      * @param locationId location the journal entry belongs to
-     * @param key the key of the action - `location/action/target`
+     * @param key        the key of the action - `location/action/target`
      */
     public void addEntry(String locationId, String key) {
         String entry = allEntries.get(key);

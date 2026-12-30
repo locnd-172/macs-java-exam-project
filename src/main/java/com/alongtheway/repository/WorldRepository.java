@@ -1,27 +1,24 @@
 package com.alongtheway.repository;
 
-import java.io.IOException;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
-
 import com.alongtheway.config.GameConstants;
 import com.alongtheway.domain.condition.Condition;
 import com.alongtheway.domain.condition.ObservedCondition;
 import com.alongtheway.domain.condition.TaskCompletedCondition;
-import com.alongtheway.util.TextUtils;
 import com.alongtheway.domain.world.Character;
 import com.alongtheway.domain.world.Direction;
 import com.alongtheway.domain.world.Item;
 import com.alongtheway.domain.world.Location;
 import com.alongtheway.domain.world.LocationTask;
 import com.alongtheway.domain.world.World;
-
-import static com.alongtheway.repository.JsonUtils.bool;
-import static com.alongtheway.repository.JsonUtils.text;
-import static com.alongtheway.repository.JsonUtils.texts;
-
+import com.alongtheway.util.TextUtils;
 import com.fasterxml.jackson.databind.JsonNode;
+
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+
+import static com.alongtheway.repository.JsonUtils.*;
 
 /**
  * Loads the game world, including its locations, characters, items, and links.

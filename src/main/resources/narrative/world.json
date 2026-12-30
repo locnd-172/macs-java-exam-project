@@ -198,7 +198,12 @@
         {
           "id": "route-guide",
           "name": "route guide",
-          "aliases": ["guide", "route guide", "instructions", "directions"],
+          "aliases": [
+            "guide",
+            "route guide",
+            "instructions",
+            "directions"
+          ],
           "fixed": true,
           "usable": true
         },
