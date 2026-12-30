@@ -126,7 +126,7 @@ public class GameService {
             case AWAITING_NAME -> handleStart(input);
             case IN_PROGRESS -> handleCommand(input);
             case FINISHED -> enterNextState(State.NO_GAME);
-            case NO_GAME -> GameConstants.Messages.UNKNOWN_INPUT;
+            case NO_GAME -> GameConstants.Messages.ERROR_UNKNOWN_INPUT;
         };
 
         return fillPlaceholders(text);
@@ -170,7 +170,7 @@ public class GameService {
 
         Action action = this.actionFactory.create(command);
         if (action == null) {
-            return GameConstants.Messages.UNKNOWN_INPUT;
+            return GameConstants.Messages.ERROR_UNKNOWN_INPUT;
         }
 
         action.execute(this.session);
@@ -196,12 +196,12 @@ public class GameService {
         this.state = next;
 
         return switch (next) {
-            case AWAITING_NAME -> GameConstants.Messages.ASK_NAME;
+            case AWAITING_NAME -> GameConstants.Messages.GAME_ASK_NAME;
             case IN_PROGRESS -> startGame();
             case FINISHED -> endGame();
             case NO_GAME -> {
                 this.session = null;
-                yield GameConstants.Messages.LEFT_GAME;
+                yield GameConstants.Messages.GAME_LEAVE;
             }
         };
     }
@@ -222,7 +222,7 @@ public class GameService {
 
         this.session = new GameSession(world, player);
 
-        return GameConstants.Messages.GREETING
+        return GameConstants.Messages.GAME_GREETING
             + GameConstants.Text.NEW_LINE
             + this.content.getIntro();
     }
@@ -243,6 +243,6 @@ public class GameService {
             + GameConstants.Text.NEW_LINE
             + this.assessmentEngine.report(this.session.getObservedActions()).toDisplayString()
             + GameConstants.Text.NEW_LINE
-            + GameConstants.Messages.FINISH_PROMPT;
+            + GameConstants.Messages.GAME_FINISH_PROMPT;
     }
 }

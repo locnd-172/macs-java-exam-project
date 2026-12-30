@@ -49,16 +49,16 @@ public class GameConsole {
      * Starts the console loop and handles the player's input.
      */
     public void start() {
-        printMessage(String.format(GameConstants.Messages.WELCOME, GameConstants.Defaults.GAME_TITLE));
-        printMessage(GameConstants.Messages.MENU_INTRO);
+        printMessage(String.format(GameConstants.Messages.GAME_WELCOME, GameConstants.Defaults.GAME_TITLE));
+        printMessage(GameConstants.Messages.GAME_MENU_INTRO);
 
         while (this.gameMenu.isRunning()) {
             if (this.gameMenu.isInMenu()) {
                 this.output.println();
-                printMessage(GameConstants.Messages.MENU);
+                printMessage(GameConstants.Messages.GAME_MENU);
             }
 
-            this.output.print(GameConstants.Messages.PROMPT);
+            this.output.print(GameConstants.Messages.GAME_PROMPT);
             if (!this.input.hasNextLine())
                 break;
 

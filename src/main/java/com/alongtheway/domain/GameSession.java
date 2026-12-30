@@ -11,7 +11,7 @@ import com.alongtheway.domain.world.World;
 import com.alongtheway.util.TextUtils;
 
 /**
- * One play session of the game: the world, the player, the assessment engine, and the response message.
+ * One play session of the game: the world, the player, and the response message.
  */
 public class GameSession {
 
