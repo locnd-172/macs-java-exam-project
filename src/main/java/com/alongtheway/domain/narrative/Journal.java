@@ -16,7 +16,9 @@ public class Journal {
      */
     private final Map<String, String> allEntries;
 
-    /** Player's journal entries, in insertion order. */
+    /**
+     * Player's journal entries, in insertion order.
+     */
     private final Map<String, String> entries = new LinkedHashMap<>();
 
     /**

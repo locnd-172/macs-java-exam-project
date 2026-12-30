@@ -23,6 +23,7 @@ public class ObservationRepository {
     private static final String LOCATIONS = "locations";
     private static final String ID = "id";
     private static final String OBSERVATIONS = "observations";
+
     /**
      * Root node containing the world data loaded from JSON.
      */

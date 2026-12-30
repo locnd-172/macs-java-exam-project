@@ -4,11 +4,11 @@ import java.util.HashSet;
 import java.util.Set;
 
 import com.alongtheway.config.GameConstants;
-import com.alongtheway.util.TextUtils;
 import com.alongtheway.domain.narrative.NarrativeContent;
 import com.alongtheway.domain.player.Player;
 import com.alongtheway.domain.world.LocationTask;
 import com.alongtheway.domain.world.World;
+import com.alongtheway.util.TextUtils;
 
 /**
  * One play session of the game: the world, the player, the assessment engine, and the response message.
@@ -18,17 +18,17 @@ public class GameSession {
     /**
      * World containing all locations and their connections.
      */
-    private World world;
+    private final World world;
 
     /**
      * Player participating in this game session.
      */
-    private Player player;
+    private final Player player;
 
     /**
      * Set of the actions the player has done in this session, identified by `location/action/target`.
      */
-    private Set<String> observedActions = new HashSet<>();
+    private final Set<String> observedActions = new HashSet<>();
 
     /**
      * Message waiting to be displayed to the player.

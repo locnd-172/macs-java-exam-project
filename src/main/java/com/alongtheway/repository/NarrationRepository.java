@@ -27,6 +27,7 @@ public class NarrationRepository {
     private static final String ITEMS = "items";
     private static final String ID = "id";
     private static final String RESPONSES = "responses";
+
     /**
      * Root node containing the world data loaded from JSON.
      */

@@ -18,19 +18,21 @@ public class Item {
     /**
      * Name of the item.
      */
-    private String name;
+    private final String name;
 
     /**
      * Alternative names used to identify the item.
      */
-    private List<String> aliases = new ArrayList<>();
+    private final List<String> aliases = new ArrayList<>();
 
     /**
      * Indicates whether the item stays in its location and cannot be picked up.
      */
     private boolean fixed;
 
-    /** Indicates whether the player can use this item. */
+    /**
+     * Indicates whether the player can use this item.
+     */
     private boolean usable;
 
     /**

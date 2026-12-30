@@ -9,8 +9,19 @@ import com.alongtheway.domain.GameSession;
  */
 public class LocationTask {
 
+    /**
+     * ID of the character that this task is associated with.
+     */
     private final String characterId;
+
+    /**
+     * List of action keys (`location/action/target`) that can complete the task.
+     */
     private final List<String> resolves;
+
+    /**
+     * List of action keys that must be observed first.
+     */
     private final List<String> requires;
 
     /**

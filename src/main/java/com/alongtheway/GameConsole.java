@@ -11,6 +11,10 @@ import com.alongtheway.service.GameMenu;
  * Handles console input and output for the game.
  */
 public class GameConsole {
+
+    /**
+     * Maximum number of characters in a line before wrapping.
+     */
     private static final int LINE_WIDTH = 120;
 
     /**

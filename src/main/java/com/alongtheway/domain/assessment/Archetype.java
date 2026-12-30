@@ -12,15 +12,15 @@ public class Archetype {
     /**
      * Name of the player archetype.
      */
-    private String name;
+    private final String name;
     /**
      * Description of the player archetype.
      */
-    private String description;
+    private final String description;
     /**
      * Weights assigned to each assessment dimension.
      */
-    private Map<AssessmentDimension, Double> weights;
+    private final Map<AssessmentDimension, Double> weights;
 
     /**
      * Creates an archetype.

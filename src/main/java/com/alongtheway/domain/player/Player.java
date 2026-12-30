@@ -14,7 +14,7 @@ public class Player {
     /**
      * Name of the player.
      */
-    private String name;
+    private final String name;
 
     /**
      * Location where the player is currently present.
@@ -24,12 +24,12 @@ public class Player {
     /**
      * Items currently carried by the player.
      */
-    private Inventory inventory;
+    private final Inventory inventory;
 
     /**
      * Journal containing reflections on the player's actions.
      */
-    private Journal journal;
+    private final Journal journal;
 
     /**
      * Creates a new player.
