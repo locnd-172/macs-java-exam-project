@@ -2,18 +2,14 @@ package com.alongtheway.action.impl;
 
 import com.alongtheway.action.ActionFactory;
 import com.alongtheway.config.GameConstants;
-import com.alongtheway.config.enums.AssessmentDimension;
-import com.alongtheway.domain.AssessmentEngine;
 import com.alongtheway.domain.GameSession;
-import com.alongtheway.domain.assessment.Dimension;
-import com.alongtheway.util.TextUtils;
 import com.alongtheway.domain.narrative.Journal;
 import com.alongtheway.domain.player.Player;
 import com.alongtheway.domain.world.Character;
 import com.alongtheway.domain.world.Location;
 import com.alongtheway.domain.world.World;
-import com.alongtheway.parser.CommandParser;
 import com.alongtheway.fixture.TestNarration;
+import com.alongtheway.parser.CommandParser;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -53,12 +49,12 @@ class AssistActionTest {
 
         world.addLocation(garden);
         world.addLocation(cafe);
-        player = new Player("Test Player", garden, new Journal());
+        player = new Player("Test Player", garden, new Journal(Map.of()));
 
         factory = new ActionFactory(TestNarration.content());
         parser = new CommandParser();
 
-        session = new GameSession(world, player, new AssessmentEngine(List.of(), Map.of()), Map.of());
+        session = new GameSession(world, player);
     }
 
     @Test
@@ -81,19 +77,11 @@ class AssistActionTest {
 
     @Test
     void testObserve() {
-        Dimension definition = new Dimension(AssessmentDimension.EMPATHY, 1);
-
-        AssessmentEngine engine = new AssessmentEngine(
-            List.of(),
-            Map.of(TextUtils.key("garden", "assist", "liam"), List.of(definition))
-        );
-        GameSession observed = new GameSession(world, player, engine, Map.of());
-
         // unknown character
-        factory.create(parser.parse("help Mara")).execute(observed);
-        assertEquals(Set.of(), observed.getObservedActions());
+        factory.create(parser.parse("help Mara")).execute(session);
+        assertEquals(Set.of(), session.getObservedActions());
 
-        factory.create(parser.parse("help to the gardener")).execute(observed);
-        assertEquals(Set.of("garden/assist/liam"), observed.getObservedActions());
+        factory.create(parser.parse("help to the gardener")).execute(session);
+        assertEquals(Set.of("garden/assist/liam"), session.getObservedActions());
     }
 }

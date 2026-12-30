@@ -2,18 +2,14 @@ package com.alongtheway.action.impl;
 
 import com.alongtheway.action.ActionFactory;
 import com.alongtheway.config.GameConstants;
-import com.alongtheway.config.enums.AssessmentDimension;
-import com.alongtheway.domain.AssessmentEngine;
 import com.alongtheway.domain.GameSession;
-import com.alongtheway.domain.assessment.Dimension;
-import com.alongtheway.util.TextUtils;
 import com.alongtheway.domain.narrative.Journal;
 import com.alongtheway.domain.player.Player;
 import com.alongtheway.domain.world.Character;
 import com.alongtheway.domain.world.Location;
 import com.alongtheway.domain.world.World;
-import com.alongtheway.parser.CommandParser;
 import com.alongtheway.fixture.TestNarration;
+import com.alongtheway.parser.CommandParser;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -43,9 +39,9 @@ class TalkActionTest {
         world.addLocation(bookshop);
         world.addLocation(cafe);
 
-        Player player = new Player("Test Player", bookshop, new Journal());
+        Player player = new Player("Test Player", bookshop, new Journal(Map.of()));
 
-        session = new GameSession(world, player, new AssessmentEngine(List.of(), Map.of()), Map.of());
+        session = new GameSession(world, player);
         factory = new ActionFactory(TestNarration.content());
         parser = new CommandParser();
     }
@@ -62,7 +58,7 @@ class TalkActionTest {
     @Test
     void testAskAboutTopic() {
         factory.create(parser.parse("ask Alex about the journal")).execute(session);
-        assertEquals("Alex - journal.", session.takeMessage());
+        assertEquals("Alex - default.", session.takeMessage());
 
         factory.create(parser.parse("ask about the journal")).execute(session);
         assertEquals(
@@ -97,20 +93,13 @@ class TalkActionTest {
 
     @Test
     void testObserve() {
-        Dimension definition = new Dimension(AssessmentDimension.SOCIABILITY, 1);
-        AssessmentEngine engine = new AssessmentEngine(
-            List.of(),
-            Map.of(TextUtils.key("old-bookshop", "talk", "alex"), List.of(definition))
-        );
-        GameSession observed = new GameSession(session.getWorld(), session.getPlayer(), engine, Map.of());
-
         // unknown or no character
-        factory.create(parser.parse("talk to Bob")).execute(observed);
-        factory.create(parser.parse("ask about the journal")).execute(observed);
-        assertEquals(Set.of(), observed.getObservedActions());
+        factory.create(parser.parse("talk to Bob")).execute(session);
+        factory.create(parser.parse("ask about the journal")).execute(session);
+        assertEquals(Set.of(), session.getObservedActions());
 
-        factory.create(parser.parse("talk to Alex")).execute(observed);
-        assertEquals(Set.of("old-bookshop/talk/alex"), observed.getObservedActions());
+        factory.create(parser.parse("talk to Alex")).execute(session);
+        assertEquals(Set.of("old-bookshop/talk/alex"), session.getObservedActions());
     }
 
 }

@@ -35,50 +35,42 @@ public class NarrativeContentTest {
     void testLocationAndItem() {
         assertEquals(
             "Village Square - arrival.",
-            content.message(square, null, null, null)
+            content.message(square, null)
         );
         assertEquals(
             "Notice Board - examine.",
-            content.message(square, null, board, null)
+            content.message(square, board, null)
         );
 
         // what is done with the item
         assertEquals(
             "Notice Board - use.",
-            content.message(square, null, board, "use")
+            content.message(square, board, "use")
         );
-        assertEquals(GENERIC, content.message(square, null, board, "eat"));
+        assertEquals(GENERIC, content.message(square, board, "eat"));
     }
 
     @Test
     void testCharacter() {
         // no topic
-        assertEquals("Emma - encounter.", content.message(square, emma, null, null));
-        assertEquals("Emma - encounter.", content.message(square, emma, null, " "));
+        assertEquals("Emma - encounter.", content.message(square, emma, null));
+        assertEquals("Emma - encounter.", content.message(square, emma, " "));
 
-        // has topic
-        assertEquals("Emma - journal.", content.message(square, emma, null, "journal"));
-        assertEquals("Emma - journal.", content.message(square, emma, null, "the journal"));
-
-        // default
-        assertEquals("Emma - default.", content.message(square, emma, null, "weather"));
-
-        // encounter and default are not topics
-        assertEquals("Emma - default.", content.message(square, emma, null, "encounter"));
+        // looked up by response key
+        assertEquals("Emma - default.", content.message(square, emma, NarrativeContent.DEFAULT));
+        assertEquals(GENERIC, content.message(square, emma, "weather"));
     }
 
     @Test
     void testMissingContext() {
-        assertEquals(GENERIC, content.message(null, null, null, null));
-
         // a character is found by its location, an item without a location by its ID
-        assertEquals(GENERIC, content.message(null, emma, null, null));
-        assertEquals("Notice Board - examine.", content.message(null, null, board, null));
+        assertEquals(GENERIC, content.message(null, emma, null));
+        assertEquals("Notice Board - examine.", content.message(null, board, null));
 
         // unknown entities
         Location lost = new Location("lost", "lost", List.of());
         Character stranger = new Character("stranger", "Stranger", List.of());
-        assertEquals(GENERIC, content.message(lost, null, null, null));
-        assertEquals(GENERIC, content.message(lost, stranger, null, "journal"));
+        assertEquals(GENERIC, content.message(lost, null));
+        assertEquals(GENERIC, content.message(lost, stranger, "journal"));
     }
 }

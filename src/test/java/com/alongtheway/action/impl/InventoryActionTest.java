@@ -2,7 +2,6 @@ package com.alongtheway.action.impl;
 
 import com.alongtheway.action.ActionFactory;
 import com.alongtheway.config.GameConstants;
-import com.alongtheway.domain.AssessmentEngine;
 import com.alongtheway.domain.GameSession;
 import com.alongtheway.domain.narrative.Journal;
 import com.alongtheway.domain.player.Player;
@@ -39,9 +38,9 @@ public class InventoryActionTest {
         key = new Item("old-key", "old key", List.of("key"));
         book = new Item("old-book", "old book", List.of("book"));
 
-        player = new Player("Test Player", square, new Journal());
+        player = new Player("Test Player", square, new Journal(Map.of()));
 
-        session = new GameSession(world, player, new AssessmentEngine(List.of(), Map.of()), Map.of());
+        session = new GameSession(world, player);
         factory = new ActionFactory(TestNarration.content());
         parser = new CommandParser();
     }

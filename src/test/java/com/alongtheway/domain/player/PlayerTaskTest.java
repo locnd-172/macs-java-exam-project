@@ -7,6 +7,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.util.Arrays;
+import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -28,10 +29,10 @@ class PlayerTaskTest {
     void setUp() {
         cottage = new Location("cottage", "Cottage", Arrays.asList("home"));
         cafe = new Location("cafe", "Little Corner Cafe", Arrays.asList("coffee " +
-                                                                                                            "shop")
+                                                                            "shop")
         );
 
-        journal = new Journal();
+        journal = new Journal(Map.of());
         player = new Player("Test Player", cottage, journal);
         key = new Item("old-key", "Old Key", Arrays.asList("rusty key", "small key"));
     }

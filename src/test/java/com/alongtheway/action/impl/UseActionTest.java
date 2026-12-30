@@ -2,18 +2,14 @@ package com.alongtheway.action.impl;
 
 import com.alongtheway.action.ActionFactory;
 import com.alongtheway.config.GameConstants;
-import com.alongtheway.config.enums.AssessmentDimension;
-import com.alongtheway.domain.AssessmentEngine;
 import com.alongtheway.domain.GameSession;
-import com.alongtheway.domain.assessment.Dimension;
-import com.alongtheway.util.TextUtils;
 import com.alongtheway.domain.narrative.Journal;
 import com.alongtheway.domain.player.Player;
 import com.alongtheway.domain.world.Item;
 import com.alongtheway.domain.world.Location;
 import com.alongtheway.domain.world.World;
-import com.alongtheway.parser.CommandParser;
 import com.alongtheway.fixture.TestNarration;
+import com.alongtheway.parser.CommandParser;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -38,7 +34,7 @@ class UseActionTest {
         Location bridge = new Location("bridge", "bridge", List.of());
         world.addLocation(bridge);
 
-        Player player = new Player("Test Player", bridge, new Journal());
+        Player player = new Player("Test Player", bridge, new Journal(Map.of()));
         board = new Item("notice-board", "notice board", List.of("board"));
         journal = new Item("old-journal", "old journal", List.of("journal"));
 
@@ -48,7 +44,7 @@ class UseActionTest {
         player.takeItem(board);
         player.takeItem(journal);
 
-        session = new GameSession(world, player, new AssessmentEngine(List.of(), Map.of()), Map.of());
+        session = new GameSession(world, player);
         factory = new ActionFactory(TestNarration.content());
         parser = new CommandParser();
     }
@@ -79,19 +75,11 @@ class UseActionTest {
 
     @Test
     void testObserve() {
-        Dimension definition = new Dimension(AssessmentDimension.CURIOSITY, 1);
-
-        AssessmentEngine engine = new AssessmentEngine(
-            List.of(),
-            Map.of(TextUtils.key("bridge", "use", "notice-board"), List.of(definition))
-        );
-        GameSession observed = new GameSession(session.getWorld(), session.getPlayer(), engine, Map.of());
-
         // unknown item
-        factory.create(parser.parse("use camera")).execute(observed);
-        assertEquals(Set.of(), observed.getObservedActions());
+        factory.create(parser.parse("use camera")).execute(session);
+        assertEquals(Set.of(), session.getObservedActions());
 
-        factory.create(parser.parse("use board")).execute(observed);
-        assertEquals(Set.of("bridge/use/notice-board"), observed.getObservedActions());
+        factory.create(parser.parse("use board")).execute(session);
+        assertEquals(Set.of("bridge/use/notice-board"), session.getObservedActions());
     }
 }

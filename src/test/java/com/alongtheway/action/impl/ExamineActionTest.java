@@ -2,19 +2,15 @@ package com.alongtheway.action.impl;
 
 import com.alongtheway.action.ActionFactory;
 import com.alongtheway.config.GameConstants;
-import com.alongtheway.config.enums.AssessmentDimension;
-import com.alongtheway.domain.AssessmentEngine;
 import com.alongtheway.domain.GameSession;
-import com.alongtheway.domain.assessment.Dimension;
-import com.alongtheway.util.TextUtils;
 import com.alongtheway.domain.narrative.Journal;
 import com.alongtheway.domain.player.Player;
 import com.alongtheway.domain.world.Character;
 import com.alongtheway.domain.world.Item;
 import com.alongtheway.domain.world.Location;
 import com.alongtheway.domain.world.World;
-import com.alongtheway.parser.CommandParser;
 import com.alongtheway.fixture.TestNarration;
+import com.alongtheway.parser.CommandParser;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -56,10 +52,10 @@ public class ExamineActionTest {
         bookshop.addItem(photo);
         bookshop.addCharacter(alex);
 
-        player = new Player("Test Player", bookshop, new Journal());
+        player = new Player("Test Player", bookshop, new Journal(Map.of()));
         player.takeItem(board);
 
-        session = new GameSession(world, player, new AssessmentEngine(List.of(), Map.of()), Map.of());
+        session = new GameSession(world, player);
         factory = new ActionFactory(TestNarration.content());
         parser = new CommandParser();
     }
@@ -107,21 +103,13 @@ public class ExamineActionTest {
 
     @Test
     void testObserve() {
-        Dimension definition = new Dimension(AssessmentDimension.CURIOSITY, 1);
-
-        AssessmentEngine engine = new AssessmentEngine(
-            List.of(),
-            Map.of(TextUtils.key("old-bookshop", "examine", "old-journal"), List.of(definition))
-        );
-        GameSession observed = new GameSession(world, player, engine, Map.of());
-
         // no target
-        factory.create(parser.parse("look around")).execute(observed);
+        factory.create(parser.parse("look around")).execute(session);
         // unknown item
-        factory.create(parser.parse("view the bag")).execute(observed);
-        assertEquals(Set.of(), observed.getObservedActions());
+        factory.create(parser.parse("view the bag")).execute(session);
+        assertEquals(Set.of(), session.getObservedActions());
 
-        factory.create(parser.parse("read the journal")).execute(observed);
-        assertEquals(Set.of("old-bookshop/examine/old-journal"), observed.getObservedActions());
+        factory.create(parser.parse("read the journal")).execute(session);
+        assertEquals(Set.of("old-bookshop/examine/old-journal"), session.getObservedActions());
     }
 }

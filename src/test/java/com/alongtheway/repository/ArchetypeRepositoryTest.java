@@ -1,16 +1,16 @@
 package com.alongtheway.repository;
 
+import com.alongtheway.domain.assessment.Archetype;
+import com.alongtheway.domain.assessment.AssessmentDimension;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
 import java.io.IOException;
 import java.util.List;
 import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-
-import com.alongtheway.config.enums.AssessmentDimension;
-import com.alongtheway.domain.assessment.Archetype;
 
 class ArchetypeRepositoryTest {
 
@@ -50,7 +50,7 @@ class ArchetypeRepositoryTest {
         // curiosity 5, caution 4, independence 4
         double weight0 = (5 * 100 + 4 * 10 + 4 * 1) / 13.0;
         assertEquals(weight0, archetypes.get(0).match(scores), 0.001);
-        
+
         // independence 5, openness 4, assertiveness 4
         double weight1 = (5 * 1 + 4 * 100 + 4 * 10) / 13.0;
         assertEquals(weight1, archetypes.get(1).match(scores), 0.001);

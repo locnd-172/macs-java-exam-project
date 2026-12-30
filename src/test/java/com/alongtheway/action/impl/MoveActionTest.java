@@ -1,18 +1,8 @@
 package com.alongtheway.action.impl;
 
-import java.io.IOException;
-import java.util.List;
-import java.util.Map;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertSame;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-
 import com.alongtheway.action.Action;
 import com.alongtheway.action.ActionFactory;
 import com.alongtheway.config.GameConstants;
-import com.alongtheway.domain.AssessmentEngine;
 import com.alongtheway.domain.GameSession;
 import com.alongtheway.domain.condition.ObservedCondition;
 import com.alongtheway.domain.narrative.Journal;
@@ -23,6 +13,15 @@ import com.alongtheway.domain.world.World;
 import com.alongtheway.fixture.TestNarration;
 import com.alongtheway.parser.Command;
 import com.alongtheway.parser.CommandParser;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import java.io.IOException;
+import java.util.List;
+import java.util.Map;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertSame;
 
 public class MoveActionTest {
 
@@ -60,12 +59,12 @@ public class MoveActionTest {
         world.addLocation(bookshop);
         world.addLocation(garden);
 
-        journal = new Journal();
+        journal = new Journal(Map.of());
         player = new Player("Test Player", entrance, journal);
 
         actionFactory = new ActionFactory(TestNarration.content());
         parser = new CommandParser();
-        session = new GameSession(world, player, new AssessmentEngine(List.of(), Map.of()), Map.of());
+        session = new GameSession(world, player);
     }
 
     private void go(String input) {
