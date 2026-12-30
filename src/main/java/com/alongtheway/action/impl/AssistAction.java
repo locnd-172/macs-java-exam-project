@@ -70,7 +70,7 @@ public class AssistAction implements Action {
             }
         }
 
-        session.respond(content.message(location, character, null, OBSERVED_ACTION));
+        session.respond(content.message(location, character, OBSERVED_ACTION));
         session.observe(OBSERVED_ACTION, character.getCharacterId());
     }
 }

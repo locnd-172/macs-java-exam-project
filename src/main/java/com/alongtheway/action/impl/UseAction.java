@@ -70,7 +70,7 @@ public class UseAction implements Action {
             return;
         }
 
-        session.respond(content.message(location, null, item, OBSERVED_ACTION));
+        session.respond(content.message(location, item, OBSERVED_ACTION));
         session.observe(OBSERVED_ACTION, item.getItemId());
     }
 }

@@ -14,7 +14,7 @@ public class Inventory {
     /**
      * Items currently held by the player.
      */
-    private List<Item> items;
+    private final List<Item> items;
 
     /**
      * Creates an empty inventory.

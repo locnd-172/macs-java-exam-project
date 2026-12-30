@@ -18,12 +18,12 @@ public class Character {
     /**
      * Name of the character.
      */
-    private String name;
+    private final String name;
 
     /**
      * Alternative names used to identify the character.
      */
-    private List<String> aliases = new ArrayList<>();
+    private final List<String> aliases = new ArrayList<>();
 
     /**
      * Creates a character.

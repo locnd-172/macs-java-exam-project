@@ -25,7 +25,7 @@ public class Main {
             console.start();
 
         } catch (IOException e) {
-            System.err.printf((GameConstants.Messages.STARTUP_FAILED) + "%n", e.getMessage());
+            System.err.printf((GameConstants.Messages.ERROR_STARTUP_FAILED) + "%n", e.getMessage());
         }
     }
 }

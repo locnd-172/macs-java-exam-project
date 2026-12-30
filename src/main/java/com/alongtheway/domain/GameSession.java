@@ -1,47 +1,34 @@
 package com.alongtheway.domain;
 
-import java.util.HashSet;
-import java.util.Map;
-import java.util.Set;
-
 import com.alongtheway.config.GameConstants;
-import com.alongtheway.domain.narrative.JournalEntry;
-import com.alongtheway.util.TextUtils;
 import com.alongtheway.domain.narrative.NarrativeContent;
 import com.alongtheway.domain.player.Player;
-import com.alongtheway.domain.world.Location;
 import com.alongtheway.domain.world.LocationTask;
 import com.alongtheway.domain.world.World;
+import com.alongtheway.util.TextUtils;
+
+import java.util.HashSet;
+import java.util.Set;
 
 /**
- * One play session of the game: the world, the player, the assessment engine, and the response message.
+ * One play session of the game: the world, the player, and the response message.
  */
 public class GameSession {
 
     /**
      * World containing all locations and their connections.
      */
-    private World world;
+    private final World world;
 
     /**
      * Player participating in this game session.
      */
-    private Player player;
-
-    /**
-     * Engine responsible for scoring actions and generating assessment reports.
-     */
-    private AssessmentEngine assessmentEngine;
-
-    /**
-     * Reflection entries indexed by their observed action keys.
-     */
-    private Map<String, JournalEntry> journalEntries;
+    private final Player player;
 
     /**
      * Set of the actions the player has done in this session, identified by `location/action/target`.
      */
-    private Set<String> observedActions = new HashSet<>();
+    private final Set<String> observedActions = new HashSet<>();
 
     /**
      * Message waiting to be displayed to the player.
@@ -51,21 +38,12 @@ public class GameSession {
     /**
      * Creates a game session.
      *
-     * @param world            the world
-     * @param player           the player
-     * @param assessmentEngine scores the actions and builds the report
-     * @param journalEntries   the reflection entry for each action, by key
+     * @param world  the world
+     * @param player the player
      */
-    public GameSession(
-        World world,
-        Player player,
-        AssessmentEngine assessmentEngine,
-        Map<String, JournalEntry> journalEntries
-    ) {
+    public GameSession(World world, Player player) {
         this.world = world;
         this.player = player;
-        this.assessmentEngine = assessmentEngine;
-        this.journalEntries = journalEntries;
     }
 
     /**
@@ -87,17 +65,8 @@ public class GameSession {
     }
 
     /**
-     * Returns the assessment engine.
-     *
-     * @return the assessment engine
-     */
-    public AssessmentEngine getAssessmentEngine() {
-        return assessmentEngine;
-    }
-
-    /**
      * Records an action the player did on a target in the current location.
-     * Records task progress and updates the journal when a new scoring action has an insight.
+     * Adds its journal entry, if it has one, the first time the action is done.
      *
      * @param action   the action
      * @param targetId the ID of the target (a character or an item)
@@ -106,8 +75,8 @@ public class GameSession {
         String locationId = this.player.getLocation().getLocationId();
         String key = TextUtils.key(locationId, action, targetId);
 
-        if (this.observedActions.add(key) && this.assessmentEngine.isScored(key)) {
-            updateReflection(locationId, action, targetId);
+        if (this.observedActions.add(key)) {
+            this.player.getJournal().addEntry(locationId, key);
         }
     }
 
@@ -131,53 +100,31 @@ public class GameSession {
     }
 
     /**
-     * Selects the description topic for the player's current location.
+     * Checks whether the current location has a task and it is complete.
+     *
+     * @return true if the task is complete
+     */
+    public boolean isTaskComplete() {
+        LocationTask task = this.player.getLocation().getTask();
+        return task != null && task.isComplete(this);
+    }
+
+    /**
+     * Gets the state for current location in game.
      *
      * @return `cleared` if its task is complete, otherwise `arrival`
      */
     public String locationTopic() {
-        LocationTask task = player.getLocation().getTask();
-        return task != null && task.isComplete(this) ? NarrativeContent.CLEARED : NarrativeContent.ARRIVAL;
+        return isTaskComplete() ? NarrativeContent.CLEARED : NarrativeContent.ARRIVAL;
     }
 
     /**
-     * Replaces the location's reflection when the action has an insight.
-     *
-     * @param locationId location of the action
-     * @param action     recorded action
-     * @param targetId   character or item acted on
-     */
-    private void updateReflection(String locationId, String action, String targetId) {
-        JournalEntry entry = journalEntries.get(TextUtils.key(locationId, action, targetId));
-        if (entry != null) {
-            player.getJournal().setReflection(locationId, entry);
-        }
-    }
-
-    /**
-     * Checks whether an exit task is complete, or an exit without a task has a scored action.
+     * Checks whether the player is at an exit location whose task is complete.
      *
      * @return true if the player can finish here
      */
     public boolean canFinish() {
-        Location location = this.player.getLocation();
-
-        LocationTask task = location.getTask();
-        return location.isExit()
-            && (task != null ? task.isComplete(this) : hasScoredAction(location.getLocationId()));
-    }
-
-    /**
-     * Checks whether the player has done a scored action in a location.
-     *
-     * @param locationId the location to check
-     * @return true if one of the actions done there is scored
-     */
-    private boolean hasScoredAction(String locationId) {
-        String prefix = locationId + GameConstants.Text.KEY_SEPARATOR;
-        return this.observedActions.stream()
-                                   .anyMatch(key -> key.startsWith(prefix)
-                                       && this.assessmentEngine.isScored(key));
+        return this.player.getLocation().isExit() && isTaskComplete();
     }
 
     /**

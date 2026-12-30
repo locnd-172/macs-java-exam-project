@@ -4,7 +4,6 @@ package com.alongtheway.action.impl;
 import com.alongtheway.action.Action;
 import com.alongtheway.action.ActionFactory;
 import com.alongtheway.config.GameConstants;
-import com.alongtheway.domain.AssessmentEngine;
 import com.alongtheway.domain.GameSession;
 import com.alongtheway.domain.narrative.Journal;
 import com.alongtheway.domain.player.Player;
@@ -68,7 +67,7 @@ public class TakeDropActionTest {
         square.addItem(key);
         square.addItem(book);
 
-        journal = new Journal();
+        journal = new Journal(Map.of());
 
         player = new Player(
             "Test Player",
@@ -79,7 +78,7 @@ public class TakeDropActionTest {
         actionFactory = new ActionFactory(TestNarration.content());
         parser = new CommandParser();
 
-        session = new GameSession(world, player, new AssessmentEngine(List.of(), Map.of()), Map.of());
+        session = new GameSession(world, player);
     }
 
     // ---------------- TAKE ACTION TESTS ----------------

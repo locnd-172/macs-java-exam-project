@@ -1,17 +1,11 @@
 package com.alongtheway.service;
 
-import java.io.IOException;
-import java.util.List;
-import java.util.Map;
-
 import com.alongtheway.action.Action;
 import com.alongtheway.action.ActionFactory;
 import com.alongtheway.config.GameConstants;
-import com.alongtheway.domain.AssessmentEngine;
 import com.alongtheway.domain.GameSession;
-import com.alongtheway.domain.assessment.Archetype;
+import com.alongtheway.domain.assessment.AssessmentEngine;
 import com.alongtheway.domain.narrative.Journal;
-import com.alongtheway.domain.narrative.JournalEntry;
 import com.alongtheway.domain.narrative.NarrativeContent;
 import com.alongtheway.domain.player.Player;
 import com.alongtheway.domain.world.World;
@@ -23,6 +17,9 @@ import com.alongtheway.repository.JournalRepository;
 import com.alongtheway.repository.NarrationRepository;
 import com.alongtheway.repository.ObservationRepository;
 import com.alongtheway.repository.WorldRepository;
+
+import java.io.IOException;
+import java.util.Map;
 
 /**
  * Manages the game flow, from starting a game to finishing it.
@@ -55,19 +52,14 @@ public class GameService {
     private final WorldRepository worldRepository;
 
     /**
-     * Contains the available assessment archetypes.
+     * Scores the actions and builds the report.
      */
-    private final List<Archetype> archetypes;
-
-    /**
-     * Loads the assessment observation definitions.
-     */
-    private final ObservationRepository observationRepository;
+    private final AssessmentEngine assessmentEngine;
 
     /**
      * Contains the journal entries available in the game.
      */
-    private final Map<String, JournalEntry> journalEntries;
+    private final Map<String, String> journalEntries;
 
     /**
      * Provides the introduction, ending, and narrative responses.
@@ -96,9 +88,11 @@ public class GameService {
      */
     public GameService() throws IOException {
         this.worldRepository = new WorldRepository();
-        this.archetypes = new ArchetypeRepository().load();
         this.content = new NarrationRepository().load();
-        this.observationRepository = new ObservationRepository();
+        this.assessmentEngine = new AssessmentEngine(
+            new ArchetypeRepository().load(),
+            new ObservationRepository().load()
+        );
         this.journalEntries = new JournalRepository().load();
         this.actionFactory = new ActionFactory(this.content);
     }
@@ -132,7 +126,7 @@ public class GameService {
             case AWAITING_NAME -> handleStart(input);
             case IN_PROGRESS -> handleCommand(input);
             case FINISHED -> enterNextState(State.NO_GAME);
-            case NO_GAME -> GameConstants.Messages.UNKNOWN_INPUT;
+            case NO_GAME -> GameConstants.Messages.ERROR_UNKNOWN_INPUT;
         };
 
         return fillPlaceholders(text);
@@ -176,7 +170,7 @@ public class GameService {
 
         Action action = this.actionFactory.create(command);
         if (action == null) {
-            return GameConstants.Messages.UNKNOWN_INPUT;
+            return GameConstants.Messages.ERROR_UNKNOWN_INPUT;
         }
 
         action.execute(this.session);
@@ -202,12 +196,12 @@ public class GameService {
         this.state = next;
 
         return switch (next) {
-            case AWAITING_NAME -> GameConstants.Messages.ASK_NAME;
+            case AWAITING_NAME -> GameConstants.Messages.GAME_ASK_NAME;
             case IN_PROGRESS -> startGame();
             case FINISHED -> endGame();
             case NO_GAME -> {
                 this.session = null;
-                yield GameConstants.Messages.LEFT_GAME;
+                yield GameConstants.Messages.GAME_LEAVE;
             }
         };
     }
@@ -223,17 +217,12 @@ public class GameService {
         Player player = new Player(
             this.playerName,
             world.getStartingLocation(),
-            new Journal()
+            new Journal(this.journalEntries)
         );
 
-        AssessmentEngine assessment = new AssessmentEngine(
-            this.archetypes,
-            this.observationRepository.load()
-        );
+        this.session = new GameSession(world, player);
 
-        this.session = new GameSession(world, player, assessment, this.journalEntries);
-
-        return GameConstants.Messages.GREETING
+        return GameConstants.Messages.GAME_GREETING
             + GameConstants.Text.NEW_LINE
             + this.content.getIntro();
     }
@@ -247,13 +236,13 @@ public class GameService {
         return this.content.getEnding()
             + GameConstants.Text.NEW_LINE
             + GameConstants.Text.NEW_LINE
-            + GameConstants.Messages.JOURNAL_REFLECTION_INTRO
+            + GameConstants.Messages.JOURNAL_INTRO
             + GameConstants.Text.NEW_LINE
             + this.session.getPlayer().getJournal().toDisplayString()
             + GameConstants.Text.NEW_LINE
             + GameConstants.Text.NEW_LINE
-            + this.session.getAssessmentEngine().report(this.session.getObservedActions()).toDisplayString()
+            + this.assessmentEngine.report(this.session.getObservedActions()).toDisplayString()
             + GameConstants.Text.NEW_LINE
-            + GameConstants.Messages.FINISH_PROMPT;
+            + GameConstants.Messages.GAME_FINISH_PROMPT;
     }
 }

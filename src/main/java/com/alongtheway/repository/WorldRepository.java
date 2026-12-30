@@ -1,25 +1,24 @@
 package com.alongtheway.repository;
 
-import java.io.IOException;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
-
 import com.alongtheway.config.GameConstants;
 import com.alongtheway.domain.condition.Condition;
 import com.alongtheway.domain.condition.ObservedCondition;
 import com.alongtheway.domain.condition.TaskCompletedCondition;
-import com.alongtheway.util.TextUtils;
 import com.alongtheway.domain.world.Character;
 import com.alongtheway.domain.world.Direction;
 import com.alongtheway.domain.world.Item;
 import com.alongtheway.domain.world.Location;
 import com.alongtheway.domain.world.LocationTask;
 import com.alongtheway.domain.world.World;
-import static com.alongtheway.repository.JsonUtils.bool;
-import static com.alongtheway.repository.JsonUtils.text;
-import static com.alongtheway.repository.JsonUtils.texts;
+import com.alongtheway.util.TextUtils;
 import com.fasterxml.jackson.databind.JsonNode;
+
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+
+import static com.alongtheway.repository.JsonUtils.*;
 
 /**
  * Loads the game world, including its locations, characters, items, and links.
@@ -50,7 +49,6 @@ public class WorldRepository {
     private static final String TASK = "task";
     private static final String CHARACTER = "character";
     private static final String RESOLVES = "resolves";
-    private static final String TASK_REQUIRES = "requires";
 
     /**
      * Reads the world file.
@@ -94,8 +92,9 @@ public class WorldRepository {
      * @return the starting location, or null
      */
     private Location findStartingLocation(World world) {
-        return world.getLocations().values().stream()
-                    .filter(loc -> loc.isStart())
+        return world.getLocations().values()
+                    .stream()
+                    .filter(Location::isStart)
                     .findFirst()
                     .orElse(null);
     }
@@ -131,14 +130,14 @@ public class WorldRepository {
      * Adds task to a location.
      *
      * @param location the location to update
-     * @param task the task configuration
+     * @param task     the task configuration
      */
     private void addLocationTask(Location location, JsonNode task) {
         if (task.isObject()) {
             location.setTask(new LocationTask(
                 text(task, CHARACTER),
                 keys(location, task.path(RESOLVES)),
-                keys(location, task.path(TASK_REQUIRES))
+                keys(location, task.path(REQUIRES))
             ));
         }
     }

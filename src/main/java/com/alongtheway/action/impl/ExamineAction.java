@@ -52,23 +52,18 @@ public class ExamineAction implements Action {
             || target.isBlank()
             || GameConstants.Commands.EXAMINE_LOCATION_TARGETS.contains(TextUtils.normalize(target))
         ) {
-            session.respond(content.message(location, null, null, session.locationTopic()));
+            session.respond(content.message(location, session.locationTopic()));
             return;
         }
 
-        // examine item in a location
-        Item item = location.findItem(target);
-        if (item != null) {
-            session.respond(content.message(location, null, item, null));
-            session.observe(OBSERVED_ACTION, item.getItemId());
-            return;
-        }
-
-        // examine item in player's inventory
+        // examine item in a location or in player's inventory
         Inventory inventory = session.getPlayer().getInventory();
-        item = inventory.findItem(target);
+        Item item = location.findItem(target);
+        if (item == null) {
+            item = inventory.findItem(target);
+        }
         if (item != null) {
-            session.respond(content.message(location, null, item, null));
+            session.respond(content.message(location, item, null));
             session.observe(OBSERVED_ACTION, item.getItemId());
             return;
         }
@@ -76,7 +71,7 @@ public class ExamineAction implements Action {
         // examine a character
         Character character = location.findCharacter(target);
         if (character != null) {
-            session.respond(content.message(location, character, null, null));
+            session.respond(content.message(location, character, null));
             session.observe(OBSERVED_ACTION, character.getCharacterId());
             return;
         }

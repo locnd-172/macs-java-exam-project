@@ -1,0 +1,83 @@
+{
+  "pickup/talk/daniel": {
+    "EMPATHY": 4,
+    "SOCIABILITY": 3,
+    "RESPONSIBILITY": 2
+  },
+  "pickup/take/compass": {
+    "CAUTION": 4,
+    "INDEPENDENCE": 3,
+    "RESPONSIBILITY": 2
+  },
+  "pickup/take/whistle": {
+    "ASSERTIVENESS": 4,
+    "SOCIABILITY": 3
+  },
+  "pickup/take/binoculars": {
+    "CURIOSITY": 4,
+    "INDEPENDENCE": 3
+  },
+  "pickup/take/thermos": {
+    "RESPONSIBILITY": 4,
+    "CAUTION": 3
+  },
+  "crossroads/talk/emma": {
+    "SOCIABILITY": 4,
+    "ASSERTIVENESS": 4,
+    "RESPONSIBILITY": 2
+  },
+  "crossroads/examine/reports": {
+    "CURIOSITY": 4,
+    "CAUTION": 3,
+    "RESPONSIBILITY": 2
+  },
+  "crossroads/examine/tracks": {
+    "OPENNESS": 4,
+    "INDEPENDENCE": 3
+  },
+  "crossroads/use/compass": {
+    "INDEPENDENCE": 4,
+    "CAUTION": 4
+  },
+  "forest/examine/landing": {
+    "CURIOSITY": 4,
+    "OPENNESS": 3
+  },
+  "forest/examine/stream": {
+    "CAUTION": 4,
+    "CURIOSITY": 3
+  },
+  "rocks/examine/fallen-tree": {
+    "CAUTION": 4,
+    "CURIOSITY": 3
+  },
+  "rocks/examine/survey-book": {
+    "CURIOSITY": 4,
+    "CAUTION": 4
+  },
+  "rocks/examine/white-markers": {
+    "OPENNESS": 4,
+    "INDEPENDENCE": 3
+  },
+  "station/talk/andy": {
+    "EMPATHY": 4,
+    "SOCIABILITY": 3
+  },
+  "station/examine/logbook": {
+    "EMPATHY": 3,
+    "CURIOSITY": 4
+  },
+  "station/examine/bookshelves": {
+    "INDEPENDENCE": 3,
+    "OPENNESS": 3
+  },
+  "station/assist/andy": {
+    "RESPONSIBILITY": 4,
+    "EMPATHY": 3,
+    "ASSERTIVENESS": 2
+  },
+  "station/examine/blue-mug": {
+    "CURIOSITY": 3,
+    "CAUTION": 3
+  }
+}

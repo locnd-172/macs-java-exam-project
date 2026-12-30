@@ -7,6 +7,7 @@ import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
 import java.util.List;
+import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -43,8 +44,8 @@ class JsonUtilsTest {
     }
 
     @Test
-    void readsTextMapInFileOrder() {
-        assertEquals(List.of("b", "a"), List.copyOf(JsonUtils.textMap(node.path("responses")).keySet()));
+    void readsTextMap() {
+        assertEquals(Map.of("b", "2", "a", "1"), JsonUtils.textMap(node.path("responses")));
         assertTrue(JsonUtils.textMap(node.path("missing")).isEmpty());
     }
 

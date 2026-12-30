@@ -1,16 +1,20 @@
 package com.alongtheway;
 
+import com.alongtheway.config.GameConstants;
+import com.alongtheway.service.GameMenu;
+
 import java.io.InputStream;
 import java.io.PrintStream;
 import java.util.Scanner;
-
-import com.alongtheway.config.GameConstants;
-import com.alongtheway.service.GameMenu;
 
 /**
  * Handles console input and output for the game.
  */
 public class GameConsole {
+
+    /**
+     * Maximum number of characters in a line before wrapping.
+     */
     private static final int LINE_WIDTH = 120;
 
     /**
@@ -45,16 +49,16 @@ public class GameConsole {
      * Starts the console loop and handles the player's input.
      */
     public void start() {
-        printMessage(String.format(GameConstants.Messages.WELCOME, GameConstants.Defaults.GAME_TITLE));
-        printMessage(GameConstants.Messages.MENU_INTRO);
+        printMessage(String.format(GameConstants.Messages.GAME_WELCOME, GameConstants.Defaults.GAME_TITLE));
+        printMessage(GameConstants.Messages.GAME_MENU_INTRO);
 
         while (this.gameMenu.isRunning()) {
             if (this.gameMenu.isInMenu()) {
                 this.output.println();
-                printMessage(GameConstants.Messages.MENU);
+                printMessage(GameConstants.Messages.GAME_MENU);
             }
 
-            this.output.print(GameConstants.Messages.PROMPT);
+            this.output.print(GameConstants.Messages.GAME_PROMPT);
             if (!this.input.hasNextLine())
                 break;
 
@@ -65,7 +69,7 @@ public class GameConsole {
 
     /**
      * Prints game message with long lines wrapped.
-     * 
+     *
      * @param message the message to print
      */
     private void printMessage(String message) {

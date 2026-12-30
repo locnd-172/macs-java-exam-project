@@ -47,10 +47,10 @@ public class GameMenu {
 
         if (option == MenuOption.QUIT) {
             this.running = false;
-            return GameConstants.Messages.GOODBYE;
+            return GameConstants.Messages.GAME_GOODBYE;
         }
 
-        return GameConstants.Messages.MENU_UNKNOWN;
+        return GameConstants.Messages.ERROR_MENU_UNKNOWN;
     }
 
     /**

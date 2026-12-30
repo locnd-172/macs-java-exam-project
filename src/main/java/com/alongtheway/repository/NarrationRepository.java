@@ -1,17 +1,16 @@
 package com.alongtheway.repository;
 
-import java.io.IOException;
-import java.util.LinkedHashMap;
-import java.util.Map;
-
 import com.alongtheway.config.GameConstants;
-import com.alongtheway.util.TextUtils;
 import com.alongtheway.domain.narrative.NarrativeContent;
+import com.alongtheway.util.TextUtils;
+import com.fasterxml.jackson.databind.JsonNode;
+
+import java.io.IOException;
+import java.util.HashMap;
+import java.util.Map;
 
 import static com.alongtheway.repository.JsonUtils.text;
 import static com.alongtheway.repository.JsonUtils.textMap;
-
-import com.fasterxml.jackson.databind.JsonNode;
 
 /**
  * Loads the introduction and narrative responses from the world JSON file.
@@ -27,6 +26,7 @@ public class NarrationRepository {
     private static final String ITEMS = "items";
     private static final String ID = "id";
     private static final String RESPONSES = "responses";
+
     /**
      * Root node containing the world data loaded from JSON.
      */
@@ -57,9 +57,9 @@ public class NarrationRepository {
      * @return the narration
      */
     public NarrativeContent load() {
-        Map<String, Map<String, String>> locations = new LinkedHashMap<>();
-        Map<String, Map<String, String>> characters = new LinkedHashMap<>();
-        Map<String, Map<String, String>> items = new LinkedHashMap<>();
+        Map<String, Map<String, String>> locations = new HashMap<>();
+        Map<String, Map<String, String>> characters = new HashMap<>();
+        Map<String, Map<String, String>> items = new HashMap<>();
 
         for (JsonNode locationNode : root.path(LOCATIONS)) {
             String locationId = text(locationNode, ID);

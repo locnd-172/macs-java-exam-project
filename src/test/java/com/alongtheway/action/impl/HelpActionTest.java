@@ -2,7 +2,6 @@ package com.alongtheway.action.impl;
 
 import com.alongtheway.action.ActionFactory;
 import com.alongtheway.config.GameConstants;
-import com.alongtheway.domain.AssessmentEngine;
 import com.alongtheway.domain.GameSession;
 import com.alongtheway.domain.narrative.Journal;
 import com.alongtheway.domain.player.Player;
@@ -26,9 +25,7 @@ class HelpActionTest {
         world.addLocation(square);
         GameSession session = new GameSession(
             world,
-            new Player("Test Player", square, new Journal()),
-            new AssessmentEngine(List.of(), Map.of()),
-            Map.of()
+            new Player("Test Player", square, new Journal(Map.of()))
         );
 
         new ActionFactory(TestNarration.content()).create(new CommandParser().parse("help")).execute(session);

@@ -71,12 +71,12 @@ public class MoveAction implements Action {
         }
 
         if (!link.isOpen(session)) {
-            session.respond(content.message(current, null, null, NarrativeContent.BLOCKED));
+            session.respond(content.message(current, NarrativeContent.BLOCKED));
             return;
         }
 
         player.setLocation(destination);
-        session.respond(content.message(destination, null, null, session.locationTopic()));
+        session.respond(content.message(destination, session.locationTopic()));
     }
 
     /**

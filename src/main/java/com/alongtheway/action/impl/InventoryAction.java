@@ -6,7 +6,7 @@ import com.alongtheway.domain.GameSession;
 import com.alongtheway.domain.player.Inventory;
 import com.alongtheway.domain.world.Item;
 
-import java.util.stream.Collectors;
+import static java.util.stream.Collectors.joining;
 
 /**
  * Lists the items the player is carrying.
@@ -31,7 +31,7 @@ public class InventoryAction implements Action {
         String names = inventory.getItems()
                                 .stream()
                                 .map(Item::getName)
-                                .collect(Collectors.joining(GameConstants.Text.LIST_SEPARATOR));
+                                .collect(joining(GameConstants.Text.LIST_SEPARATOR));
 
         session.respond(String.format(GameConstants.Messages.INVENTORY_LIST, names));
     }

@@ -49,6 +49,7 @@ AlongTheWay/
 │   │   └── resources/narrative/
 │   │       ├── archetypes.json
 │   │       ├── journals.json
+│   │       ├── observations.json
 │   │       └── world.json
 │   └── test/java/com/alongtheway/
 └── pom.xml

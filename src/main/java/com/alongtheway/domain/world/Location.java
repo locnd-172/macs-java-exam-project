@@ -1,16 +1,16 @@
 package com.alongtheway.domain.world;
 
+import com.alongtheway.domain.condition.Condition;
+import com.alongtheway.util.TextUtils;
+
 import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 
-import com.alongtheway.domain.condition.Condition;
-import com.alongtheway.util.TextUtils;
-
 /**
  * Represents a location in the game.
- * Stores its details, exits, characters, and items.
+ * Stores its details, links, characters, and items.
  */
 public class Location {
 
@@ -22,27 +22,27 @@ public class Location {
     /**
      * Name of the location.
      */
-    private String name;
+    private final String name;
 
     /**
      * Alternative names used to identify the location.
      */
-    private List<String> aliases = new ArrayList<>();
+    private final List<String> aliases = new ArrayList<>();
 
     /**
      * Links to other locations, one in each direction.
      */
-    private Map<Direction, Link> links = new EnumMap<>(Direction.class);
+    private final Map<Direction, Link> links = new EnumMap<>(Direction.class);
 
     /**
      * Characters currently present at this location.
      */
-    private List<Character> characters = new ArrayList<>();
+    private final List<Character> characters = new ArrayList<>();
 
     /**
      * Items currently available at this location.
      */
-    private List<Item> items = new ArrayList<>();
+    private final List<Item> items = new ArrayList<>();
 
     /**
      * Indicates whether this is the starting location of the game.
@@ -184,14 +184,13 @@ public class Location {
      * Removes an item from this location.
      *
      * @param item the item to remove
-     * @return true if the item was removed, otherwise false
      */
-    public boolean removeItem(Item item) {
+    public void removeItem(Item item) {
         if (item == null) {
-            return false;
+            return;
         }
 
-        return items.remove(item);
+        items.remove(item);
     }
 
     /**

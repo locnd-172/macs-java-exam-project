@@ -1,40 +1,33 @@
 package com.alongtheway.repository;
 
-import java.io.IOException;
-import java.util.ArrayList;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
-
 import com.alongtheway.config.GameConstants;
-import com.alongtheway.config.enums.AssessmentDimension;
-import com.alongtheway.domain.assessment.Dimension;
-import com.alongtheway.util.TextUtils;
-import static com.alongtheway.repository.JsonUtils.text;
+import com.alongtheway.domain.assessment.AssessmentDimension;
 import com.fasterxml.jackson.databind.JsonNode;
 
+import java.io.IOException;
+import java.util.EnumMap;
+import java.util.HashMap;
+import java.util.Map;
+
 /**
- * Loads assessment observation definitions from the world JSON file.
+ * Loads assessment observations from a JSON file.
  *
  * <p>Reads the JSON with the external library Jackson.
  */
 public class ObservationRepository {
 
-    private static final String LOCATIONS = "locations";
-    private static final String ID = "id";
-    private static final String OBSERVATIONS = "observations";
     /**
-     * Root node containing the world data loaded from JSON.
+     * Root node containing the observation data loaded from JSON.
      */
     private final JsonNode root;
 
     /**
-     * Reads the world file which also contains the observations.
+     * Reads the observation file.
      *
      * @throws IOException if the file is missing or is not valid JSON
      */
     public ObservationRepository() throws IOException {
-        this(GameConstants.Resources.WORLD);
+        this(GameConstants.Resources.OBSERVATIONS);
     }
 
     /**
@@ -48,27 +41,37 @@ public class ObservationRepository {
     }
 
     /**
-     * Builds the observation definitions of the locations.
+     * Builds the observations.
      *
-     * @return the definitions by the key `location/action/target`
+     * @return the observations by the key `location/action/target`
      */
-    public Map<String, List<Dimension>> load() {
-        Map<String, List<Dimension>> definitions = new LinkedHashMap<>();
+    public Map<String, Map<AssessmentDimension, Integer>> load() {
+        Map<String, Map<AssessmentDimension, Integer>> observations = new HashMap<>();
 
-        for (JsonNode locationNode : this.root.path(LOCATIONS)) {
-            String locationId = text(locationNode, ID);
-            for (Map.Entry<String, JsonNode> observation : locationNode.path(OBSERVATIONS).properties()) {
-                List<Dimension> dimensions = new ArrayList<>();
-                for (Map.Entry<String, JsonNode> dimension : observation.getValue().properties()) {
-                    dimensions.add(new Dimension(
-                        AssessmentDimension.valueOf(dimension.getKey()),
-                        dimension.getValue().asInt()
-                    ));
-                }
-                definitions.put(TextUtils.key(locationId, observation.getKey()), dimensions);
-            }
+        for (Map.Entry<String, JsonNode> entry : this.root.properties()) {
+            String observationKey = entry.getKey();
+            Map<AssessmentDimension, Integer> dimensions = readDimensions(entry.getValue());
+
+            observations.put(observationKey, dimensions);
         }
 
-        return definitions;
+        return observations;
+    }
+
+    /**
+     * Reads value of each dimension in an observation.
+     *
+     * @param node the JSON object of the observation
+     * @return the value of each dimension
+     */
+    private Map<AssessmentDimension, Integer> readDimensions(JsonNode node) {
+        Map<AssessmentDimension, Integer> dimensions = new EnumMap<>(AssessmentDimension.class);
+
+        for (Map.Entry<String, JsonNode> entry : node.properties()) {
+            AssessmentDimension dimension = AssessmentDimension.valueOf(entry.getKey());
+            dimensions.put(dimension, entry.getValue().asInt());
+        }
+
+        return dimensions;
     }
 }

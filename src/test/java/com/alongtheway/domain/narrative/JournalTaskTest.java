@@ -3,16 +3,19 @@ package com.alongtheway.domain.narrative;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.*;
+import java.util.Map;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * Tests the Journal and JournalEntry classes.
+ * Tests the Journal class.
  */
 class JournalTaskTest {
 
     private Journal journal;
-    private JournalEntry cafeEntry;
-    private JournalEntry gardenerEntry;
+    private String cafeEntry;
+    private String gardenerEntry;
 
     /**
      * Creates the objects needed for each test.
@@ -20,26 +23,20 @@ class JournalTaskTest {
     @BeforeEach
     void setUp() {
 
-        journal = new Journal();
+        cafeEntry = "Sometimes a small conversation can change someone's day.";
 
-        cafeEntry = new JournalEntry("Sometimes a small conversation can change someone's day.");
+        gardenerEntry = "Taking care of something requires patience.";
 
-        gardenerEntry = new JournalEntry("Taking care of something requires patience.");
-    }
-
-    @Test
-    void journalEntryStoresContentCorrectly() {
-
-        assertEquals("Sometimes a small conversation can change someone's day.", cafeEntry.getContent());
+        journal = new Journal(Map.of("cafe/help/emma", cafeEntry, "garden/help/liam", gardenerEntry));
     }
 
     @Test
     void journalCanRetrieveAddedEntries() {
 
-        journal.setReflection("cafe", cafeEntry);
-        journal.setReflection("garden", gardenerEntry);
+        journal.addEntry("cafe", "cafe/help/emma");
+        journal.addEntry("garden", "garden/help/liam");
 
-        assertEquals(cafeEntry.getContent() + "\n" + gardenerEntry.getContent(), journal.toDisplayString());
+        assertEquals(cafeEntry + "\n" + gardenerEntry, journal.toDisplayString());
     }
 
     @Test
@@ -51,8 +48,8 @@ class JournalTaskTest {
     @Test
     void journalDisplaysAllEntries() {
 
-        journal.setReflection("cafe", cafeEntry);
-        journal.setReflection("garden", gardenerEntry);
+        journal.addEntry("cafe", "cafe/help/emma");
+        journal.addEntry("garden", "garden/help/liam");
 
         String result = journal.toDisplayString();
 

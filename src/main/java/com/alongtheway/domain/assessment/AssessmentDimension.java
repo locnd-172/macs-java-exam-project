@@ -1,4 +1,4 @@
-package com.alongtheway.config.enums;
+package com.alongtheway.domain.assessment;
 
 /**
  * The personality traits to measure the player's choices.
