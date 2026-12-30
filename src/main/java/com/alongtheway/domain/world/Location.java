@@ -10,7 +10,7 @@ import com.alongtheway.util.TextUtils;
 
 /**
  * Represents a location in the game.
- * Stores its details, exits, characters, and items.
+ * Stores its details, links, characters, and items.
  */
 public class Location {
 

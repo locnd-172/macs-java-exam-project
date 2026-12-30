@@ -66,7 +66,7 @@ public class GameSession {
 
     /**
      * Records an action the player did on a target in the current location.
-     * Records task progress and updates the journal when a new scoring action has an insight.
+     * Adds its journal entry, if it has one, the first time the action is done.
      *
      * @param action   the action
      * @param targetId the ID of the target (a character or an item)
@@ -119,7 +119,7 @@ public class GameSession {
     }
 
     /**
-     * Checks whether an exit task is complete, or an exit without a task has a scored action.
+     * Checks whether the player is at an exit location whose task is complete.
      *
      * @return true if the player can finish here
      */
