@@ -1,4 +1,4 @@
-package com.alongtheway.domain;
+package com.alongtheway.domain.assessment;
 
 import java.util.ArrayList;
 import java.util.EnumMap;
@@ -7,10 +7,6 @@ import java.util.Map;
 import java.util.Set;
 
 import com.alongtheway.config.GameConstants;
-import com.alongtheway.domain.assessment.Archetype;
-import com.alongtheway.domain.assessment.AssessmentDimension;
-import com.alongtheway.domain.assessment.AssessmentReport;
-import com.alongtheway.domain.assessment.Dimension;
 
 /**
  * Calculates the dimension scores and the archetype from the actions the player did.

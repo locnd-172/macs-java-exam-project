@@ -6,7 +6,7 @@ import java.util.Map;
 import com.alongtheway.action.Action;
 import com.alongtheway.action.ActionFactory;
 import com.alongtheway.config.GameConstants;
-import com.alongtheway.domain.AssessmentEngine;
+import com.alongtheway.domain.assessment.AssessmentEngine;
 import com.alongtheway.domain.GameSession;
 import com.alongtheway.domain.narrative.Journal;
 import com.alongtheway.domain.narrative.NarrativeContent;
