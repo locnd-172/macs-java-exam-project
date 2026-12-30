@@ -7,8 +7,8 @@ import java.util.Map;
 import java.util.Set;
 
 import com.alongtheway.config.GameConstants;
-import com.alongtheway.config.enums.AssessmentDimension;
 import com.alongtheway.domain.assessment.Archetype;
+import com.alongtheway.domain.assessment.AssessmentDimension;
 import com.alongtheway.domain.assessment.AssessmentReport;
 import com.alongtheway.domain.assessment.Dimension;
 
@@ -42,22 +42,23 @@ public class AssessmentEngine {
     }
 
     /**
-     * Checks whether an action counts for the assessment.
-     *
-     * @param key the key of the action - `location/action/target`
-     * @return true if the action has scoring dimensions
-     */
-    public boolean isScored(String key) {
-        return !observations.getOrDefault(key, List.of()).isEmpty();
-    }
-
-    /**
      * Generates an assessment report from the actions the player did.
      *
      * @param observedActions the keys of the actions, as `location/action/target`
      * @return the player's assessment report
      */
     public AssessmentReport report(Set<String> observedActions) {
+        Map<AssessmentDimension, Double> scores = calculateScores(observedActions);
+        return new AssessmentReport(matchArchetype(scores), scores);
+    }
+
+    /**
+     * Calculates the score of each dimension from the actions the player did.
+     *
+     * @param observedActions the keys of the actions, as `location/action/target`
+     * @return the score of each dimension that has a value
+     */
+    private Map<AssessmentDimension, Double> calculateScores(Set<String> observedActions) {
         Map<AssessmentDimension, List<Integer>> values = new EnumMap<>(AssessmentDimension.class);
 
         for (String key : observedActions) {
@@ -76,7 +77,7 @@ public class AssessmentEngine {
             );
         }
 
-        return new AssessmentReport(matchArchetype(scores), scores);
+        return scores;
     }
 
     /**

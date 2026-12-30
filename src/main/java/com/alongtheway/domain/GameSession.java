@@ -5,12 +5,10 @@ import java.util.Map;
 import java.util.Set;
 
 import com.alongtheway.config.GameConstants;
-import com.alongtheway.domain.assessment.AssessmentReport;
 import com.alongtheway.domain.narrative.JournalEntry;
 import com.alongtheway.util.TextUtils;
 import com.alongtheway.domain.narrative.NarrativeContent;
 import com.alongtheway.domain.player.Player;
-import com.alongtheway.domain.world.Location;
 import com.alongtheway.domain.world.LocationTask;
 import com.alongtheway.domain.world.World;
 
@@ -28,11 +26,6 @@ public class GameSession {
      * Player participating in this game session.
      */
     private Player player;
-
-    /**
-     * Engine responsible for scoring actions and generating assessment reports.
-     */
-    private AssessmentEngine assessmentEngine;
 
     /**
      * Journal entries indexed by their observed action keys.
@@ -54,18 +47,15 @@ public class GameSession {
      *
      * @param world            the world
      * @param player           the player
-     * @param assessmentEngine scores the actions and builds the report
      * @param journalEntries   the journal entry for each action, by key
      */
     public GameSession(
         World world,
         Player player,
-        AssessmentEngine assessmentEngine,
         Map<String, JournalEntry> journalEntries
     ) {
         this.world = world;
         this.player = player;
-        this.assessmentEngine = assessmentEngine;
         this.journalEntries = journalEntries;
     }
 
@@ -88,15 +78,6 @@ public class GameSession {
     }
 
     /**
-     * Builds the assessment report from the actions done so far.
-     *
-     * @return the report
-     */
-    public AssessmentReport report() {
-        return this.assessmentEngine.report(getObservedActions());
-    }
-
-    /**
      * Records an action the player did on a target in the current location.
      * Records task progress and updates the journal when a new scoring action has an insight.
      *
@@ -107,7 +88,7 @@ public class GameSession {
         String locationId = this.player.getLocation().getLocationId();
         String key = TextUtils.key(locationId, action, targetId);
 
-        if (this.observedActions.add(key) && this.assessmentEngine.isScored(key)) {
+        if (this.observedActions.add(key)) {
             JournalEntry entry = this.journalEntries.get(key);
             if (entry != null) {
                 this.player.getJournal().addJournalEntry(locationId, entry);
@@ -159,24 +140,7 @@ public class GameSession {
      * @return true if the player can finish here
      */
     public boolean canFinish() {
-        Location location = this.player.getLocation();
-
-        LocationTask task = location.getTask();
-        return location.isExit()
-            && (task != null ? isTaskComplete() : hasScoredAction(location.getLocationId()));
-    }
-
-    /**
-     * Checks whether the player has done a scored action in a location.
-     *
-     * @param locationId the location to check
-     * @return true if one of the actions done there is scored
-     */
-    private boolean hasScoredAction(String locationId) {
-        String prefix = locationId + GameConstants.Text.KEY_SEPARATOR;
-        return this.observedActions.stream()
-                                   .anyMatch(key -> key.startsWith(prefix)
-                                       && this.assessmentEngine.isScored(key));
+        return this.player.getLocation().isExit() && isTaskComplete();
     }
 
     /**

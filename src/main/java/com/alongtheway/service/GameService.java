@@ -1,7 +1,6 @@
 package com.alongtheway.service;
 
 import java.io.IOException;
-import java.util.List;
 import java.util.Map;
 
 import com.alongtheway.action.Action;
@@ -9,7 +8,6 @@ import com.alongtheway.action.ActionFactory;
 import com.alongtheway.config.GameConstants;
 import com.alongtheway.domain.AssessmentEngine;
 import com.alongtheway.domain.GameSession;
-import com.alongtheway.domain.assessment.Archetype;
 import com.alongtheway.domain.narrative.Journal;
 import com.alongtheway.domain.narrative.JournalEntry;
 import com.alongtheway.domain.narrative.NarrativeContent;
@@ -55,14 +53,9 @@ public class GameService {
     private final WorldRepository worldRepository;
 
     /**
-     * Contains the available assessment archetypes.
+     * Scores the actions and builds the report.
      */
-    private final List<Archetype> archetypes;
-
-    /**
-     * Loads the assessment observation definitions.
-     */
-    private final ObservationRepository observationRepository;
+    private final AssessmentEngine assessmentEngine;
 
     /**
      * Contains the journal entries available in the game.
@@ -96,9 +89,11 @@ public class GameService {
      */
     public GameService() throws IOException {
         this.worldRepository = new WorldRepository();
-        this.archetypes = new ArchetypeRepository().load();
         this.content = new NarrationRepository().load();
-        this.observationRepository = new ObservationRepository();
+        this.assessmentEngine = new AssessmentEngine(
+            new ArchetypeRepository().load(),
+            new ObservationRepository().load()
+        );
         this.journalEntries = new JournalRepository().load();
         this.actionFactory = new ActionFactory(this.content);
     }
@@ -226,12 +221,7 @@ public class GameService {
             new Journal()
         );
 
-        AssessmentEngine assessment = new AssessmentEngine(
-            this.archetypes,
-            this.observationRepository.load()
-        );
-
-        this.session = new GameSession(world, player, assessment, this.journalEntries);
+        this.session = new GameSession(world, player, this.journalEntries);
 
         return GameConstants.Messages.GREETING
             + GameConstants.Text.NEW_LINE
@@ -252,7 +242,7 @@ public class GameService {
             + this.session.getPlayer().getJournal().toDisplayString()
             + GameConstants.Text.NEW_LINE
             + GameConstants.Text.NEW_LINE
-            + this.session.report().toDisplayString()
+            + this.assessmentEngine.report(this.session.getObservedActions()).toDisplayString()
             + GameConstants.Text.NEW_LINE
             + GameConstants.Messages.FINISH_PROMPT;
     }
