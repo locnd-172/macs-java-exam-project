@@ -55,6 +55,11 @@ public class Archetype {
 
     /**
      * Calculates the weighted average of scores.
+     * <p>
+     * Example:
+     * weights 3, 8, 6
+     * scores 50, 100, 100
+     * -> (3*50 + 8*100 + 6*100) / (3+8+6) = 91.2
      *
      * @param scores the score of each dimension
      * @return the match, from 0 to MAX_SCORE

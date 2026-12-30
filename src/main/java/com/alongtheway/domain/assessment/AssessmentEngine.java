@@ -26,7 +26,7 @@ public class AssessmentEngine {
     /**
      * Creates an engine from the available archetypes and observations.
      *
-     * @param archetypes archetypes to compare with the player's scores
+     * @param archetypes      archetypes to compare with the player's scores
      * @param allObservations observations indexed by location/action/target
      */
     public AssessmentEngine(
@@ -39,6 +39,9 @@ public class AssessmentEngine {
 
     /**
      * Generates an assessment report from the actions the player did.
+     * <p>
+     * Flows:
+     * observed actions -> scores -> match archetype -> report
      *
      * @param observedActions the keys of the actions, as `location/action/target`
      * @return the player's assessment report
@@ -50,30 +53,49 @@ public class AssessmentEngine {
 
     /**
      * Calculates the score of each dimension from the actions the player did.
+     * <p>
+     * Example:
+     * SOCIABILITY [3, 4] -> 87.5, OPENNESS [] -> no score
      *
      * @param observedActions the keys of the actions, as `location/action/target`
      * @return the score of each dimension that has a value
      */
     private Map<AssessmentDimension, Double> calculateScores(Set<String> observedActions) {
-        Map<AssessmentDimension, List<Integer>> values = new EnumMap<>(AssessmentDimension.class);
+        Map<AssessmentDimension, Double> scores = new EnumMap<>(AssessmentDimension.class);
 
-        for (String key : observedActions) {
-            Map<AssessmentDimension, Integer> observation = this.allObservations.getOrDefault(key, Map.of());
-            for (Map.Entry<AssessmentDimension, Integer> value : observation.entrySet()) {
-                values.computeIfAbsent(value.getKey(), k -> new ArrayList<>())
-                      .add(value.getValue());
+        for (AssessmentDimension dimension : AssessmentDimension.values()) {
+            List<Integer> values = findValues(dimension, observedActions);
+            if (!values.isEmpty()) {
+                double score = calculateDimensionScore(values);
+                scores.put(dimension, score);
             }
         }
 
-        Map<AssessmentDimension, Double> scores = new EnumMap<>(AssessmentDimension.class);
-        for (Map.Entry<AssessmentDimension, List<Integer>> entry : values.entrySet()) {
-            scores.put(
-                entry.getKey(),
-                calculateDimensionScore(entry.getValue())
-            );
+        return scores;
+    }
+
+    /**
+     * Finds the values that the observed actions give to a dimension.
+     * <p>
+     * Example:
+     * SOCIABILITY: talk/daniel 3, take/compass none, talk/emma 4
+     * -> [3, 4]
+     *
+     * @param dimension       the dimension
+     * @param observedActions the keys of the actions, as `location/action/target`
+     * @return the values, empty if no action has one
+     */
+    private List<Integer> findValues(AssessmentDimension dimension, Set<String> observedActions) {
+        List<Integer> values = new ArrayList<>();
+
+        for (String key : observedActions) {
+            Map<AssessmentDimension, Integer> observation = this.allObservations.getOrDefault(key, Map.of());
+            if (observation.containsKey(dimension)) {
+                values.add(observation.get(dimension));
+            }
         }
 
-        return scores;
+        return values;
     }
 
     /**
