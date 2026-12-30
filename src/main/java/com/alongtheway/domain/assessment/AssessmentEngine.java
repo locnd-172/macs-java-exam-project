@@ -19,22 +19,22 @@ public class AssessmentEngine {
     private final List<Archetype> archetypes;
 
     /**
-     * Scoring definitions indexed by location/action/target.
+     * Observations defined by game, identified by `location/action/target`.
      */
-    private final Map<String, List<Dimension>> observations;
+    private final Map<String, Map<AssessmentDimension, Integer>> allObservations;
 
     /**
-     * Creates an engine from the available archetypes and action scoring definitions.
+     * Creates an engine from the available archetypes and observations.
      *
      * @param archetypes archetypes to compare with the player's scores
-     * @param observations scoring dimensions indexed by location/action/target
+     * @param allObservations observations indexed by location/action/target
      */
     public AssessmentEngine(
         List<Archetype> archetypes,
-        Map<String, List<Dimension>> observations
+        Map<String, Map<AssessmentDimension, Integer>> allObservations
     ) {
         this.archetypes = List.copyOf(archetypes);
-        this.observations = observations;
+        this.allObservations = allObservations;
     }
 
     /**
@@ -58,10 +58,10 @@ public class AssessmentEngine {
         Map<AssessmentDimension, List<Integer>> values = new EnumMap<>(AssessmentDimension.class);
 
         for (String key : observedActions) {
-            for (Dimension definition : this.observations.getOrDefault(key, List.of())) {
-                AssessmentDimension dimension = definition.getDimension();
-                values.computeIfAbsent(dimension, k -> new ArrayList<>())
-                      .add(definition.getValue());
+            Map<AssessmentDimension, Integer> observation = this.allObservations.getOrDefault(key, Map.of());
+            for (Map.Entry<AssessmentDimension, Integer> value : observation.entrySet()) {
+                values.computeIfAbsent(value.getKey(), k -> new ArrayList<>())
+                      .add(value.getValue());
             }
         }
 

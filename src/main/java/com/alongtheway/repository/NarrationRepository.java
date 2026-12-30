@@ -1,7 +1,7 @@
 package com.alongtheway.repository;
 
 import java.io.IOException;
-import java.util.LinkedHashMap;
+import java.util.HashMap;
 import java.util.Map;
 
 import com.alongtheway.config.GameConstants;
@@ -58,9 +58,9 @@ public class NarrationRepository {
      * @return the narration
      */
     public NarrativeContent load() {
-        Map<String, Map<String, String>> locations = new LinkedHashMap<>();
-        Map<String, Map<String, String>> characters = new LinkedHashMap<>();
-        Map<String, Map<String, String>> items = new LinkedHashMap<>();
+        Map<String, Map<String, String>> locations = new HashMap<>();
+        Map<String, Map<String, String>> characters = new HashMap<>();
+        Map<String, Map<String, String>> items = new HashMap<>();
 
         for (JsonNode locationNode : root.path(LOCATIONS)) {
             String locationId = text(locationNode, ID);

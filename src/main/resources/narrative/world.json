@@ -30,30 +30,6 @@
         "blocked": "Did you forget something? That road isn't there yet.",
         "cleared": "At the notice board, a compass and a whistle sit on the table. The compass may help you keep your bearings; the whistle could carry a signal across the trail.\nA pair of binoculars rests in an open gear box, useful for checking distant markers. A thermos sits on the bench."
       },
-      "observations": {
-        "talk/daniel": {
-          "EMPATHY": 4,
-          "SOCIABILITY": 3,
-          "RESPONSIBILITY": 2
-        },
-        "take/compass": {
-          "CAUTION": 4,
-          "INDEPENDENCE": 3,
-          "RESPONSIBILITY": 2
-        },
-        "take/whistle": {
-          "ASSERTIVENESS": 4,
-          "SOCIABILITY": 3
-        },
-        "take/binoculars": {
-          "CURIOSITY": 4,
-          "INDEPENDENCE": 3
-        },
-        "take/thermos": {
-          "RESPONSIBILITY": 4,
-          "CAUTION": 3
-        }
-      },
       "characters": [
         {
           "id": "daniel",
@@ -206,26 +182,6 @@
         "use/compass": "The compass confirms the fork's bearings, but Emma still needs the latest route information.",
         "use/route-guide": "Emma takes Daniel's guide and compares it with the old reports. \"That clears it up. Both reports were out of date. I can reopen the routes now.\"\nShe adjusts the instructions on the signpost."
       },
-      "observations": {
-        "talk/emma": {
-          "SOCIABILITY": 4,
-          "ASSERTIVENESS": 4,
-          "RESPONSIBILITY": 2
-        },
-        "examine/reports": {
-          "CURIOSITY": 4,
-          "CAUTION": 3,
-          "RESPONSIBILITY": 2
-        },
-        "examine/tracks": {
-          "OPENNESS": 4,
-          "INDEPENDENCE": 3
-        },
-        "use/compass": {
-          "INDEPENDENCE": 4,
-          "CAUTION": 4
-        }
-      },
       "characters": [
         {
           "id": "emma",
@@ -314,16 +270,6 @@
         "cleared": "The ferry reaches the bank. The path continues northeast to the weather station.",
         "use/whistle": "Your whistle carries across the stream. After a short wait, the ferry appears at the far bank."
       },
-      "observations": {
-        "examine/landing": {
-          "CURIOSITY": 4,
-          "OPENNESS": 3
-        },
-        "examine/stream": {
-          "CAUTION": 4,
-          "CURIOSITY": 3
-        }
-      },
       "characters": [],
       "items": [
         {
@@ -394,20 +340,6 @@
         "blocked": "The fallen tree blocks the main path. Check the survey book or look for the marked route around the ridge.",
         "cleared": "The white marks lead around the unstable slope. The path joins the trail to the Weather Station.",
         "use/binoculars": "Through the binoculars, you spot the white trail marks continuing around the fallen tree."
-      },
-      "observations": {
-        "examine/fallen-tree": {
-          "CAUTION": 4,
-          "CURIOSITY": 3
-        },
-        "examine/survey-book": {
-          "CURIOSITY": 4,
-          "CAUTION": 4
-        },
-        "examine/white-markers": {
-          "OPENNESS": 4,
-          "INDEPENDENCE": 3
-        }
       },
       "characters": [],
       "items": [
@@ -484,29 +416,6 @@
       "responses": {
         "arrival": "Andy searches through the storage boxes.\n\"Nora left me a gift, but I can't remember where I put it.\"\nNotebooks cover the desk. A few old books fill the shelves.",
         "cleared": "Andy sets Nora's blue mug beside the logbook. Outside, the wind sweeps past the weather station."
-      },
-      "observations": {
-        "talk/andy": {
-          "EMPATHY": 4,
-          "SOCIABILITY": 3
-        },
-        "examine/logbook": {
-          "EMPATHY": 3,
-          "CURIOSITY": 4
-        },
-        "examine/bookshelves": {
-          "INDEPENDENCE": 3,
-          "OPENNESS": 3
-        },
-        "assist/andy": {
-          "RESPONSIBILITY": 4,
-          "EMPATHY": 3,
-          "ASSERTIVENESS": 2
-        },
-        "examine/blue-mug": {
-          "CURIOSITY": 3,
-          "CAUTION": 3
-        }
       },
       "characters": [
         {

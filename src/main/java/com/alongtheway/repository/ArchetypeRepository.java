@@ -2,7 +2,7 @@ package com.alongtheway.repository;
 
 import java.io.IOException;
 import java.util.ArrayList;
-import java.util.LinkedHashMap;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -68,10 +68,10 @@ public class ArchetypeRepository {
      * Reads how much each dimension counts for an archetype.
      *
      * @param node the {@code weights} object of the archetype
-     * @return the weights in the order of the file
+     * @return the weight of each dimension
      */
     private Map<AssessmentDimension, Double> readWeights(JsonNode node) {
-        Map<AssessmentDimension, Double> weights = new LinkedHashMap<>();
+        Map<AssessmentDimension, Double> weights = new HashMap<>();
 
         for (Map.Entry<String, JsonNode> field : node.properties()) {
             String key = field.getKey();

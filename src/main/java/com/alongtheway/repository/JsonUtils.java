@@ -7,7 +7,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.ArrayList;
-import java.util.LinkedHashMap;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -91,7 +91,7 @@ final class JsonUtils {
      * @return the entries of the file
      */
     static Map<String, String> textMap(JsonNode object) {
-        Map<String, String> result = new LinkedHashMap<>();
+        Map<String, String> result = new HashMap<>();
 
         for (Map.Entry<String, JsonNode> field : object.properties()) {
             result.put(
