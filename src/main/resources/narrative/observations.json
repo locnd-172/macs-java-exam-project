@@ -47,15 +47,15 @@
     "CAUTION": 4,
     "CURIOSITY": 3
   },
-  "rocks/examine/fallen-tree": {
+  "rocks/examine/tree": {
     "CAUTION": 4,
     "CURIOSITY": 3
   },
-  "rocks/examine/survey-book": {
+  "rocks/examine/stone": {
     "CURIOSITY": 4,
     "CAUTION": 4
   },
-  "rocks/examine/white-markers": {
+  "rocks/examine/markers": {
     "OPENNESS": 4,
     "INDEPENDENCE": 3
   },
@@ -76,7 +76,7 @@
     "EMPATHY": 3,
     "ASSERTIVENESS": 2
   },
-  "station/examine/blue-mug": {
+  "station/examine/mug": {
     "CURIOSITY": 3,
     "CAUTION": 3
   }

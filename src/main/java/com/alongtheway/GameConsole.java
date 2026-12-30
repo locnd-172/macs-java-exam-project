@@ -15,7 +15,7 @@ public class GameConsole {
     /**
      * Maximum number of characters in a line before wrapping.
      */
-    private static final int LINE_WIDTH = 120;
+    private static final int LINE_WIDTH = 150;
 
     /**
      * Reads the input entered by the player.
@@ -54,7 +54,6 @@ public class GameConsole {
 
         while (this.gameMenu.isRunning()) {
             if (this.gameMenu.isInMenu()) {
-                this.output.println();
                 printMessage(GameConstants.Messages.GAME_MENU);
             }
 

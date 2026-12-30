@@ -36,7 +36,7 @@ public abstract class CommandConstants {
     public static final String TALK_TOPIC_SEPARATOR = "(?i)about";
 
     public static final Set<String> USE_TOKENS = Set.of(
-        "use", "try", "update"
+        "use", "try", "update", "share", "show", "give", "follow"
     );
 
     public static final Set<String> ASSIST_TOKENS = Set.of(

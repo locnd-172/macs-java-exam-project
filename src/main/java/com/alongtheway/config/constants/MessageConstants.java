@@ -26,8 +26,8 @@ public abstract class MessageConstants {
         """;
     public static final String GAME_MENU = """
         Ready to start?
-          new game (n)
-          quit (q)""";
+          New game (n)
+          Quit (q)""";
 
     public static final String GAME_ASK_NAME = "What is your name?";
     public static final String GAME_GREETING = "Welcome, {player}.";
@@ -79,7 +79,7 @@ public abstract class MessageConstants {
           talk to <person>            e.g. talk to Daniel
           help <person>               offer help, e.g. help Daniel
           take / drop <item>          e.g. take / drop rope
-          use/update <item>           e.g. update the guide, use binoculars
+          use/share/follow <item>     e.g. share the guide, follow the trail
           inventory                   e.g. inventory, i
           quit                        leaves the game for the main menu, e.g. quit, exit
           help                        show available commands""";

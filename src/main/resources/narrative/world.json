@@ -1,6 +1,6 @@
 {
-  "intro": "You booked a tour that promised to help you escape daily life.\nAll you got was a postcard:\n\nwhere the wind blows.\nwhere we talk about what is coming.\nwhere you meet yourself.\n\nSo here you are, in a highland village, following a few directions.",
-  "ending": "Nora left a small gift for Andy, and a note about the breakfast he made for her. The mountain gave you time to notice what you might have missed at home.",
+  "intro": "You booked a tour that promised to help you escape daily life.\nAll you got was a postcard:\n\nwhere the wind blows.\nwhere we talk about what is coming.\nwhere you meet yourself.\nbe generous to the world, and to yourself.\n\nSo here you are, in a highland village, following a few directions.",
+  "ending": "The mountain gave you time to notice what you might have missed at home.",
   "locations": [
     {
       "id": "pickup",
@@ -22,20 +22,21 @@
         "character": "daniel",
         "resolves": [
           "assist/daniel",
-          "use/route-guide"
+          "use/guide"
         ]
       },
       "responses": {
         "arrival": "Daniel rests his wrapped hand on the table at the trail station. A fax lies beside him.\n\"My hand is sore. Could you check the fax for me?\"",
         "blocked": "Did you forget something? That road isn't there yet.",
-        "cleared": "At the notice board, a compass and a whistle sit on the table. The compass may help you keep your bearings; the whistle could carry a signal across the trail.\nA pair of binoculars rests in an open gear box, useful for checking distant markers. A thermos sits on the bench."
+        "cleared": "A long wooden table stands under the notice board, marked by many summers of hikers. An old lantern leans over a compass as if it were trying to read it, and a whistle hangs from one corner by a faded string.\nBelow, a pair of binoculars peeks out of an open gear box, while a thermos keeps a forgotten straw hat company on the bench."
       },
       "characters": [
         {
           "id": "daniel",
           "name": "Daniel",
           "aliases": [
-            "driver"
+            "driver",
+            "hand"
           ],
           "responses": {
             "encounter": "\"My hand is sore. Could you check the fax on the table?\"",
@@ -47,21 +48,22 @@
       "items": [
         {
           "id": "postcard",
-          "name": "Postcard",
+          "name": "postcard",
           "aliases": [
             "postcard",
             "card",
-            "tour postcard"
+            "tour postcard",
+            "postmark"
           ],
           "fixed": true,
           "responses": {
-            "examine": "The postmark reads Highland Village.\n\nHead for the weather station. The mountain has a way through, but it doesn't always put up a sign.\nWatch the wind, listen to the people you meet, and look twice before choosing a path.\nKeep going. There's something at the top worth finding. I won't spoil it, partly because I don't know what it is."
+            "examine": "The postmark reads highland village.\nHead for the weather station. The mountain has a way through, but it doesn't always put up a sign.\nWatch the wind, listen to the people you meet, and look twice before choosing a path.\nKeep going. There's something at the top worth finding. I won't spoil it, partly because I don't know what it is."
           }
         },
         {
-          "id": "route-guide",
+          "id": "guide",
           "usable": true,
-          "name": "Route Guide",
+          "name": "guide",
           "aliases": [
             "guide",
             "route guide",
@@ -75,8 +77,8 @@
           }
         },
         {
-          "id": "weather-fax",
-          "name": "Weather Fax",
+          "id": "fax",
+          "name": "fax",
           "aliases": [
             "fax",
             "weather fax",
@@ -90,14 +92,17 @@
         },
         {
           "id": "board",
-          "name": "Notice Board",
+          "name": "board",
           "aliases": [
             "board",
-            "notice board"
+            "notice board",
+            "drawing",
+            "arrow",
+            "line"
           ],
           "fixed": true,
           "responses": {
-            "examine": "The sign says that from here you can go north to the crossroads. However, the next route cannot be determined at this time.\n\nMake sure you're fully equipped for your hike."
+            "examine": "A faded drawing of the trail covers most of the board. A small arrow in one corner points north, and a thin line leaves the village in the same direction, climbing until it reaches a fork.\nSun and rain have washed away most of the names, but near the bottom someone has written, \"Pack well, then follow the arrow. The mountain waits for no one.\""
           }
         },
         {
@@ -108,7 +113,7 @@
             "whistle"
           ],
           "responses": {
-            "examine": "A small whistle used to signal across the mountain trail."
+            "examine": "A small whistle. It could carry a signal across the trail."
           }
         },
         {
@@ -119,7 +124,7 @@
             "compass"
           ],
           "responses": {
-            "examine": "A small magnetic compass with a clear north marking."
+            "examine": "A small magnetic compass with a clear north marking. It may help you keep your bearings."
           }
         },
         {
@@ -130,7 +135,7 @@
             "binoculars"
           ],
           "responses": {
-            "examine": "A compact pair of binoculars for checking distant trail markers.",
+            "examine": "A compact pair of binoculars, useful for checking distant trail markers.",
             "use": "You scan the mountain trail for signs and route markers."
           }
         },
@@ -143,6 +148,80 @@
           ],
           "responses": {
             "examine": "A plain insulated flask, still warm to the touch."
+          }
+        },
+        {
+          "id": "table",
+          "name": "table",
+          "aliases": [
+            "table"
+          ],
+          "fixed": true,
+          "responses": {
+            "examine": "The table is old and covered with many scratches and cup marks. Someone has cut the words \"pack light\" into one corner."
+          }
+        },
+        {
+          "id": "bench",
+          "name": "bench",
+          "aliases": [
+            "bench",
+            "leaves"
+          ],
+          "fixed": true,
+          "responses": {
+            "examine": "The bench is smooth from many years of use, and a few dry leaves are stuck underneath it."
+          }
+        },
+        {
+          "id": "box",
+          "name": "box",
+          "aliases": [
+            "box",
+            "gear box",
+            "gear"
+          ],
+          "fixed": true,
+          "responses": {
+            "examine": "The gear box is deep and dusty, and it is full of old bits that no one has come back to ask for."
+          }
+        },
+        {
+          "id": "lantern",
+          "usable": true,
+          "name": "lantern",
+          "aliases": [
+            "lantern",
+            "old lantern"
+          ],
+          "responses": {
+            "examine": "The lantern is rusty and its glass is cracked, but there is still a little oil at the bottom.",
+            "use": "You try to light the lantern, but nothing happens."
+          }
+        },
+        {
+          "id": "hat",
+          "usable": true,
+          "name": "hat",
+          "aliases": [
+            "hat",
+            "straw hat",
+            "flower"
+          ],
+          "responses": {
+            "examine": "The straw hat is wide and a little bent, and a dry flower is tucked into its band.",
+            "use": "You put on the hat for a moment. It is too big for you, and the wind almost blows it away."
+          }
+        },
+        {
+          "id": "string",
+          "name": "string",
+          "aliases": [
+            "string"
+          ],
+          "fixed": true,
+          "responses": {
+            "examine": "The string is thin and faded, and someone has tied it to the corner of the table with a very careful knot."
           }
         }
       ]
@@ -172,15 +251,16 @@
         "character": "emma",
         "resolves": [
           "assist/emma",
-          "use/route-guide"
+          "use/guide"
         ]
       },
       "responses": {
-        "arrival": "Emma greets you at the fork, {player}.\n\"I've closed the upper trail for now. I can't confirm which route is safe until I get current information.\"\nEmma pointed to the pile of reports on the table.",
-        "blocked": "Emma is waiting for current route information. Help her review Daniel's guide.",
+        "arrival": "Emma greets you at the fork, {player}.\n\"I've closed the upper trail for now. I can't confirm which route is safe until I get current information.\"\nEmma pointed to the pile of reports on the table. Beside it she has cleared a space, as if a newer guide could be of use there.",
+        "blocked": "Emma is waiting for current route information. She absolutely refused to open the way. It seems you've forgotten what Daniel said.",
         "cleared": "Emma really appreciates you and she's focusing on editing the signpost.",
-        "use/compass": "The compass confirms the fork's bearings, but Emma still needs the latest route information.",
-        "use/route-guide": "Emma takes Daniel's guide and compares it with the old reports. \"That clears it up. Both reports were out of date. I can reopen the routes now.\"\nShe adjusts the instructions on the signpost."
+        "examine/table": "Old reports are spread across the table, and one corner has been cleared as if something newer should go there.",
+        "use/compass": "The needle of your compass moves for a moment and then stops, and you can see that one arm of the signpost points northwest while the other points northeast.",
+        "use/guide": "Emma takes Daniel's guide and compares it with the old reports. \"That clears it up. Both reports were out of date. I can reopen the routes now.\"\nShe adjusts the instructions on the signpost."
       },
       "characters": [
         {
@@ -189,15 +269,15 @@
           "aliases": [],
           "responses": {
             "encounter": "Emma is keeping track of conditions on the mountain routes.",
-            "default": "\"Current route information can make all the difference.\"\nDo you have any clues that could help here?",
+            "default": "\"Current route information can make all the difference.\"\nEmma taps the pile of reports. Every page is days old, and the signpost beside her still points to closed trails.\nHearing about newer information will not be enough. She needs to see it for herself, laid on the table and put to use.",
             "assist": "\"Thanks. Daniel's guide settles it: both reports were out of date. I can reopen the routes now.\"\nShe adjusted the instructions on the signpost."
           }
         }
       ],
       "items": [
         {
-          "id": "route-guide",
-          "name": "route guide",
+          "id": "guide",
+          "name": "guide",
           "aliases": [
             "guide",
             "route guide",
@@ -209,41 +289,85 @@
         },
         {
           "id": "reports",
-          "name": "route reports",
+          "name": "reports",
           "aliases": [
             "reports",
             "trail reports",
-            "papers"
+            "route reports",
+            "papers",
+            "pile"
           ],
           "fixed": true,
           "responses": {
-            "examine": "These old reports say all roads were blocked by collapsed bridges and fallen trees."
+            "examine": "These old reports say all roads were blocked by collapsed bridges and fallen trees. The dates are three days old. Something more recent would settle it, if someone put it to use."
           }
         },
         {
           "id": "signpost",
-          "name": "Signpost",
+          "name": "signpost",
           "aliases": [
             "signpost",
-            "sign"
+            "sign",
+            "arms",
+            "post"
           ],
           "fixed": true,
           "responses": {
-            "examine": "Two arrows point northwest and northeast. The destination labels have faded. Fresh boot prints cross the dirt below."
+            "examine": "The old signpost has two wooden arms, but the rain has washed away the words. One arm points toward a dark forest where you can hear water, and the other toward a steep slope of grey rocks. The mud below is full of boot marks."
           }
         },
         {
           "id": "tracks",
-          "name": "Boot Prints",
+          "name": "tracks",
           "aliases": [
             "tracks",
             "prints",
-            "boot prints"
+            "boot prints",
+            "marks",
+            "boot marks",
+            "boots",
+            "mud",
+            "leaves"
           ],
           "fixed": true,
           "responses": {
-            "examine": "Recent prints head toward rocky stairs. The forest stream path is quiet."
+            "examine": "Many fresh boot marks head toward the rocks. Only a few go toward the forest, and wet leaves have almost covered them."
           }
+        },
+        {
+          "id": "forest",
+          "name": "forest",
+          "aliases": [
+            "forest",
+            "water",
+            "trees"
+          ],
+          "fixed": true,
+          "responses": {
+            "examine": "From here the forest looks dark and cool, and you can just hear water running under the trees."
+          }
+        },
+        {
+          "id": "rocks",
+          "name": "rocks",
+          "aliases": [
+            "rocks",
+            "slope",
+            "stone"
+          ],
+          "fixed": true,
+          "responses": {
+            "examine": "The grey slope looks steep, and every now and then a small stone rolls down it."
+          }
+        },
+        {
+          "id": "table",
+          "name": "table",
+          "aliases": [
+            "table",
+            "space"
+          ],
+          "fixed": true
         }
       ]
     },
@@ -270,19 +394,21 @@
         ]
       },
       "responses": {
-        "arrival": "Strong wind sweeps across the narrow stream.\nThe footbridge is broken, and the ferry is on the far bank.\nA small landing is partly hidden by brush.",
-        "blocked": "The broken bridge is unsafe, and the ferry is still across the stream.\nCheck the landing or use something to signal the ferry.",
-        "cleared": "The ferry reaches the bank. The path continues northeast to the weather station.",
-        "use/whistle": "Your whistle carries across the stream. After a short wait, the ferry appears at the far bank."
+        "arrival": "A strong wind blows across the narrow stream.\nThe footbridge is broken, and the ferry is waiting on the other side.\nOn this side, thick bushes hang low over the water, hiding whatever lies behind them.",
+        "look": "A strong wind blows across the narrow stream, pushing the tall grass to one side and dropping leaves into the water.\nThe footbridge is broken, and all that is left of it are two old posts and a few loose boards that hit each other when the wind blows. The ferry is waiting on the other side, just below a small house with its windows half closed.\nOn this side, thick bushes grow close to the water, and somewhere behind all those leaves an old landing is slowly falling apart in the rain.",
+        "blocked": "The broken bridge is not safe to walk on, and the ferry is still waiting on the other side of the stream.\nSomeone over there might bring it across for you, if you can find a way to let them hear you through the wind.",
+        "cleared": "The ferry bumps gently against the far bank, and you step off. A narrow path climbs away from the stream, and high up on the mountain you can see small cups spinning above the weather station.",
+        "use/whistle": "You blow your whistle hard, and its sharp sound travels far across the water. After a short wait, the door of the small house opens, and the ferry keeper brings the ferry over to you. You step on board, and it slowly starts to carry you across the stream, toward a path that leads away to the northeast."
       },
       "characters": [],
       "items": [
         {
           "id": "landing",
-          "name": "Ferry Landing",
+          "name": "landing",
           "aliases": [
             "landing",
-            "bank"
+            "bank",
+            "boards"
           ],
           "fixed": true,
           "responses": {
@@ -292,7 +418,7 @@
         {
           "id": "bell",
           "usable": true,
-          "name": "Call Bell",
+          "name": "bell",
           "aliases": [
             "bell",
             "call bell"
@@ -300,12 +426,12 @@
           "fixed": true,
           "responses": {
             "examine": "A bell pull is tucked beneath the landing board.",
-            "use": "The bell rings across the stream. After a short wait, the ferry appears at the far bank."
+            "use": "You pull hard, and the old bell rings loudly across the water. After a short wait, the door of the small house opens, and the ferry keeper brings the ferry over to you. You step on board, and it slowly starts to carry you across the stream, toward a path that leads away to the northeast."
           }
         },
         {
           "id": "stream",
-          "name": "Stream",
+          "name": "stream",
           "aliases": [
             "stream",
             "water"
@@ -313,6 +439,95 @@
           "fixed": true,
           "responses": {
             "examine": "The stream is narrow but too deep to cross safely on foot."
+          }
+        },
+        {
+          "id": "footbridge",
+          "name": "footbridge",
+          "aliases": [
+            "footbridge",
+            "bridge",
+            "posts",
+            "wood"
+          ],
+          "fixed": true,
+          "responses": {
+            "examine": "Half of the bridge is gone, and the wood that is left is old and soft. It looks like no one has walked across it for many days."
+          }
+        },
+        {
+          "id": "ferry",
+          "name": "ferry",
+          "aliases": [
+            "ferry"
+          ],
+          "fixed": true,
+          "responses": {
+            "examine": "The ferry moves gently up and down on the other side of the stream. It will not come over unless someone there knows that you are waiting."
+          }
+        },
+        {
+          "id": "bushes",
+          "name": "bushes",
+          "aliases": [
+            "bushes",
+            "brush",
+            "leaves"
+          ],
+          "fixed": true,
+          "responses": {
+            "examine": "The thick bushes hang low over the water and pull at your clothes as you pass. Behind them, a few old boards stick out from the edge, almost hidden from view."
+          }
+        },
+        {
+          "id": "house",
+          "name": "house",
+          "aliases": [
+            "house",
+            "hut",
+            "windows",
+            "smoke",
+            "roof",
+            "door"
+          ],
+          "fixed": true,
+          "responses": {
+            "examine": "The small house is on the other side of the stream, too far away for you to reach. Its windows are half closed, but a thin line of smoke goes up from the roof, so someone may be at home."
+          }
+        },
+        {
+          "id": "grass",
+          "name": "grass",
+          "aliases": [
+            "grass"
+          ],
+          "fixed": true,
+          "responses": {
+            "examine": "The tall grass is wet, and it bends almost flat each time the wind passes over it."
+          }
+        },
+        {
+          "id": "path",
+          "name": "path",
+          "aliases": [
+            "path"
+          ],
+          "fixed": true,
+          "responses": {
+            "examine": "The narrow path climbs away from the stream toward the side where the sun comes up."
+          }
+        },
+        {
+          "id": "pole",
+          "name": "pole",
+          "aliases": [
+            "pole",
+            "cups",
+            "station"
+          ],
+          "fixed": true,
+          "responses": {
+            "examine": "The tall pole stands high on the mountain, and its small cups spin round and round in the wind."
           }
         }
       ]
@@ -337,67 +552,105 @@
         "character": "",
         "resolves": [
           "use/binoculars",
-          "examine/lower-trail"
+          "use/trail",
+          "use/markers"
         ]
       },
       "responses": {
-        "arrival": "A fallen tree blocks the main path up Rocky Stairs.\nWhite trail marks continue around the ridge. A survey book lies nearby.",
-        "blocked": "The fallen tree blocks the main path. Check the survey book or look for the marked route around the ridge.",
-        "cleared": "The white marks lead around the unstable slope. The path joins the trail to the Weather Station.",
-        "use/binoculars": "Through the binoculars, you spot the white trail marks continuing around the fallen tree."
+        "arrival": "Stone steps climb the side of the mountain, but a fallen tree lies right across them.\nA flat stone beside the first step has words painted on it.",
+        "look": "Stone steps climb the side of the mountain, but a fallen tree lies right across them, and its branches are far too thick to get through.\nA little way back, a narrow trail slips off between the pines, where someone has painted white marks on the stones. A flat stone beside the first step has words painted on it.",
+        "blocked": "The fallen tree still lies across the steps, and there is no way over it. Perhaps someone who came before you found another trail to follow.",
+        "cleared": "You stand on the stone steps above the fallen tree. From here they climb without a break toward the weather station at the top.",
+        "use/binoculars": "Through the binoculars you follow the white marks along the narrow trail, below the fallen tree and back up to the steps. You take that way, and soon the tree is behind you and the steps are leading you northwest."
       },
       "characters": [],
       "items": [
         {
-          "id": "survey-book",
-          "name": "Survey Book",
-          "aliases": [
-            "survey book",
-            "book",
-            "logbook"
-          ],
-          "fixed": true,
-          "responses": {
-            "examine": "The survey book notes that the main path can be blocked after storms.\nIt points to white marks for the route around the ridge."
-          }
-        },
-        {
-          "id": "white-markers",
-          "name": "White Markers",
+          "id": "markers",
+          "usable": true,
+          "name": "markers",
           "aliases": [
             "white marks",
             "white markers",
-            "markers"
+            "markers",
+            "stones",
+            "paint",
+            "marks"
           ],
           "fixed": true,
           "responses": {
-            "examine": "White double marks continue around the fallen tree and rejoin the trail beyond it."
+            "examine": "Each white mark is made of two short lines of paint, one above the other. They lead away along the narrow trail, as if to say that this is the way to go.",
+            "use": "You follow the narrow trail between the pines, keeping the white marks in sight. It passes below the fallen tree and brings you back to the steps on the other side, where they climb away to the northwest."
           }
         },
         {
-          "id": "fallen-tree",
-          "name": "Fallen Tree",
+          "id": "tree",
+          "name": "tree",
           "aliases": [
             "tree",
             "fallen tree",
-            "trunk"
+            "trunk",
+            "stairs",
+            "steps",
+            "step",
+            "branches"
           ],
           "fixed": true,
           "responses": {
-            "examine": "The fallen tree blocks the main stair path. The white marks continue around the ridge.\nA few steps back, a lower trail winds through the pines."
+            "examine": "The fallen tree is old and heavy, and you cannot climb over it. A little way back, white paint shows where a narrow trail leaves the steps."
           }
         },
         {
-          "id": "lower-trail",
-          "name": "Lower Trail",
+          "id": "trail",
+          "usable": true,
+          "name": "trail",
           "aliases": [
             "lower trail",
             "trail",
-            "lower path"
+            "lower path",
+            "path"
           ],
           "fixed": true,
           "responses": {
-            "examine": "The lower trail skirts the fallen tree and rejoins the marked steps above it."
+            "examine": "The narrow trail is soft with fallen needles, and it disappears between the pines. Every few steps, a white mark shows on a stone.",
+            "use": "You follow the narrow trail between the pines, keeping the white marks in sight. It passes below the fallen tree and brings you back to the steps on the other side, where they climb away to the northwest."
+          }
+        },
+        {
+          "id": "stone",
+          "name": "stone",
+          "aliases": [
+            "stone",
+            "flat stone",
+            "words"
+          ],
+          "fixed": true,
+          "responses": {
+            "examine": "Someone has painted a few words on the flat stone, and the rain has not washed them away yet. They say, \"When a storm brings a tree down on the steps, follow the white marks along the narrow trail.\""
+          }
+        },
+        {
+          "id": "station",
+          "name": "station",
+          "aliases": [
+            "station",
+            "weather station"
+          ],
+          "fixed": true,
+          "responses": {
+            "examine": "The weather station is still a small grey shape near the top of the mountain."
+          }
+        },
+        {
+          "id": "pines",
+          "name": "pines",
+          "aliases": [
+            "pines",
+            "needles"
+          ],
+          "fixed": true,
+          "responses": {
+            "examine": "The pines are tall and close together, and their fallen needles make the ground soft under your feet."
           }
         }
       ]
@@ -409,17 +662,19 @@
         "station",
         "weather station",
         "trail",
-        "detour"
+        "detour",
+        "top"
       ],
       "is_exit": true,
       "task": {
         "character": "andy",
         "resolves": [
-          "use/blue-mug"
+          "use/mug"
         ]
       },
       "responses": {
-        "arrival": "Andy searches through the storage boxes.\n\"Nora left me a gift, but I can't remember where I put it.\"\nNotebooks cover the desk. A few old books fill the shelves.",
+        "arrival": "Andy is sitting on the floor of the small station, looking through one storage box after another.\n\"Nora left me a gift, but I can't remember where I put it.\"\nAll around, the little room is crowded with things that have not been moved in a long time.",
+        "look": "Andy is still busy with the storage boxes, and it could be almost anywhere in this room.\nNotebooks and loose papers cover the desk, and a few old books lean against each other on the shelves. A large map hangs on the wall, an old radio is playing quietly beside the window, and there are small things that people left behind in every corner.",
         "cleared": "Andy sets Nora's blue mug beside the logbook. Outside, the wind sweeps past the weather station."
       },
       "characters": [
@@ -438,38 +693,39 @@
       ],
       "items": [
         {
-          "id": "storage",
-          "name": "Storage Boxes",
+          "id": "boxes",
+          "name": "boxes",
           "aliases": [
             "boxes",
             "storage",
-            "storage boxes"
+            "storage boxes",
+            "supplies"
           ],
           "fixed": true,
           "responses": {
-            "examine": "Labelled boxes hold spare supplies and personal things left behind."
+            "examine": "Labelled boxes hold spare supplies and personal things left behind. A folded blue scarf and a framed photo lie near the top."
           }
         },
         {
           "id": "bookshelves",
-          "name": "Bookshelves",
+          "name": "bookshelves",
           "aliases": [
             "shelves",
             "bookshelves",
-            "books"
+            "books",
+            "guides",
+            "shelf"
           ],
           "fixed": true,
           "responses": {
-            "examine": "Old field guides and weather books crowd the shelves. A blue ceramic mug sits between them."
+            "examine": "The old shelves bend under the weight of dusty weather books. A large seashell keeps one row from falling over, while a small wooden boat seems to sail along the highest shelf. Lower down, a glass bottle catches the light, and behind it the handle of a blue mug peeks out."
           }
         },
         {
           "id": "desk",
-          "name": "Desk",
+          "name": "desk",
           "aliases": [
-            "desk",
-            "notebooks",
-            "papers"
+            "desk"
           ],
           "fixed": true,
           "responses": {
@@ -478,29 +734,168 @@
         },
         {
           "id": "logbook",
-          "name": "Logbook",
+          "name": "logbook",
           "aliases": [
             "logbook",
-            "book"
+            "book",
+            "note",
+            "ink",
+            "paint"
           ],
           "fixed": true,
           "responses": {
-            "examine": "Nora's name is beside a note: \"let's sea the world.\""
+            "examine": "Nora's name is beside a note: \"let's SEA the world.\" It is written in bright blue ink, and a small spot of the same paint has dried on the corner of the page."
           }
         },
         {
-          "id": "blue-mug",
+          "id": "mug",
           "usable": true,
-          "name": "Blue Mug",
+          "name": "mug",
           "aliases": [
             "blue mug",
             "mug",
             "cup",
-            "blue cup"
+            "blue cup",
+            "handle",
+            "rim"
           ],
           "responses": {
             "examine": "A blue ceramic mug rests between the books. The word SEA is painted inside the rim.",
             "use": "Andy turns the blue mug in his hands. \"Nora wrote SEA inside. She used to say we'd see the coast together. I thought she'd forgotten.\" He smiles, then sets it carefully by the logbook."
+          }
+        },
+        {
+          "id": "seashell",
+          "usable": true,
+          "name": "seashell",
+          "aliases": [
+            "seashell",
+            "shell",
+            "large seashell"
+          ],
+          "responses": {
+            "examine": "A large pale seashell. You can almost hear waves inside it.",
+            "use": "Andy holds it to his ear and smiles. \"I picked that up years ago. It isn't from Nora.\""
+          }
+        },
+        {
+          "id": "boat",
+          "usable": true,
+          "name": "boat",
+          "aliases": [
+            "boat",
+            "wooden boat",
+            "sail"
+          ],
+          "responses": {
+            "examine": "A small hand-carved boat with a white sail. There is no name on it.",
+            "use": "Andy turns it over. \"A visitor carved this one. Not the gift, I'm afraid.\""
+          }
+        },
+        {
+          "id": "scarf",
+          "usable": true,
+          "name": "scarf",
+          "aliases": [
+            "scarf",
+            "blue scarf"
+          ],
+          "responses": {
+            "examine": "A soft blue scarf, faded along the edges.",
+            "use": "\"That's mine,\" says Andy. \"I wondered where it went.\""
+          }
+        },
+        {
+          "id": "photo",
+          "usable": true,
+          "name": "photo",
+          "aliases": [
+            "photo",
+            "framed photo",
+            "picture"
+          ],
+          "responses": {
+            "examine": "A framed photo of the station on a windy day. Nora is laughing beside the door.",
+            "use": "Andy looks at it for a while. \"Good day, that one. But she left something else.\""
+          }
+        },
+        {
+          "id": "map",
+          "name": "map",
+          "aliases": [
+            "map",
+            "wall",
+            "line"
+          ],
+          "fixed": true,
+          "responses": {
+            "examine": "The old map shows every path on the mountain. Far away at one edge, someone has drawn a thin blue line and written the word \"coast\" beside it."
+          }
+        },
+        {
+          "id": "radio",
+          "name": "radio",
+          "aliases": [
+            "radio",
+            "song"
+          ],
+          "fixed": true,
+          "responses": {
+            "examine": "The radio is playing a slow song about going home. Andy says that Nora often turned it up when she was working here."
+          }
+        },
+        {
+          "id": "window",
+          "name": "window",
+          "aliases": [
+            "window",
+            "clouds",
+            "light"
+          ],
+          "fixed": true,
+          "responses": {
+            "examine": "Through the window you can watch the clouds moving fast over the mountain, and far away there is a thin blue light that could be the sea or only the sky."
+          }
+        },
+        {
+          "id": "notebooks",
+          "name": "notebooks",
+          "aliases": [
+            "notebooks",
+            "notebook",
+            "papers",
+            "records",
+            "page",
+            "drawing"
+          ],
+          "fixed": true,
+          "responses": {
+            "examine": "The notebooks are full of notes about wind and rain, written by many different people over many years. On one page someone has drawn a small boat and written the word \"someday\" under it."
+          }
+        },
+        {
+          "id": "bottle",
+          "usable": true,
+          "name": "bottle",
+          "aliases": [
+            "bottle",
+            "glass bottle",
+            "paper"
+          ],
+          "responses": {
+            "examine": "The bottle is made of old green glass, and there is a rolled piece of paper inside it. The paper says \"Write to me from your side of the sea\", and it is signed with a name you do not know.",
+            "use": "Andy turns the bottle around and laughs. \"A child put this in the stream and it got stuck under the landing. It is a nice thing, but it is not from Nora.\""
+          }
+        },
+        {
+          "id": "door",
+          "name": "door",
+          "aliases": [
+            "door"
+          ],
+          "fixed": true,
+          "responses": {
+            "examine": "The door is old and does not close very well, so the wind keeps pushing it open."
           }
         }
       ]
