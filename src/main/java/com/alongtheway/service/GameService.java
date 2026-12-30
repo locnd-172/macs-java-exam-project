@@ -139,7 +139,7 @@ public class GameService {
      * @return the text with placeholders filled in
      */
     private String fillPlaceholders(String text) {
-        return text.replace(GameConstants.Text.PLAYER_PLACEHOLDER, this.playerName);
+        return text.replace(GameConstants.Text.PLAYER_PLACEHOLDER, this.playerName.toUpperCase());
     }
 
     /**
@@ -236,7 +236,10 @@ public class GameService {
         return this.content.getEnding()
             + GameConstants.Text.NEW_LINE
             + GameConstants.Text.NEW_LINE
+            + GameConstants.Text.LINE_SEPARATOR
+            + GameConstants.Text.NEW_LINE
             + GameConstants.Messages.JOURNAL_INTRO
+            + GameConstants.Text.NEW_LINE
             + GameConstants.Text.NEW_LINE
             + this.session.getPlayer().getJournal().toDisplayString()
             + GameConstants.Text.NEW_LINE

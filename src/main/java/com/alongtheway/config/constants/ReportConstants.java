@@ -11,7 +11,7 @@ public abstract class ReportConstants {
     protected ReportConstants() {
     }
 
-    public static final String ARCHETYPE = "Your archetype: %s\n%s\n";
+    public static final String ARCHETYPE = "YOUR ARCHETYPE: %s\n%s\n";
     public static final String NO_ARCHETYPE = "Your profile is not clear yet.\n";
     public static final String SCORES_HEADER = "\nMade up of:\n";
     public static final String SCORE_LINE = "  %s: %.0f\n";

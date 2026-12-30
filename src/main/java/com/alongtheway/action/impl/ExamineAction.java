@@ -52,7 +52,7 @@ public class ExamineAction implements Action {
             || target.isBlank()
             || GameConstants.Commands.EXAMINE_LOCATION_TARGETS.contains(TextUtils.normalize(target))
         ) {
-            session.respond(content.message(location, session.locationTopic()));
+            session.respond(content.message(location, session.lookTopic()));
             return;
         }
 

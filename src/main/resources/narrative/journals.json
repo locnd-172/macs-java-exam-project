@@ -6,9 +6,9 @@
   "crossroads/examine/tracks": "You look for clues in the choices others have made.",
   "forest/examine/landing": "You suspect there is more to a place than first meets the eye.",
   "forest/examine/stream": "You pause to judge a risk for yourself.",
-  "rocks/examine/survey-book": "You draw on other people’s experience when plans fall through.",
-  "rocks/examine/white-markers": "You’re willing to change course when a better option appears.",
+  "rocks/examine/stone": "You draw on other people’s experience when plans fall through.",
+  "rocks/examine/markers": "You’re willing to change course when a better option appears.",
   "station/talk/andy": "You start with the person behind the problem.",
   "station/assist/andy": "You find a way to share the work when someone feels stuck.",
-  "station/examine/blue-mug": "You take a second look at things most people might pass by."
+  "station/examine/mug": "You take a second look at things most people might pass by."
 }

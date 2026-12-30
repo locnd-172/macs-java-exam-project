@@ -46,7 +46,7 @@ public class ActionFactory {
         return switch (command.getVerb()) {
             case MOVE -> new MoveAction(command, content);
             case EXAMINE -> new ExamineAction(command, content);
-            case TAKE -> new TakeAction(command);
+            case TAKE -> new TakeAction(command, content);
             case DROP -> new DropAction(command);
             case TALK -> new TalkAction(command, content);
             case USE -> new UseAction(command, content);

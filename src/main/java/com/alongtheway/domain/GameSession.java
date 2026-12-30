@@ -119,6 +119,15 @@ public class GameSession {
     }
 
     /**
+     * Gets the state for current location when the player looks around.
+     *
+     * @return `cleared` if its task is complete, otherwise `look`
+     */
+    public String lookTopic() {
+        return isTaskComplete() ? NarrativeContent.CLEARED : NarrativeContent.LOOK;
+    }
+
+    /**
      * Checks whether the player is at an exit location whose task is complete.
      *
      * @return true if the player can finish here
