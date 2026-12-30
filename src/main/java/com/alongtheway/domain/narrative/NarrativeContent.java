@@ -88,25 +88,52 @@ public class NarrativeContent {
     }
 
     /**
-     * Picks the text for the character, else the item, else the location.
+     * Picks the text of a location.
      *
-     * @param location  the location, or null
-     * @param character the character, or null
-     * @param item      the item, or null
-     * @param topic     what is asked, or done with the item, or the response key of a location, or null
+     * @param location the location
+     * @param topic    the response key, or null for arrival
      * @return the message to show, never null
      */
-    public String message(Location location, Character character, Item item, String topic) {
-        String text = null;
+    public String message(Location location, String topic) {
+        return messageOrGeneric(
+            find(this.locationResponses,
+                 location.getLocationId(),
+                 topicOrDefault(topic, ARRIVAL)
+            )
+        );
+    }
 
-        if (character != null) {
-            text = characterMessage(location, character, topic);
-        } else if (item != null) {
-            text = itemMessage(location, item, topic);
-        } else if (location != null) {
-            text = find(this.locationResponses, location.getLocationId(), topicOrDefault(topic, ARRIVAL));
-        }
+    /**
+     * Picks the text of a character.
+     *
+     * @param location  the location of the character
+     * @param character the character
+     * @param topic     what is asked, or null
+     * @return the message to show, never null
+     */
+    public String message(Location location, Character character, String topic) {
+        return messageOrGeneric(characterMessage(location, character, topic));
+    }
 
+    /**
+     * Picks the text of an item.
+     *
+     * @param location the location
+     * @param item     the item
+     * @param topic    what is done with the item, or null for examine
+     * @return the message to show, never null
+     */
+    public String message(Location location, Item item, String topic) {
+        return messageOrGeneric(itemMessage(location, item, topic));
+    }
+
+    /**
+     * Returns the text, or the generic narration if there is none.
+     *
+     * @param text the text, or null
+     * @return the message to show
+     */
+    private String messageOrGeneric(String text) {
         return text != null ? text : GameConstants.Messages.GENERIC_NARRATION;
     }
 
