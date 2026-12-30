@@ -9,7 +9,6 @@ import com.alongtheway.config.GameConstants;
 import com.alongtheway.domain.AssessmentEngine;
 import com.alongtheway.domain.GameSession;
 import com.alongtheway.domain.narrative.Journal;
-import com.alongtheway.domain.narrative.JournalEntry;
 import com.alongtheway.domain.narrative.NarrativeContent;
 import com.alongtheway.domain.player.Player;
 import com.alongtheway.domain.world.World;
@@ -60,7 +59,7 @@ public class GameService {
     /**
      * Contains the journal entries available in the game.
      */
-    private final Map<String, JournalEntry> journalEntries;
+    private final Map<String, String> journalEntries;
 
     /**
      * Provides the introduction, ending, and narrative responses.
@@ -218,10 +217,10 @@ public class GameService {
         Player player = new Player(
             this.playerName,
             world.getStartingLocation(),
-            new Journal()
+            new Journal(this.journalEntries)
         );
 
-        this.session = new GameSession(world, player, this.journalEntries);
+        this.session = new GameSession(world, player);
 
         return GameConstants.Messages.GREETING
             + GameConstants.Text.NEW_LINE

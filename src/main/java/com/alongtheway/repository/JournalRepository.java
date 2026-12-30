@@ -1,11 +1,9 @@
 package com.alongtheway.repository;
 
 import java.io.IOException;
-import java.util.LinkedHashMap;
 import java.util.Map;
 
 import com.alongtheway.config.GameConstants;
-import com.alongtheway.domain.narrative.JournalEntry;
 import com.fasterxml.jackson.databind.JsonNode;
 
 /**
@@ -43,9 +41,7 @@ public class JournalRepository {
      *
      * @return journal entries indexed by location/action/target
      */
-    public Map<String, JournalEntry> load() {
-        Map<String, JournalEntry> entries = new LinkedHashMap<>();
-        JsonUtils.textMap(root).forEach((key, content) -> entries.put(key, new JournalEntry(content)));
-        return entries;
+    public Map<String, String> load() {
+        return JsonUtils.textMap(root);
     }
 }

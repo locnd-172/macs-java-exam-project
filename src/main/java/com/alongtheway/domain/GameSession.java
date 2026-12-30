@@ -1,11 +1,9 @@
 package com.alongtheway.domain;
 
 import java.util.HashSet;
-import java.util.Map;
 import java.util.Set;
 
 import com.alongtheway.config.GameConstants;
-import com.alongtheway.domain.narrative.JournalEntry;
 import com.alongtheway.util.TextUtils;
 import com.alongtheway.domain.narrative.NarrativeContent;
 import com.alongtheway.domain.player.Player;
@@ -28,11 +26,6 @@ public class GameSession {
     private Player player;
 
     /**
-     * Journal entries indexed by their observed action keys.
-     */
-    private Map<String, JournalEntry> journalEntries;
-
-    /**
      * Set of the actions the player has done in this session, identified by `location/action/target`.
      */
     private Set<String> observedActions = new HashSet<>();
@@ -47,16 +40,10 @@ public class GameSession {
      *
      * @param world            the world
      * @param player           the player
-     * @param journalEntries   the journal entry for each action, by key
      */
-    public GameSession(
-        World world,
-        Player player,
-        Map<String, JournalEntry> journalEntries
-    ) {
+    public GameSession(World world, Player player) {
         this.world = world;
         this.player = player;
-        this.journalEntries = journalEntries;
     }
 
     /**
@@ -89,10 +76,7 @@ public class GameSession {
         String key = TextUtils.key(locationId, action, targetId);
 
         if (this.observedActions.add(key)) {
-            JournalEntry entry = this.journalEntries.get(key);
-            if (entry != null) {
-                this.player.getJournal().addJournalEntry(locationId, entry);
-            }
+            this.player.getJournal().addEntry(locationId, key);
         }
     }
 

@@ -11,17 +11,34 @@ import com.alongtheway.config.GameConstants;
  */
 public class Journal {
 
-    /** Journal entries indexed by location, in insertion order. */
-    private final Map<String, JournalEntry> entries = new LinkedHashMap<>();
+    /**
+     * Game journal entries, by the key `location/action/target`.
+     */
+    private final Map<String, String> allEntries;
+
+    /** Player's journal entries, in insertion order. */
+    private final Map<String, String> entries = new LinkedHashMap<>();
+
+    /**
+     * Creates an empty journal.
+     *
+     * @param allEntries every journal entry of the game, by key
+     */
+    public Journal(Map<String, String> allEntries) {
+        this.allEntries = allEntries;
+    }
 
     /**
      * Adds the latest journal entry for a location.
      *
      * @param locationId location the journal entry belongs to
-     * @param entry journal entry to display
+     * @param key the key of the action - `location/action/target`
      */
-    public void addJournalEntry(String locationId, JournalEntry entry) {
-        entries.put(locationId, entry);
+    public void addEntry(String locationId, String key) {
+        String entry = allEntries.get(key);
+        if (entry != null) {
+            entries.put(locationId, entry);
+        }
     }
 
     /**
@@ -35,8 +52,8 @@ public class Journal {
         }
 
         StringJoiner result = new StringJoiner(GameConstants.Text.NEW_LINE);
-        for (JournalEntry entry : entries.values()) {
-            result.add(entry.getContent());
+        for (String entry : entries.values()) {
+            result.add(entry);
         }
 
         return result.toString();
