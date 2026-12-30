@@ -66,7 +66,7 @@ public class AssessmentEngine {
         for (AssessmentDimension dimension : AssessmentDimension.values()) {
             List<Integer> values = findValues(dimension, observedActions);
             if (!values.isEmpty()) {
-                double score = calculateDimensionScore(values);
+                double score = normalizeScore(values);
                 scores.put(dimension, score);
             }
         }
@@ -104,7 +104,7 @@ public class AssessmentEngine {
      * @param values the dimension values
      * @return the scaled score
      */
-    private double calculateDimensionScore(List<Integer> values) {
+    private double normalizeScore(List<Integer> values) {
         double mean = values.stream()
                             .mapToInt(Integer::intValue)
                             .average()
