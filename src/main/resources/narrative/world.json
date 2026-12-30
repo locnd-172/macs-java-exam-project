@@ -27,6 +27,7 @@
       },
       "responses": {
         "arrival": "Daniel rests his wrapped hand on the table at the trail station. A fax lies beside him.\n\"My hand is sore. Could you check the fax for me?\"",
+        "look": "Daniel rests his wrapped hand on the table at the trail station. A fax lies beside him.\n\"My hand is sore. Could you check the fax for me?\"",
         "blocked": "Did you forget something? That road isn't there yet.",
         "cleared": "A long wooden table stands under the notice board, marked by many summers of hikers. An old lantern leans over a compass as if it were trying to read it, and a whistle hangs from one corner by a faded string.\nBelow, a pair of binoculars peeks out of an open gear box, while a thermos keeps a forgotten straw hat company on the bench."
       },
@@ -256,6 +257,7 @@
       },
       "responses": {
         "arrival": "Emma greets you at the fork, {player}.\n\"I've closed the upper trail for now. I can't confirm which route is safe until I get current information.\"\nEmma pointed to the pile of reports on the table. Beside it she has cleared a space, as if a newer guide could be of use there.",
+        "look": "Emma greets you at the fork, {player}.\n\"I've closed the upper trail for now. I can't confirm which route is safe until I get current information.\"\nEmma pointed to the pile of reports on the table. Beside it she has cleared a space, as if a newer guide could be of use there.",
         "blocked": "Emma is waiting for current route information. She absolutely refused to open the way. It seems you've forgotten what Daniel said.",
         "cleared": "Emma really appreciates you and she's focusing on editing the signpost.",
         "examine/table": "Old reports are spread across the table, and one corner has been cleared as if something newer should go there.",

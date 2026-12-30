@@ -3,6 +3,7 @@ package com.alongtheway.action.impl;
 import com.alongtheway.action.Action;
 import com.alongtheway.config.GameConstants;
 import com.alongtheway.domain.GameSession;
+import com.alongtheway.domain.narrative.NarrativeContent;
 import com.alongtheway.domain.player.Player;
 import com.alongtheway.domain.world.Item;
 import com.alongtheway.domain.world.Location;
@@ -20,19 +21,26 @@ public class TakeAction implements Action {
     private final Command command;
 
     /**
+     * Narrative content used to describe the item.
+     */
+    private final NarrativeContent content;
+
+    /**
      * Creates a take action for a command.
      *
      * @param command the command containing the item to pick up
+     * @param content the story texts to show
      */
-    public TakeAction(Command command) {
+    public TakeAction(Command command, NarrativeContent content) {
         this.command = command;
+        this.content = content;
     }
 
     /**
      * Executes the take command.
      * Checks if the item is available and the player's inventory has space.
      * If both conditions are met, the item is added to the inventory
-     * and removed from the current location.
+     * and removed from the current location, and its description is shown.
      *
      * @param session the current game session
      */
@@ -81,7 +89,9 @@ public class TakeAction implements Action {
             item.getName()
         );
 
-        session.respond(response);
+        session.respond(response
+            + GameConstants.Text.NEW_LINE
+            + content.message(location, item, null));
         session.observe(OBSERVED_ACTION, item.getItemId());
     }
 }

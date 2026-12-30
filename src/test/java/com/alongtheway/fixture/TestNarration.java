@@ -29,10 +29,11 @@ public final class TestNarration {
             Map.of(
                 "village-square", Map.of(
                     "arrival", "Village Square - arrival.",
+                    "look", "Village Square - arrival.",
                     "blocked", "Village Square - blocked."
                 ),
-                "old-bookshop", Map.of("arrival", "The Bookshop - arrival."),
-                "cafe", Map.of("arrival", "Every Half Café - arrival.")
+                "old-bookshop", Map.of("arrival", "The Bookshop - arrival.", "look", "The Bookshop - arrival."),
+                "cafe", Map.of("arrival", "Every Half Café - arrival.", "look", "Every Half Café - arrival.")
             ),
 
             // characters, by the key `location/character`

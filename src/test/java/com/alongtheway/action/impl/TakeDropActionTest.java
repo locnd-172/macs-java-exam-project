@@ -93,7 +93,9 @@ public class TakeDropActionTest {
         assertNull(square.findItem("old key"));
 
         assertEquals(
-            String.format(GameConstants.Messages.TAKE_SUCCESS, key.getName()),
+            String.format(GameConstants.Messages.TAKE_SUCCESS, key.getName())
+                + GameConstants.Text.NEW_LINE
+                + GameConstants.Messages.GENERIC_NARRATION,
             session.takeMessage()
         );
     }
@@ -108,7 +110,9 @@ public class TakeDropActionTest {
         assertNull(square.findItem("rusty key"));
 
         assertEquals(
-            String.format(GameConstants.Messages.TAKE_SUCCESS, key.getName()),
+            String.format(GameConstants.Messages.TAKE_SUCCESS, key.getName())
+                + GameConstants.Text.NEW_LINE
+                + GameConstants.Messages.GENERIC_NARRATION,
             session.takeMessage()
         );
     }
