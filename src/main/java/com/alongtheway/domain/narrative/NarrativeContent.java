@@ -1,6 +1,5 @@
 package com.alongtheway.domain.narrative;
 
-import java.util.List;
 import java.util.Map;
 
 import com.alongtheway.config.GameConstants;
@@ -18,8 +17,8 @@ public class NarrativeContent {
     public static final String CLEARED = "cleared";
 
     private static final String EXAMINE = "examine";
-    private static final String ENCOUNTER = "encounter";
-    private static final String DEFAULT = "default";
+    public static final String ENCOUNTER = "encounter";
+    public static final String DEFAULT = "default";
 
     /**
      * Text displayed when the game starts.
@@ -108,7 +107,7 @@ public class NarrativeContent {
      *
      * @param location  the location of the character
      * @param character the character
-     * @param topic     what is asked, or null
+     * @param topic     the response key, or null for encounter
      * @return the message to show, never null
      */
     public String message(Location location, Character character, String topic) {
@@ -162,33 +161,19 @@ public class NarrativeContent {
     }
 
     /**
-     * Picks a character's text by topic: encounter if none, else the matching one, else default.
+     * Picks a character's text by topic: encounter if none, else the response of that key.
      *
      * @param location  the location of the character, or null
      * @param character the character
-     * @param topic     what is asked, or null
+     * @param topic     the response key, or null for encounter
      * @return the text, or null if the character has none
      */
     private String characterMessage(Location location, Character character, String topic) {
         String locationId = location == null ? null : location.getLocationId();
-        String characterId = character.getCharacterId();
 
-        Map<String, String> responses = this.characterResponses.getOrDefault(
-            TextUtils.key(locationId, characterId),
-            Map.of()
-        );
-
-        if (topic == null || topic.isBlank()) {
-            return responses.get(ENCOUNTER);
-        }
-
-        for (String subject : responses.keySet()) {
-            boolean isTopic = !subject.equals(ENCOUNTER) && !subject.equals(DEFAULT);
-            if (isTopic && TextUtils.matches(topic, List.of(subject))) {
-                return responses.get(subject);
-            }
-        }
-        return responses.get(DEFAULT);
+        return find(this.characterResponses,
+                    TextUtils.key(locationId, character.getCharacterId()),
+                    topicOrDefault(topic, ENCOUNTER));
     }
 
     /**

@@ -69,7 +69,8 @@ public class TalkAction implements Action {
             return;
         }
 
-        session.respond(content.message(location, character, topic));
+        String key = topic.isBlank() ? NarrativeContent.ENCOUNTER : NarrativeContent.DEFAULT;
+        session.respond(content.message(location, character, key));
         session.observe(OBSERVED_ACTION, character.getCharacterId());
     }
 }
